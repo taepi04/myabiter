@@ -46,7 +46,7 @@ function Eyes({ type, mood, blink, look, main, ids }) {
   const lx = (look?.x || 0) * 3.5;
   const ly = (look?.y || 0) * 3;
   let positions = [[74, EYE_Y, 1], [126, EYE_Y, 1]];
-  if (type === 'one') positions = [[100, EYE_Y - 2, 1.45]];
+  if (type === 'one') positions = [[100, EYE_Y - 2, 0.75]];
   if (type === 'three') positions = [[70, EYE_Y + 2, 0.7], [100, EYE_Y - 12, 0.7], [130, EYE_Y + 2, 0.7]];
 
   if (mood === 'sleep' || blink) {
@@ -247,7 +247,7 @@ function AccessoryFront({ type, top, eyeType, clip, half }) {
         </g>
       );
     case 'glasses': {
-      const eyes = eyeType === 'one' ? [[100, EYE_Y - 2, 28]] : [[74, EYE_Y, 22], [126, EYE_Y, 22]];
+      const eyes = eyeType === 'one' ? [[100, EYE_Y - 2, 18]] : [[74, EYE_Y, 22], [126, EYE_Y, 22]];
       return (
         <g fill="rgba(255,255,255,0.12)" stroke="#3A2A8A" strokeWidth="4">
           {eyes.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}
