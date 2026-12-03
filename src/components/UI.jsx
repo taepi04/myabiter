@@ -1,0 +1,228 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useGame, STAGES } from '../state/GameContext.jsx';
+import { BACKGROUNDS } from '../data/planetObjects.js';
+import { play, speak, canSpeak, unlockAudio } from '../audio/sound.js';
+import { josa } from '../utils/text.js';
+
+// ───────── 별이 반짝이는 밤하늘 배경 ─────────
+export function Starfield({ bg = 'night', dim = false, lit = false }) {
+  const theme = BACKGROUNDS.find((b) => b.id === bg) || BACKGROUNDS[0];
+  const stars = useMemo(() => Array.from({ length: 70 }, (_, i) => ({
+    i, x: Math.random() * 100, y: Math.random() * 85, s: 1 + Math.random() * 2.6, d: Math.random() * 4,
+    big: i % 11 === 0,
+  })), []);
+  return (
+    <div className={`sky ${dim ? 'sky-dim' : ''} ${lit ? 'sky-lit' : ''}`}
+      style={{ background: `linear-gradient(180deg, ${theme.colors[0]} 0%, ${theme.colors[1]} 55%, ${theme.colors[2]} 100%)` }}
+      aria-hidden="true">
+      {bg === 'aurora' && <div className="aurora" />}
+      {bg === 'galaxy' && <div className="milkyway" />}
+      {stars.map((s) => s.big ? (
+        <span key={s.i} className="star-big" style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${s.d}s` }}>✦</span>
+      ) : (
+        <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }} />
+      ))}
+      <div className="moon"><div className="moon-face">◡</div></div>
+      <div className="cloud c1" /><div className="cloud c2" /><div className="cloud c3" />
+      <div className="shooting" />
+    </div>
+  );
+}
+
+// ───────── 상단 바: 홈 / 별 / 소리 설정 ─────────
+export function TopBar({ go, screen }) {
+  const { state, stage } = useGame();
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="topbar">
+      <button className="icon-btn" onClick={() => { play('tap'); go('home'); }} aria-label="처음 화면으로" disabled={screen === 'home'}>🏠</button>
+      <div className="topbar-mid">
+        <div className="pill star-pill" title="모은 별"><span className="spin-star">⭐</span> {state.stars}</div>
+        <div className="pill stage-pill" title="성장 단계">{stage.emoji} {stage.lv}단계</div>
+      </div>
+      <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">
+        {state.settings.muted ? '🔇' : '🔊'}
+      </button>
+      {open && <SoundPanel onClose={() => setOpen(false)} />}
+    </header>
+  );
+}
+
+function Toggle({ label, emoji, on, onChange }) {
+  return (
+    <button className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)} aria-pressed={on}>
+      <span className="toggle-emoji">{emoji}</span>
+      <span className="toggle-label">{label}</span>
+      <span className="toggle-switch"><span /></span>
+    </button>
+  );
+}
+
+function SoundPanel({ onClose }) {
+  const { state, setSettings, resetAll } = useGame();
+  const s = state.settings;
+  const [confirmReset, setConfirmReset] = useState(0);
+  return (
+    <Modal onClose={onClose} title="🔊 소리 설정">
+      <div className="sound-panel">
+        <button className={`big-mute ${s.muted ? 'muted' : ''}`} onClick={() => setSettings({ muted: !s.muted })}>
+          {s.muted ? '🔇 소리 꺼짐 (눌러서 켜기)' : '🔊 소리 켜짐 (눌러서 끄기)'}
+        </button>
+        <label className="volume">
+          <span>🔈</span>
+          <input type="range" min="0" max="1" step="0.05" value={s.volume}
+            onChange={(e) => setSettings({ volume: Number(e.target.value) })}
+            onPointerUp={() => play('pop')} aria-label="소리 크기" />
+          <span>🔊</span>
+        </label>
+        <Toggle emoji="🎵" label="배경 음악" on={s.music} onChange={(v) => setSettings({ music: v })} />
+        <Toggle emoji="✨" label="효과음" on={s.sfx} onChange={(v) => { setSettings({ sfx: v }); }} />
+        {canSpeak() && <Toggle emoji="🗣️" label="글 자동으로 읽어주기" on={s.voice} onChange={(v) => setSettings({ voice: v })} />}
+        <details className="parents">
+          <summary>👪 보호자 안내</summary>
+          <p>이 게임은 회원가입이나 개인정보를 받지 않아요. 진행 기록은 이 기기의 브라우저에만 저장돼요.</p>
+          {confirmReset === 0 && <button className="btn ghost small" onClick={() => setConfirmReset(1)}>기록 처음부터 다시 하기</button>}
+          {confirmReset === 1 && (
+            <div className="reset-confirm">
+              <p>외계인, 행성, 별이 모두 지워지고 되돌릴 수 없어요. 정말 지울까요?</p>
+              <button className="btn small" onClick={() => setConfirmReset(0)}>아니요</button>
+              <button className="btn ghost small" onClick={() => { resetAll(); setConfirmReset(0); onClose(); }}>네, 지울래요</button>
+            </div>
+          )}
+        </details>
+      </div>
+    </Modal>
+  );
+}
+
+// ───────── 하단 메뉴 ─────────
+export const NAV_ITEMS = [
+  { id: 'home', emoji: '🏠', label: '홈' },
+  { id: 'create', emoji: '🎨', label: '만들기' },
+  { id: 'alien', emoji: '👽', label: '내 친구' },
+  { id: 'planet', emoji: '🪐', label: '내 행성' },
+  { id: 'adventure', emoji: '🔦', label: '밤 모험' },
+  { id: 'bedtime', emoji: '🌙', label: '잠자리' },
+  { id: 'collection', emoji: '🎁', label: '보물함' },
+];
+
+const SECTION_OF = {
+  shadow: 'adventure', shadowStudio: 'adventure', sounds: 'adventure',
+  routine: 'bedtime', lullaby: 'bedtime', story: 'bedtime',
+};
+
+export function NavBar({ screen, go }) {
+  const current = SECTION_OF[screen] || screen;
+  return (
+    <nav className="navbar" aria-label="메뉴">
+      {NAV_ITEMS.map((n) => (
+        <button key={n.id} className={`nav-btn ${current === n.id ? 'active' : ''}`}
+          onClick={() => { play('tap'); go(n.id); }} aria-current={current === n.id ? 'page' : undefined}>
+          <span className="nav-emoji">{n.emoji}</span>
+          <span className="nav-label">{n.label}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+// ───────── 모달 ─────────
+export function Modal({ title, children, onClose, className = '' }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose?.();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="modal-back" onClick={onClose}>
+      <div className={`modal ${className}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+        {onClose && <button className="modal-x" onClick={onClose} aria-label="닫기">✕</button>}
+        {title && <h2 className="modal-title">{title}</h2>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ───────── 보상 알림 ─────────
+export function Toasts() {
+  const { toasts } = useGame();
+  return (
+    <div className="toasts" aria-live="polite">
+      {toasts.map((t) => <div key={t.id} className="toast"><span>{t.emoji}</span> {t.text}</div>)}
+    </div>
+  );
+}
+
+export function LevelUpModal() {
+  const { levelUp, closeLevelUp, state } = useGame();
+  if (!levelUp) return null;
+  return (
+    <Modal onClose={closeLevelUp} className="levelup">
+      <Burst count={16} />
+      <div className="levelup-emoji">{levelUp.emoji}</div>
+      <h2>{josa(state.alien.name, '이/가')} 자랐어요!</h2>
+      <p className="levelup-stage">{levelUp.lv}단계 · {levelUp.name}</p>
+      <p>{levelUp.desc}</p>
+      <ul className="reward-list">{levelUp.rewards.map((r) => <li key={r}>🎁 {r}</li>)}</ul>
+      <button className="btn primary" onClick={closeLevelUp}>야호! 고마워 💜</button>
+    </Modal>
+  );
+}
+
+// ───────── 반짝이 파티클 ─────────
+export function Burst({ count = 10, emojis = ['⭐', '✨', '💫', '🌟'], className = '' }) {
+  const parts = useMemo(() => Array.from({ length: count }, (_, i) => ({
+    i, e: emojis[i % emojis.length], a: (360 / count) * i + Math.random() * 20, d: 70 + Math.random() * 90, s: 0.8 + Math.random() * 0.8,
+  })), [count]);
+  return (
+    <div className={`burst ${className}`} aria-hidden="true">
+      {parts.map((p) => (
+        <span key={p.i} style={{ '--a': `${p.a}deg`, '--d': `${p.d}px`, fontSize: `${p.s}rem` }}>{p.e}</span>
+      ))}
+    </div>
+  );
+}
+
+// ───────── 말풍선 (읽어주기 버튼 포함) ─────────
+export function Bubble({ text, name, className = '' }) {
+  useEffect(() => { if (text) speak(text); }, [text]);
+  if (!text) return null;
+  return (
+    <div className={`bubble ${className}`} key={text}>
+      {name && <div className="bubble-name">{name}</div>}
+      <p>{text}</p>
+      {canSpeak() && <button className="read-btn" onClick={(e) => { e.stopPropagation(); speak(text, true); }} aria-label="읽어 주기">🔈</button>}
+    </div>
+  );
+}
+
+export function ScreenTitle({ emoji, title, sub }) {
+  return (
+    <div className="screen-title">
+      <h1><span className="title-emoji">{emoji}</span> {title}</h1>
+      {sub && <p>{sub}</p>}
+    </div>
+  );
+}
+
+export function StageBar() {
+  const { state, stage } = useGame();
+  const next = STAGES.find((s) => s.lv === stage.lv + 1);
+  const pct = next ? Math.min(100, ((state.totalStars - stage.need) / (next.need - stage.need)) * 100) : 100;
+  return (
+    <div className="stagebar">
+      <div className="stagebar-steps">
+        {STAGES.map((s) => (
+          <div key={s.lv} className={`stage-step ${s.lv <= stage.lv ? 'done' : ''} ${s.lv === stage.lv ? 'now' : ''}`}>
+            <span>{s.emoji}</span><small>{s.name}</small>
+          </div>
+        ))}
+      </div>
+      <div className="progress"><div style={{ width: `${pct}%` }} /></div>
+      <p className="stagebar-hint">
+        {next ? `별을 ${next.need - state.totalStars}개 더 모으면 "${next.name}" 단계가 돼요!` : '최고 단계! 멋진 밤의 수호자예요 🛡️'}
+      </p>
+    </div>
+  );
+}

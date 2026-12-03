@@ -1,0 +1,20 @@
+{
+  "name": "my-alien-friend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MY ALIEN FRIEND - 어린이를 위한 외계인 친구 만들기 & 밤의 두려움 극복 힐링 게임",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
