@@ -6,6 +6,7 @@ import { PERSONALITIES } from '../data/alienParts.js';
 import { TAP_LINES } from '../data/dialogues.js';
 import { play } from '../audio/sound.js';
 import { pick } from '../utils/text.js';
+import { Logo } from './ModeSelect.jsx';
 
 export default function Home({ go }) {
   const { state, stage } = useGame();
@@ -29,12 +30,10 @@ export default function Home({ go }) {
 
   return (
     <div className="home">
-      <div className="logo" aria-label="MY ALIEN FRIEND">
+      <div className="logo" aria-label="ABITER">
         <span className="logo-small">나만의 외계인 친구와 함께하는 특별한 밤</span>
-        <span className="logo-main">
-          {'MY ALIEN'.split('').map((c, i) => <span key={i} className="logo-letter" style={{ animationDelay: `${i * 0.08}s` }}>{c === ' ' ? ' ' : c}</span>)}
-        </span>
-        <span className="logo-friend">FRIEND</span>
+        <Logo variant="kids" />
+        <span className="logo-sub">MY ALIEN FRIEND</span>
       </div>
 
       <div className="home-stage" ref={ref}>

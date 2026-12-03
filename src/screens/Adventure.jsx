@@ -12,7 +12,7 @@ export function AdventureHub({ go }) {
   const p = state.progress;
   return (
     <div className="hub">
-      <ScreenTitle emoji="🔦" title="밤 모험" sub={`${josa(state.alien.name, '와/과')} 함께 밤의 비밀을 찾아 떠나요!`} />
+      <ScreenTitle emoji="🔦" title="밤 모험" sub={`${josa(state.alien.name, '과/와')} 함께 밤의 비밀을 찾아 떠나요!`} />
       <div className="hub-alien"><Alien alien={state.alien} stage={stage.lv} size={140} className="float" /></div>
       <div className="hub-cards">
         <button className="hub-card shadow-card" onClick={() => { play('select'); go('shadow'); }}>

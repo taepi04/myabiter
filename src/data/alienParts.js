@@ -3,10 +3,10 @@
 // unlock: { price: n } → 보물함 상점에서 별 n개로 열 수 있음
 
 export const COLORS = [
-  { id: 'mint', name: '민트', main: '#9EEBCF', shade: '#6FD3B0', light: '#D9FAEE' },
-  { id: 'lavender', name: '라벤더', main: '#C9B6FF', shade: '#A48BF0', light: '#EFE8FF' },
+  { id: 'mint', name: '민트', main: '#7FE6D3', shade: '#34B8A5', light: '#E2FFF9' },
+  { id: 'lavender', name: '라벤더', main: '#B79CFF', shade: '#7E5CE8', light: '#F0E9FF' },
   { id: 'pink', name: '딸기우유', main: '#FFB8D9', shade: '#F28FBE', light: '#FFE6F2' },
-  { id: 'sky', name: '하늘', main: '#A9D8FF', shade: '#7DBDF5', light: '#E0F1FF' },
+  { id: 'sky', name: '하늘', main: '#8FD0FF', shade: '#4C9BE8', light: '#E6F5FF' },
   { id: 'lemon', name: '레몬', main: '#FFEB99', shade: '#F2D25A', light: '#FFF9DB' },
   { id: 'peach', name: '복숭아', main: '#FFCBA8', shade: '#F5A97F', light: '#FFECDF' },
   { id: 'cream', name: '크림', main: '#FFF3DC', shade: '#EFD9B4', light: '#FFFFFF', unlock: { price: 6 } },
@@ -16,10 +16,10 @@ export const COLORS = [
 ];
 
 export const BODIES = [
-  { id: 'round', name: '동글이', top: 54 },
-  { id: 'bean', name: '콩알', top: 40 },
-  { id: 'jelly', name: '젤리', top: 52 },
-  { id: 'drop', name: '물방울', top: 34 },
+  { id: 'round', name: '동글이', top: 36 },
+  { id: 'bean', name: '콩알', top: 30 },
+  { id: 'jelly', name: '젤리', top: 40 },
+  { id: 'drop', name: '물방울', top: 28 },
   { id: 'cloud', name: '구름빵', top: 44 },
 ];
 
@@ -44,8 +44,8 @@ export const MOUTHS = [
 
 export const ANTENNAS = [
   { id: 'none', name: '없음' },
+  { id: 'double', name: '구슬 두 개' },
   { id: 'ball', name: '방울' },
-  { id: 'double', name: '두 개' },
   { id: 'star', name: '별' },
   { id: 'heart', name: '하트' },
   { id: 'spring', name: '용수철' },
@@ -112,7 +112,7 @@ export const DEFAULT_ALIEN = {
   body: 'round',
   eyes: 'big',
   mouth: 'smile',
-  antenna: 'ball',
+  antenna: 'double',
   wings: 'none',
   horns: 'none',
   accessory: 'none',

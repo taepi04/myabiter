@@ -15,10 +15,10 @@ export const PLANET_OBJECTS = [
 ];
 
 export const BACKGROUNDS = [
-  { id: 'night', name: '보랏빛 밤', colors: ['#2a2160', '#4b3a8f', '#7a64c9'] },
-  { id: 'dawn', name: '분홍 새벽', colors: ['#3a2a6b', '#8a5bb0', '#f2a7c8'], unlock: { price: 10 } },
-  { id: 'aurora', name: '오로라', colors: ['#1d2a5c', '#2f6f8f', '#7fe0c4'], unlock: { stage: 3 } },
-  { id: 'galaxy', name: '은하수', colors: ['#160f3d', '#3d1f6e', '#b05fbf'], unlock: { stage: 4 } },
+  { id: 'night', name: '보랏빛 우주', colors: ['#1C0C66', '#4A22D6', '#7A4BFF'] },
+  { id: 'dawn', name: '분홍 새벽', colors: ['#2E0B6B', '#9A2BB8', '#FF6FAE'], unlock: { price: 10 } },
+  { id: 'aurora', name: '오로라', colors: ['#10186B', '#2552D6', '#22C3C9'], unlock: { stage: 3 } },
+  { id: 'galaxy', name: '은하수', colors: ['#0E0838', '#3B1A9F', '#A040E0'], unlock: { stage: 4 } },
 ];
 
 export const findObject = (id) => PLANET_OBJECTS.find((o) => o.id === id);

@@ -1,0 +1,211 @@
+/* ═════════════ ABITER · KIDS MODE — Colorful Space Playground ═════════════
+   선명한 바이올렛 우주 + 딥 네이비 타일 + 노랑/시안/오렌지 포인트.
+   기본 styles.css 위에 덮어써요. (성인 모드는 styles-adult.css에서 .mode-adult로 다시 덮어써요) */
+:root {
+  --k-violet: #6B3BFF;
+  --k-violet-2: #5328EA;
+  --k-deep: #2A1290;
+  --k-navy: #1C0C66;
+  --k-tile: #2B1795;
+  --k-yellow: #FFC83D;
+  --k-orange: #FF8A3D;
+  --k-cyan: #3FD0FF;
+  --k-pink: #FF5FA2;
+  --k-mint: #2FD8B0;
+  --k-soft: #D9CEFF;
+  --ink: #22106E;
+  --ink-soft: #5A4A9C;
+  --card: linear-gradient(160deg, #7A4BFF 0%, #5328EA 100%);
+  --font-logo: 'Black Han Sans', 'Jua', sans-serif;
+}
+html, body { background: var(--k-navy); }
+
+/* ───── 하늘 ───── */
+.kids-sky { overflow: hidden; }
+.kids-sky .band { position: absolute; background: rgba(255, 255, 255, 0.07); transform: rotate(-32deg); border-radius: 80px; }
+.kids-sky .band.b1 { width: 70vw; height: 160px; top: 4%; right: -18vw; }
+.kids-sky .band.b2 { width: 90vw; height: 110px; top: 46%; left: -30vw; background: rgba(255, 255, 255, 0.05); }
+.kids-sky .band.b3 { width: 60vw; height: 80px; bottom: 6%; right: -10vw; background: rgba(20, 0, 90, 0.18); }
+.kids-sky .star-big { color: #fff; font-size: 18px; text-shadow: 0 0 12px rgba(255, 255, 255, 0.9); }
+.kids-sky .moon { width: 70px; height: 70px; top: 13%; right: 7%; background: radial-gradient(circle at 35% 35%, #FFF6C9, #FFD54A 60%, #FFB020); box-shadow: 0 0 40px 10px rgba(255, 200, 61, 0.35); }
+.kids-sky .moon-face { color: #C98A00; font-size: 18px; }
+.kids-sky .cloud { background: rgba(255, 255, 255, 0.12); }
+.deco-planet { position: absolute; border-radius: 50%; }
+.deco-planet.p1 { width: 64px; height: 64px; top: 22%; left: 5%; background: radial-gradient(circle at 35% 30%, #FFB3D6, #FF5FA2 60%, #C2307E); animation: bob 7s ease-in-out infinite; }
+.deco-planet.p1 i { position: absolute; left: -22px; right: -22px; top: 26px; height: 12px; border-radius: 50%; border: 4px solid #FFC83D; transform: rotate(-16deg); }
+.deco-planet.p2 { width: 28px; height: 28px; bottom: 22%; right: 12%; background: radial-gradient(circle at 35% 30%, #A8F3FF, #3FD0FF 60%, #1E8FD0); animation: bob 5s ease-in-out infinite 1s; }
+
+/* ───── 로고 ───── */
+.abiter-logo { position: relative; display: inline-flex; align-items: baseline; font-family: var(--font-logo); font-size: clamp(3rem, 12vw, 5.4rem); line-height: 1; color: #fff; letter-spacing: 1px; text-shadow: 0 6px 0 rgba(20, 0, 100, 0.45); }
+.abiter-logo .er { color: var(--k-yellow); }
+.abiter-logo .logo-star { position: absolute; top: -6px; right: -18px; width: 18px; height: 18px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.4s ease-in-out infinite; }
+
+/* ───── 기본 요소 ───── */
+.card { background: var(--card); color: #fff; border: 3px solid rgba(255, 255, 255, 0.26); border-radius: 30px; box-shadow: 0 16px 40px rgba(20, 5, 90, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.card h3, .card h2 { color: #fff; }
+.card .hint, h3 small { color: var(--k-soft); }
+.hint { color: var(--k-soft); }
+.screen-title h1 { font-family: var(--font-logo); letter-spacing: 1px; text-shadow: 0 4px 0 rgba(20, 0, 100, 0.45); }
+
+.btn { background: #fff; color: var(--ink); box-shadow: 0 5px 0 #B9A8F5, 0 10px 20px rgba(20, 5, 90, 0.3); }
+.btn:active { box-shadow: 0 2px 0 #B9A8F5; }
+.btn.primary { background: linear-gradient(180deg, #FFDA5A, #FFB020); color: #3B1C00; box-shadow: 0 5px 0 #D2830A, 0 10px 22px rgba(255, 160, 20, 0.35); }
+.btn.primary:active { box-shadow: 0 2px 0 #D2830A; }
+.btn.secondary { background: linear-gradient(180deg, #2E1A9E, #1E0E6B); color: #fff; box-shadow: 0 5px 0 #0E0545, 0 10px 20px rgba(10, 0, 60, 0.35); }
+.btn.secondary:active { box-shadow: 0 2px 0 #0E0545; }
+.btn.ghost { background: rgba(255, 255, 255, 0.16); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4); }
+.btn.danger { background: #FF5F7A; color: #fff; box-shadow: 0 5px 0 #C0304A; }
+.btn.choice { background: #fff; color: var(--ink); }
+
+.chip { background: #fff; color: var(--ink); border: 3px solid transparent; box-shadow: 0 4px 0 #B9A8F5; }
+.chip.selected { background: var(--k-yellow); border-color: #fff; color: #3B1C00; }
+.color-dot.selected { outline: 4px solid var(--k-yellow); }
+
+.progress { background: rgba(255, 255, 255, 0.18); }
+.progress > div { background: linear-gradient(90deg, var(--k-yellow), var(--k-orange), var(--k-pink)); }
+
+.bubble, .bubble p { color: var(--ink); }
+.bubble-name { color: var(--k-violet-2); }
+.read-btn { background: #EEE7FF; }
+.kid-says { color: #3B1C00; }
+.toast { color: var(--ink); border: 3px solid var(--k-yellow); }
+
+/* 상단 바 · 메뉴 */
+.topbar { background: linear-gradient(180deg, rgba(28, 12, 102, 0.92), rgba(28, 12, 102, 0)); }
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.icon-btn { background: var(--k-tile); border: 3px solid rgba(255, 255, 255, 0.35); color: #fff; }
+.pill { background: var(--k-navy); color: #fff; border: 2px solid rgba(255, 255, 255, 0.25); }
+.star-pill { color: var(--k-yellow); }
+.stage-pill { color: #fff; }
+.mode-btn { font-family: var(--font-title); font-size: 0.92rem; color: #fff; padding: 8px 12px; min-height: 44px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 2px solid rgba(255, 255, 255, 0.3); display: inline-flex; align-items: center; gap: 4px; }
+.navbar { background: var(--k-navy); border-top: 2px solid rgba(255, 255, 255, 0.12); }
+.nav-btn { color: #A796F2; }
+.nav-btn.active { background: rgba(255, 255, 255, 0.1); color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 200, 61, 0.7); }
+.nav-btn.active .nav-emoji { filter: drop-shadow(0 0 8px rgba(255, 200, 61, 0.9)); }
+
+/* 모달 */
+.modal { background: linear-gradient(170deg, #7A4BFF, #4B22D6); color: #fff; border: 4px solid rgba(255, 255, 255, 0.35); }
+.modal-x { background: #fff; color: var(--ink); }
+.toggle, .parents, .name-input { color: var(--ink); }
+.big-mute { color: #08392E; }
+.big-mute.muted { color: var(--ink); }
+.volume { color: #fff; }
+.reward-list li { color: var(--ink); }
+
+/* ───── 홈 ───── */
+.home .abiter-logo { margin-bottom: 2px; }
+.home .logo-sub { font-family: var(--font-title); color: var(--k-soft); letter-spacing: 3px; font-size: 1rem; }
+.home .logo-small { color: #fff; }
+.ufo-beam { background: radial-gradient(ellipse at 50% 100%, rgba(63, 208, 255, 0.35), transparent 70%); }
+
+/* ───── 외계인 만들기 ───── */
+.create-preview { background: radial-gradient(circle at 50% 35%, #3E22C8, #1C0C66 75%); }
+.tab { background: var(--k-tile); color: #CFC2FF; }
+.tab.active { background: linear-gradient(180deg, #FFDA5A, #FFB020); color: #3B1C00; }
+.option, .choice-card, .palette-item, .catalog-item, .book-card, .dex-item, .stat { background: var(--k-tile); border: 3px solid rgba(255, 255, 255, 0.1); color: #fff; }
+.option.selected, .choice-card.selected { border-color: var(--k-yellow); background: #3A22B8; box-shadow: 0 0 0 4px rgba(255, 200, 61, 0.3); }
+.catalog-item.locked { background: #23127E; }
+.choice-card small, .stat small, .ci-tag { color: #CFC2FF; }
+.ci-tag.ok { color: #7FF0D0; }
+.thumb { background: radial-gradient(circle at 50% 40%, #4A2BD0, #1C0C66); }
+.create-footer { border-top-color: rgba(255, 255, 255, 0.2); }
+
+/* ───── 내 친구 ───── */
+.alien-room { background: radial-gradient(circle at 50% 30%, #4A28E0, #1C0C66 80%); }
+.alien-room::before { background: linear-gradient(180deg, #8E62FF, #5A2EEB); }
+.alien-room.room-lit { background: radial-gradient(circle at 50% 35%, #7A50FF, #3A1CB0 80%); }
+.chat-btn { background: var(--k-navy); color: #fff; border: 3px solid rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.chat-btn .chat-emoji { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #3A22B8; font-size: 1.3rem; flex: none; }
+.ability-card { background: linear-gradient(135deg, #FF8A3D, #FF5FA2); }
+.ability-info small { color: rgba(255, 255, 255, 0.9); }
+.info-tags > span { background: var(--k-navy); }
+.stage-step { background: var(--k-tile); color: #fff; }
+.stage-step.done { background: #3A22B8; }
+.stage-step.now { background: linear-gradient(180deg, #FFDA5A, #FFB020); color: #3B1C00; box-shadow: 0 0 0 3px #fff; }
+.stagebar-hint { color: var(--k-soft); }
+
+/* ───── 행성 ───── */
+.planet-map { background: radial-gradient(circle at 50% 0%, rgba(122, 75, 255, 0.5), rgba(28, 12, 102, 0.6)); border-color: rgba(255, 255, 255, 0.35); }
+.planet-ground { background: radial-gradient(ellipse at 50% 10%, #B9A0FF, #8559FF 40%, #4B22D6); box-shadow: inset 0 18px 40px rgba(255, 255, 255, 0.35), 0 -10px 60px rgba(122, 75, 255, 0.6); }
+.crater { background: rgba(40, 10, 140, 0.3); }
+.item-toolbar, .mini-bubble, .planet-empty { color: var(--ink); }
+.palette-item .pal-name { color: #fff; }
+
+/* ───── 허브 카드 (모험 · 잠자리) ───── */
+.hub-card { color: #fff; border: 3px solid rgba(255, 255, 255, 0.3); }
+.hub-card small { color: rgba(255, 255, 255, 0.88); }
+.hub-progress { background: rgba(10, 0, 60, 0.3); color: #fff; }
+.shadow-card { background: linear-gradient(160deg, #8A5CFF, #4B22D6); }
+.studio-card { background: linear-gradient(160deg, #FF6FB0, #B0309F); }
+.sound-card { background: linear-gradient(160deg, #3FD0FF, #3A5BE0); }
+.routine-card { background: linear-gradient(160deg, #2FD8B0, #1A8F9A); }
+.lullaby-card { background: linear-gradient(160deg, #FFC83D, #FF7A3D); }
+.story-card { background: linear-gradient(160deg, var(--c), #6B3BFF 55%, #3A1CB0); color: #fff; border: 3px solid rgba(255, 255, 255, 0.3); }
+.story-card small { color: var(--k-yellow); }
+
+/* ───── 미니게임 ───── */
+.dark-room { background: linear-gradient(180deg, #1C0C66, #2E1A9E 70%, #3A22B8); }
+.guess-btn { color: var(--ink); }
+.guess-btn.hinted { box-shadow: 0 0 0 5px var(--k-yellow), 0 0 24px 6px rgba(255, 200, 61, 0.7); }
+.studio-wall { background: linear-gradient(180deg, #1C0C66, #3A22B8); }
+.studio-wall.on { background: linear-gradient(180deg, #8A5CFF, #FF8FC8); }
+.sound-stage { background: var(--card); }
+.listen-btn { background: radial-gradient(circle at 35% 30%, #E6FBFF, #7FE3FF 45%, #2FA8F0); box-shadow: 0 10px 0 #1E6FC0, 0 18px 30px rgba(10, 40, 120, 0.4); color: var(--ink); }
+.listen-btn:active { box-shadow: 0 4px 0 #1E6FC0; }
+.sound-opt { color: var(--ink); border-color: #fff; }
+.sound-reveal b { color: #fff; }
+
+/* ───── 잠자리 ───── */
+.routine-alien { background: radial-gradient(circle at 50% 30%, #4A28E0, #1C0C66 85%); }
+.mission.done { background: linear-gradient(90deg, #1FAF8E, #5328EA 70%); }
+.mission.done .mission-title { color: #fff; }
+.check { border-color: rgba(255, 255, 255, 0.4); }
+.check.on { background: linear-gradient(180deg, #7FF0D0, #2FD8B0); }
+.tooth { background: #fff; }
+.routine-complete, .lullaby-stage { background: radial-gradient(circle at 50% 20%, #4A28E0, #1C0C66 85%); }
+.song-card { background: var(--card); color: #fff; border: 3px solid rgba(255, 255, 255, 0.26); }
+.song-btn { background: var(--k-navy); }
+.song-card.playing { box-shadow: 0 0 0 5px var(--k-yellow), var(--shadow); }
+.toggle-chip { color: var(--ink); }
+.story-text p { color: #fff; }
+
+/* ───── 보물함 ───── */
+.star-bank { background: linear-gradient(135deg, #FFDA5A, #FF9A3D); color: #3B1C00; }
+.bank-num { color: #3B1C00; }
+.bank-total { color: #3B1C00; }
+.btn.buy { background: linear-gradient(180deg, #FFDA5A, #FFB020); color: #3B1C00; }
+
+/* ═════════════ 모드 고르기 ═════════════ */
+.select-sky { background: radial-gradient(ellipse at 20% 0%, #3A1CB0 0%, transparent 55%), radial-gradient(ellipse at 90% 100%, #1A1645 0%, transparent 60%), linear-gradient(180deg, #120A3D, #06070F); }
+.mode-select { min-height: calc(100vh - 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding-top: 10px; }
+.screen-mode { padding-top: 30px; padding-bottom: 30px; }
+.abiter-logo.duo { font-size: clamp(3.2rem, 13vw, 6rem); }
+.mode-sub { color: #CFC2FF; margin: 0 0 10px; font-family: var(--font-title); font-size: 1.1rem; }
+.mode-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 20px; justify-content: center; width: 100%; }
+.mode-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 18px 24px; border-radius: 32px; text-align: center; transition: transform 0.2s; overflow: hidden; }
+.mode-card:hover { transform: translateY(-4px); }
+.mode-card b { font-size: 1.6rem; font-weight: 400; }
+.mode-card small { font-family: var(--font-body); font-size: 1rem; }
+.mode-art { position: relative; height: 170px; display: flex; align-items: flex-end; justify-content: center; }
+.mode-tag { font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.25em; }
+.mode-go { margin-top: 8px; padding: 12px 22px; border-radius: 999px; font-size: 1.05rem; }
+.mode-card.kids { background: linear-gradient(160deg, #8A5CFF, #5328EA); border: 3px solid rgba(255, 255, 255, 0.35); color: #fff; box-shadow: 0 20px 50px rgba(83, 40, 234, 0.45); }
+.mode-card.kids .mode-tag { color: var(--k-yellow); }
+.mode-card.kids .mode-go { background: linear-gradient(180deg, #FFDA5A, #FFB020); color: #3B1C00; box-shadow: 0 5px 0 #D2830A; }
+.mode-card.adult { background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(255, 255, 255, 0.14); color: #ECEBFF; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(122, 77, 255, 0.15); backdrop-filter: blur(16px); }
+.mode-card.adult b { font-family: 'Noto Sans KR', sans-serif; font-weight: 300; }
+.mode-card.adult small { color: #9AA0C3; }
+.mode-card.adult .mode-tag { color: #B8A6FF; }
+.mode-card.adult .mode-go { background: linear-gradient(135deg, #9D7BFF, #6B45F0); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 400; box-shadow: 0 8px 30px rgba(122, 77, 255, 0.45); }
+.mode-card.adult .alien-wrap { filter: brightness(0.85) saturate(0.85) drop-shadow(0 0 22px rgba(150, 120, 255, 0.45)); }
+.mode-moon { position: absolute; top: 8px; right: 30px; width: 54px; height: 54px; border-radius: 50%; background: #F5D9CC; box-shadow: 0 0 40px 10px rgba(245, 217, 204, 0.25); }
+.mode-note { color: #8F88C0; font-size: 0.88rem; max-width: 520px; }
+
+@media (max-width: 640px) {
+  .mode-cards { grid-template-columns: 1fr; }
+  .mode-art { height: 130px; }
+  .mode-art .alien-wrap { width: 120px !important; height: 130px !important; }
+  .mode-btn { padding: 6px 10px; font-size: 0.8rem; }
+  .deco-planet.p1 { width: 44px; height: 44px; }
+  .deco-planet.p1 i { top: 17px; }
+}

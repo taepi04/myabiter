@@ -17,7 +17,8 @@ export const STAGES = [
 export const getStage = (total) => [...STAGES].reverse().find((s) => total >= s.need) || STAGES[0];
 
 const defaultState = {
-  version: 1,
+  version: 2,
+  mode: null, // 'kids' | 'adult' (처음엔 모드 고르기 화면)
   alien: { ...DEFAULT_ALIEN },
   alienCreated: false,
   stars: 0,
@@ -43,6 +44,16 @@ const defaultState = {
   },
   daily: { date: '', chatTopics: [], routine: [], routineRewarded: false, story: false },
   settings: { muted: false, sfx: true, music: true, voice: false, volume: 0.7 },
+  // 성인 모드 데이터 (이 기기에만 저장)
+  adult: {
+    journal: [], // { id, date, time, mood, level, tags, note }
+    nights: [], // 성인 모드에 들어온 날짜
+    released: 0, // 생각 비우기로 날려 보낸 생각 수 (내용은 저장하지 않음)
+    timerMinutes: 30,
+    timerSound: 'rain',
+    bedtime: '23:00',
+    wake: '07:00',
+  },
 };
 
 function deepMerge(base, saved) {
@@ -90,7 +101,7 @@ export function GameProvider({ children }) {
   // 성장 감지
   const stage = getStage(state.totalStars);
   useEffect(() => {
-    if (stage.lv > prevStage.current) {
+    if (stage.lv > prevStage.current && state.mode !== 'adult') {
       setLevelUp(stage);
       play('levelUp');
     }
@@ -136,6 +147,8 @@ export function GameProvider({ children }) {
     return { ...s, daily: { ...d, ...fn(d) } };
   }), []);
   const setSettings = useCallback((patch) => setState((s) => ({ ...s, settings: { ...s.settings, ...patch } })), []);
+  const setAdult = useCallback((fn) => setState((s) => ({ ...s, adult: { ...s.adult, ...(typeof fn === 'function' ? fn(s.adult) : fn) } })), []);
+  const setMode = useCallback((mode) => setState((s) => ({ ...s, mode })), []);
 
   const resetAll = useCallback(() => {
     try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
@@ -145,8 +158,8 @@ export function GameProvider({ children }) {
 
   const value = useMemo(() => ({
     state, stage, update, earnStars, toast, toasts, isUnlocked, buy,
-    setProgress, setDaily, setSettings, resetAll, levelUp, closeLevelUp: () => setLevelUp(null),
-  }), [state, stage, update, earnStars, toast, toasts, isUnlocked, buy, setProgress, setDaily, setSettings, resetAll, levelUp]);
+    setProgress, setDaily, setSettings, setAdult, setMode, resetAll, levelUp, closeLevelUp: () => setLevelUp(null),
+  }), [state, stage, update, earnStars, toast, toasts, isUnlocked, buy, setProgress, setDaily, setSettings, setAdult, setMode, resetAll, levelUp]);
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }

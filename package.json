@@ -1,9 +1,9 @@
 {
-  "name": "my-alien-friend",
+  "name": "abiter",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
-  "description": "MY ALIEN FRIEND - 어린이를 위한 외계인 친구 만들기 & 밤의 두려움 극복 힐링 게임",
+  "description": "ABITER - 어린이와 어른을 위한 밤의 힐링 & 외계인 친구 서비스",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

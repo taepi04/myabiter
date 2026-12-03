@@ -36,7 +36,7 @@ export function BedtimeHub({ go }) {
   const done = state.daily.routine.length;
   return (
     <div className="hub">
-      <ScreenTitle emoji="🌙" title="잠자리 시간" sub={`${josa(state.alien.name, '와/과')} 함께 포근하게 잘 준비를 해요`} />
+      <ScreenTitle emoji="🌙" title="잠자리 시간" sub={`${josa(state.alien.name, '과/와')} 함께 포근하게 잘 준비를 해요`} />
       <div className="hub-alien"><Alien alien={state.alien} stage={stage.lv} size={140} mood="normal" className="float" /></div>
       <div className="hub-cards">
         <button className="hub-card routine-card" onClick={() => { play('select'); go('routine'); }}>

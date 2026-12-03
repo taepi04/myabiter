@@ -3,18 +3,39 @@ import { useGame, STAGES } from '../state/GameContext.jsx';
 import { BACKGROUNDS } from '../data/planetObjects.js';
 import { play, speak, canSpeak, unlockAudio } from '../audio/sound.js';
 import { josa } from '../utils/text.js';
+import Icon from './Icons.jsx';
+import { Logo } from '../screens/ModeSelect.jsx';
 
 // ───────── 별이 반짝이는 밤하늘 배경 ─────────
-export function Starfield({ bg = 'night', dim = false, lit = false }) {
+export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids' }) {
   const theme = BACKGROUNDS.find((b) => b.id === bg) || BACKGROUNDS[0];
   const stars = useMemo(() => Array.from({ length: 70 }, (_, i) => ({
-    i, x: Math.random() * 100, y: Math.random() * 85, s: 1 + Math.random() * 2.6, d: Math.random() * 4,
-    big: i % 11 === 0,
+    i, x: Math.random() * 100, y: Math.random() * 90, s: 1 + Math.random() * 2.4, d: Math.random() * 4,
+    big: i % 9 === 0,
   })), []);
+
+  if (mode === 'adult') {
+    return (
+      <div className={`sky adult-sky ${dim ? 'sky-dim' : ''}`} aria-hidden="true">
+        <div className="glow g1" /><div className="glow g2" /><div className="glow g3" />
+        {stars.map((s) => (
+          <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s * 0.7, height: s.s * 0.7, animationDelay: `${s.d}s` }} />
+        ))}
+      </div>
+    );
+  }
+  if (mode === 'select') {
+    return (
+      <div className="sky select-sky" aria-hidden="true">
+        {stars.map((s) => <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }} />)}
+      </div>
+    );
+  }
   return (
-    <div className={`sky ${dim ? 'sky-dim' : ''} ${lit ? 'sky-lit' : ''}`}
-      style={{ background: `linear-gradient(180deg, ${theme.colors[0]} 0%, ${theme.colors[1]} 55%, ${theme.colors[2]} 100%)` }}
+    <div className={`sky kids-sky ${dim ? 'sky-dim' : ''} ${lit ? 'sky-lit' : ''}`}
+      style={{ background: `linear-gradient(165deg, ${theme.colors[2]} 0%, ${theme.colors[1]} 45%, ${theme.colors[0]} 100%)` }}
       aria-hidden="true">
+      <div className="band b1" /><div className="band b2" /><div className="band b3" />
       {bg === 'aurora' && <div className="aurora" />}
       {bg === 'galaxy' && <div className="milkyway" />}
       {stars.map((s) => s.big ? (
@@ -22,27 +43,45 @@ export function Starfield({ bg = 'night', dim = false, lit = false }) {
       ) : (
         <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }} />
       ))}
+      <div className="deco-planet p1"><i /></div>
+      <div className="deco-planet p2" />
       <div className="moon"><div className="moon-face">◡</div></div>
-      <div className="cloud c1" /><div className="cloud c2" /><div className="cloud c3" />
+      <div className="cloud c1" /><div className="cloud c2" />
       <div className="shooting" />
     </div>
   );
 }
 
 // ───────── 상단 바: 홈 / 별 / 소리 설정 ─────────
-export function TopBar({ go, screen }) {
+export function TopBar({ go, screen, mode }) {
   const { state, stage } = useGame();
   const [open, setOpen] = useState(false);
+  const adult = mode === 'adult';
+  const homeId = adult ? 'a-home' : 'home';
+  if (mode === 'select') return null;
   return (
     <header className="topbar">
-      <button className="icon-btn" onClick={() => { play('tap'); go('home'); }} aria-label="처음 화면으로" disabled={screen === 'home'}>🏠</button>
-      <div className="topbar-mid">
-        <div className="pill star-pill" title="모은 별"><span className="spin-star">⭐</span> {state.stars}</div>
-        <div className="pill stage-pill" title="성장 단계">{stage.emoji} {stage.lv}단계</div>
-      </div>
-      <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">
-        {state.settings.muted ? '🔇' : '🔊'}
+      <button className="icon-btn" onClick={() => { play('tap'); go(homeId); }} aria-label="처음 화면으로" disabled={screen === homeId}>
+        {adult ? <Icon name="home" /> : '🏠'}
       </button>
+      <div className="topbar-mid">
+        {adult ? (
+          <Logo variant="adult small" />
+        ) : (
+          <>
+            <div className="pill star-pill" title="모은 별"><span className="spin-star">⭐</span> {state.stars}</div>
+            <div className="pill stage-pill" title="성장 단계">{stage.emoji} {stage.lv}단계</div>
+          </>
+        )}
+      </div>
+      <div className="topbar-right">
+        <button className="mode-btn" onClick={() => { play('tap'); go('mode'); }} aria-label="모드 바꾸기">
+          {adult ? <><Icon name="user" size={16} /> 성인</> : <>🧒 어린이</>}
+        </button>
+        <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">
+          {adult ? <Icon name={state.settings.muted ? 'pause' : 'wave'} /> : state.settings.muted ? '🔇' : '🔊'}
+        </button>
+      </div>
       {open && <SoundPanel onClose={() => setOpen(false)} />}
     </header>
   );
@@ -106,13 +145,36 @@ export const NAV_ITEMS = [
   { id: 'collection', emoji: '🎁', label: '보물함' },
 ];
 
+export const ADULT_NAV = [
+  { id: 'a-home', icon: 'home', label: '밤 공간' },
+  { id: 'a-talk', icon: 'chat', label: '대화' },
+  { id: 'a-sound', icon: 'wave', label: '사운드' },
+  { id: 'a-mind', icon: 'sparkle', label: '생각 비우기' },
+  { id: 'a-journal', icon: 'book', label: '감정 기록' },
+  { id: 'a-timer', icon: 'timer', label: '수면 타이머' },
+];
+
 const SECTION_OF = {
   shadow: 'adventure', shadowStudio: 'adventure', sounds: 'adventure',
   routine: 'bedtime', lullaby: 'bedtime', story: 'bedtime',
 };
 
-export function NavBar({ screen, go }) {
+export function NavBar({ screen, go, mode }) {
   const current = SECTION_OF[screen] || screen;
+  if (mode === 'select') return null;
+  if (mode === 'adult') {
+    return (
+      <nav className="navbar" aria-label="메뉴">
+        {ADULT_NAV.map((n) => (
+          <button key={n.id} className={`nav-btn ${current === n.id ? 'active' : ''}`}
+            onClick={() => go(n.id)} aria-current={current === n.id ? 'page' : undefined}>
+            <span className="nav-emoji"><Icon name={n.icon} /></span>
+            <span className="nav-label">{n.label}</span>
+          </button>
+        ))}
+      </nav>
+    );
+  }
   return (
     <nav className="navbar" aria-label="메뉴">
       {NAV_ITEMS.map((n) => (

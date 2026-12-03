@@ -302,3 +302,119 @@ export function stopSpeaking() {
 }
 
 export const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+// ───────── 성인 모드: 사운드스케이프 (끝없이 이어지는 배경 소리) ─────────
+export const SOUNDSCAPES = [
+  { id: 'rain', name: '밤비', en: 'RAIN', desc: '창가에 토독토독 내리는 비' },
+  { id: 'ocean', name: '파도', en: 'OCEAN', desc: '천천히 밀려왔다 사라지는 물결' },
+  { id: 'forest', name: '숲', en: 'FOREST', desc: '나뭇잎 사이로 지나가는 바람' },
+  { id: 'night', name: '여름밤', en: 'NIGHT', desc: '멀리서 들리는 풀벌레 소리' },
+  { id: 'fire', name: '모닥불', en: 'CAMPFIRE', desc: '타닥타닥 따뜻한 불꽃' },
+  { id: 'space', name: '우주', en: 'COSMOS', desc: '깊고 고요한 우주의 울림' },
+];
+
+let ambient = null; // { gain, nodes:[], timers:[] }
+let ambientBus = null;
+
+function ensureAmbientBus() {
+  const c = ensure();
+  if (!c) return null;
+  if (!ambientBus) {
+    ambientBus = c.createGain();
+    ambientBus.gain.value = 1;
+    ambientBus.connect(master);
+  }
+  return c;
+}
+
+export function setAmbientLevel(v) {
+  if (!ambientBus || !ctx) return;
+  ambientBus.gain.setTargetAtTime(Math.max(0, Math.min(1, v)), ctx.currentTime, 0.3);
+}
+
+function loopNoise(c, out, { type = 'lowpass', freq = 800, q = 0.7, vol = 0.1 }) {
+  const src = c.createBufferSource();
+  src.buffer = getNoise();
+  src.loop = true;
+  const f = c.createBiquadFilter();
+  f.type = type; f.frequency.value = freq; f.Q.value = q;
+  const g = c.createGain();
+  g.gain.value = vol;
+  src.connect(f); f.connect(g); g.connect(out);
+  src.start();
+  return { src, f, g };
+}
+
+function lfo(c, target, rate, depth) {
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.frequency.value = rate; g.gain.value = depth;
+  o.connect(g); g.connect(target); o.start();
+  return o;
+}
+
+export function stopAmbient() {
+  if (!ambient || !ctx) return;
+  const a = ambient;
+  ambient = null;
+  a.timers.forEach(clearTimeout);
+  a.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.5);
+  setTimeout(() => a.nodes.forEach((n) => { try { n.stop(); } catch (e) {} }), 2500);
+}
+
+export function startAmbient(id) {
+  const c = ensureAmbientBus();
+  if (!c) return;
+  stopAmbient();
+  const out = c.createGain();
+  out.gain.value = 0;
+  out.gain.setTargetAtTime(1, c.currentTime, 1.2);
+  out.connect(ambientBus);
+  const a = { gain: out, nodes: [], timers: [] };
+  ambient = a;
+  const keep = (x) => { if (x?.src) a.nodes.push(x.src); else if (x) a.nodes.push(x); return x; };
+  const every = (fn, min, max) => {
+    const tick = () => { if (ambient !== a) return; fn(); a.timers.push(setTimeout(tick, min + Math.random() * (max - min))); };
+    a.timers.push(setTimeout(tick, 400));
+  };
+  const blip = (freq, dur, vol, glideTo, type = 'sine') => {
+    const t = c.currentTime;
+    const o = c.createOscillator(); const g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (glideTo) o.frequency.exponentialRampToValueAtTime(glideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
+  };
+
+  if (id === 'rain') {
+    keep(loopNoise(c, out, { type: 'highpass', freq: 1200, vol: 0.09 }));
+    keep(loopNoise(c, out, { type: 'lowpass', freq: 500, vol: 0.05 }));
+    every(() => blip(1800 + Math.random() * 2200, 0.05, 0.02, 900), 60, 220);
+  } else if (id === 'ocean') {
+    const n = keep(loopNoise(c, out, { type: 'lowpass', freq: 520, vol: 0.12 }));
+    n.g.gain.value = 0.1;
+    keep(lfo(c, n.g.gain, 0.09, 0.09));
+    keep(lfo(c, n.f.frequency, 0.09, 260));
+  } else if (id === 'forest') {
+    const n = keep(loopNoise(c, out, { type: 'bandpass', freq: 700, q: 0.6, vol: 0.08 }));
+    keep(lfo(c, n.f.frequency, 0.05, 300));
+    every(() => { const f = 2400 + Math.random() * 1400; blip(f, 0.12, 0.02, f * 1.3); setTimeout(() => blip(f * 1.1, 0.1, 0.015, f * 0.9), 140); }, 3000, 7000);
+  } else if (id === 'night') {
+    keep(loopNoise(c, out, { type: 'lowpass', freq: 400, vol: 0.04 }));
+    every(() => { for (let k = 0; k < 3; k++) setTimeout(() => blip(4300, 0.035, 0.018), k * 70); }, 420, 620);
+  } else if (id === 'fire') {
+    keep(loopNoise(c, out, { type: 'lowpass', freq: 320, vol: 0.13 }));
+    every(() => blip(1500 + Math.random() * 3000, 0.02, 0.05, 400, 'triangle'), 80, 600);
+  } else {
+    const pad = c.createGain(); pad.gain.value = 0.05; pad.connect(out);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; lp.connect(pad);
+    [36, 43, 48, 55, 60].forEach((m, i) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = midi(m); o.detune.value = i % 2 ? 6 : -6;
+      o.connect(lp); o.start(); a.nodes.push(o);
+    });
+    keep(lfo(c, pad.gain, 0.05, 0.02));
+    every(() => blip(midi(pickNote([72, 76, 79, 83, 86])), 2.5, 0.015, null), 2500, 6000);
+  }
+}
+
+const pickNote = (arr) => arr[Math.floor(Math.random() * arr.length)];
