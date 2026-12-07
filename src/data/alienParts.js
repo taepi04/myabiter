@@ -3,7 +3,7 @@
 // unlock: { price: n } → 보물함 상점에서 별 n개로 열 수 있음
 
 export const COLORS = [
-  { id: 'mint', name: '민트', main: '#7FE6D3', shade: '#34B8A5', light: '#E2FFF9' },
+  { id: 'mint', name: '민트', main: '#A2D8C2', shade: '#6CB39B', light: '#D8F2E7' },
   { id: 'lavender', name: '라벤더', main: '#B79CFF', shade: '#7E5CE8', light: '#F0E9FF' },
   { id: 'pink', name: '딸기우유', main: '#FFB8D9', shade: '#F28FBE', light: '#FFE6F2' },
   { id: 'sky', name: '하늘', main: '#8FD0FF', shade: '#4C9BE8', light: '#E6F5FF' },
@@ -16,9 +16,9 @@ export const COLORS = [
 ];
 
 export const BODIES = [
-  { id: 'round', name: '동글이', top: 36 },
-  { id: 'bean', name: '콩알', top: 30 },
-  { id: 'jelly', name: '젤리', top: 40 },
+  { id: 'round', name: '동글이', top: 42 },
+  { id: 'bean', name: '콩알', top: 34 },
+  { id: 'jelly', name: '젤리', top: 44 },
   { id: 'drop', name: '물방울', top: 28 },
   { id: 'cloud', name: '구름빵', top: 44 },
 ];
@@ -61,6 +61,7 @@ export const WINGS = [
 
 export const HORNS = [
   { id: 'none', name: '없음' },
+  { id: 'bulbs', name: '구슬 귀' },
   { id: 'nubs', name: '꼬마 뿔' },
   { id: 'unicorn', name: '유니콘' },
   { id: 'moon', name: '초승달' },
@@ -81,7 +82,7 @@ export const ACCESSORIES = [
 ];
 
 export const PAJAMAS = [
-  { id: 'none', name: '안 입기', emoji: '🙅' },
+  { id: 'none', name: '기본 옷', emoji: '👕' },
   { id: 'stars', name: '별무늬', emoji: '⭐' },
   { id: 'moons', name: '달무늬', emoji: '🌙' },
   { id: 'stripes', name: '줄무늬', emoji: '🦓' },
@@ -111,14 +112,15 @@ export const DEFAULT_ALIEN = {
   color: 'mint',
   body: 'round',
   eyes: 'big',
-  mouth: 'smile',
-  antenna: 'double',
-  wings: 'none',
-  horns: 'none',
+  mouth: 'cat',
+  antenna: 'ball',
+  wings: 'tiny',
+  horns: 'bulbs',
   accessory: 'none',
   pajama: 'none',
   personality: 'kind',
   ability: 'starlight',
+  design: 2,
 };
 
 export const PART_GROUPS = {

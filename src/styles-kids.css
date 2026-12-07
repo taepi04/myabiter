@@ -197,7 +197,7 @@ html, body { background: var(--k-navy); }
 .mode-card.adult small { color: #9AA0C3; }
 .mode-card.adult .mode-tag { color: #B8A6FF; }
 .mode-card.adult .mode-go { background: linear-gradient(135deg, #9D7BFF, #6B45F0); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 400; box-shadow: 0 8px 30px rgba(122, 77, 255, 0.45); }
-.mode-card.adult .alien-wrap { filter: brightness(0.85) saturate(0.85) drop-shadow(0 0 22px rgba(150, 120, 255, 0.45)); }
+.mode-card.adult .alien-wrap { filter: drop-shadow(0 0 22px rgba(150, 120, 255, 0.45)); }
 .mode-moon { position: absolute; top: 8px; right: 30px; width: 54px; height: 54px; border-radius: 50%; background: #F5D9CC; box-shadow: 0 0 40px 10px rgba(245, 217, 204, 0.25); }
 .mode-note { color: #8F88C0; font-size: 0.88rem; max-width: 520px; }
 

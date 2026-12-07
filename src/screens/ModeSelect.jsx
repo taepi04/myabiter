@@ -26,14 +26,14 @@ export default function ModeSelect({ go }) {
       <p className="mode-sub">밤을 함께 건너는 외계인 친구</p>
       <div className="mode-cards">
         <button className="mode-card kids" onClick={() => choose('kids')}>
-          <div className="mode-art"><Alien alien={state.alien} size={150} mood="happy" idle={false} /></div>
+          <div className="mode-art"><Alien alien={state.alien} size={150} idle={false} variant="kids" /></div>
           <span className="mode-tag">KIDS MODE</span>
           <b>어린이 모드</b>
           <small>외계인 친구를 꾸미고, 밤 우주를 탐험해요</small>
           <span className="mode-go">시작하기 →</span>
         </button>
         <button className="mode-card adult" onClick={() => choose('adult')}>
-          <div className="mode-art"><span className="mode-moon" /><Alien alien={state.alien} size={130} idle={false} /></div>
+          <div className="mode-art"><span className="mode-moon" /><Alien alien={state.alien} size={130} idle={false} variant="adult" /></div>
           <span className="mode-tag">ADULT MODE</span>
           <b>성인 모드</b>
           <small>잠들기 전, 고요한 밤의 쉼터에 머물러요</small>

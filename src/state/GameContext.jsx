@@ -66,10 +66,21 @@ function deepMerge(base, saved) {
   return out;
 }
 
+// 예전 기본 파츠(입·안테나·날개·뿔)를 하나도 안 바꾼 저장 데이터만 새 디자인 기본값으로 바꿔요.
+function upgradeAlien(s) {
+  const a = s.alien || {};
+  if (a.design >= 2) return s;
+  const old = { mouth: 'smile', antenna: 'double', wings: 'none', horns: 'none' };
+  const untouched = Object.keys(old).every((k) => a[k] === old[k]);
+  const alien = { ...a, design: 2 };
+  if (untouched) for (const k of Object.keys(old)) alien[k] = DEFAULT_ALIEN[k];
+  return { ...s, alien };
+}
+
 function load() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) return deepMerge(defaultState, JSON.parse(raw));
+    if (raw) return upgradeAlien(deepMerge(defaultState, JSON.parse(raw)));
   } catch (e) { /* 저장소를 못 써도 게임은 계속 */ }
   return defaultState;
 }
