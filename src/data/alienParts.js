@@ -1,4 +1,5 @@
-// 외계인 꾸미기 파츠 데이터
+// 외계인 꾸미기 파츠 데이터 (펠트 인형 사진: 눈 × 입 조합 + 소품)
+// 색·머리 모양·안테나·뿔은 사진으로 바꿀 수 없어서 꾸미기에서 뺐어요 (예전 저장 데이터 호환용으로만 남겨 둠).
 // unlock: { stage: n } → 외계인이 n단계로 자라면 자동으로 열림
 // unlock: { price: n } → 보물함 상점에서 별 n개로 열 수 있음
 
@@ -24,22 +25,16 @@ export const BODIES = [
 ];
 
 export const EYES = [
-  { id: 'big', name: '초롱초롱' },
-  { id: 'sparkle', name: '반짝반짝' },
+  { id: 'big', name: '두 눈' },
   { id: 'one', name: '외눈' },
-  { id: 'three', name: '세눈' },
+  { id: 'three', name: '세눈', unlock: { stage: 2 } },
   { id: 'sleepy', name: '졸린 눈' },
-  { id: 'heart', name: '하트 눈', unlock: { stage: 2 } },
-  { id: 'star', name: '별 눈', unlock: { stage: 2 } },
 ];
 
 export const MOUTHS = [
-  { id: 'smile', name: '방긋' },
-  { id: 'open', name: '와아' },
-  { id: 'cat', name: '고양이' },
-  { id: 'o', name: '오!' },
-  { id: 'tongue', name: '메롱' },
+  { id: 'smile', name: '기본 입' },
   { id: 'tooth', name: '뻐드렁니' },
+  { id: 'tongue', name: '메롱' },
 ];
 
 export const ANTENNAS = [
@@ -53,10 +48,7 @@ export const ANTENNAS = [
 
 export const WINGS = [
   { id: 'none', name: '없음' },
-  { id: 'fairy', name: '요정' },
-  { id: 'angel', name: '천사' },
-  { id: 'butterfly', name: '나비' },
-  { id: 'tiny', name: '아기 날개' },
+  { id: 'angel', name: '천사 날개', unlock: { price: 10 } },
 ];
 
 export const HORNS = [
@@ -70,15 +62,8 @@ export const HORNS = [
 
 export const ACCESSORIES = [
   { id: 'none', name: '없음' },
-  { id: 'bow', name: '리본' },
-  { id: 'nightcap', name: '수면 모자' },
-  { id: 'glasses', name: '동글 안경' },
-  { id: 'flower', name: '꽃핀' },
-  { id: 'scarf', name: '목도리' },
-  { id: 'headphones', name: '헤드폰', unlock: { price: 8 } },
-  { id: 'crown', name: '별 왕관', unlock: { stage: 2 } },
-  { id: 'necklace', name: '달 목걸이', unlock: { price: 10 } },
-  { id: 'cape', name: '수호자 망토', unlock: { stage: 4 } },
+  { id: 'star', name: '머리 위 별', unlock: { stage: 2 } },
+  { id: 'nightcap', name: '수면 모자', unlock: { price: 8 } },
 ];
 
 export const PAJAMAS = [
@@ -109,28 +94,20 @@ export const NAME_SUGGESTIONS = ['뽀글이', '별똥이', '몽실이', '반짝�
 
 export const DEFAULT_ALIEN = {
   name: '뽀글이',
-  color: 'mint',
-  body: 'round',
   eyes: 'big',
-  mouth: 'cat',
-  antenna: 'ball',
-  wings: 'tiny',
-  horns: 'bulbs',
+  mouth: 'smile',
+  wings: 'none',
   accessory: 'none',
   pajama: 'none',
   personality: 'kind',
   ability: 'starlight',
-  design: 2,
+  design: 3,
 };
 
 export const PART_GROUPS = {
-  color: COLORS,
-  body: BODIES,
   eyes: EYES,
   mouth: MOUTHS,
-  antenna: ANTENNAS,
   wings: WINGS,
-  horns: HORNS,
   accessory: ACCESSORIES,
 };
 

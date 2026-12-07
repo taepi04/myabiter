@@ -9,9 +9,9 @@ const SAVE_KEY = 'my-alien-friend-save-v1';
 // 성장 단계: 지금까지 모은 별(totalStars) 기준. 별을 써도 성장은 줄지 않아요.
 export const STAGES = [
   { lv: 1, name: '첫 만남', need: 0, emoji: '🥚', desc: '작고 귀여운 외계인. 작은 빛을 낼 수 있어요.', rewards: ['기본 별빛 능력'] },
-  { lv: 2, name: '친구 되기', need: 5, emoji: '🤝', desc: '모든 대화가 열리고, 새 표정과 액세서리가 생겨요.', rewards: ['대화 전부 열림', '하트 눈 · 별 눈', '별 왕관'] },
-  { lv: 3, name: '빛의 발견', need: 20, emoji: '✨', desc: '몸에서 별빛이 나와요! 특별한 행성 장식도 생겨요.', rewards: ['반짝이는 별빛 효과', '무지개 다리 · 작은 행성', '황금별 색', '오로라 배경'] },
-  { lv: 4, name: '밤의 수호자', need: 45, emoji: '🛡️', desc: '밤을 지키는 멋진 수호자가 되었어요!', rewards: ['수호자 후광 · 궤도 별', '수호자 망토', '은하수 색 · 배경', '꿈 수정'] },
+  { lv: 2, name: '친구 되기', need: 5, emoji: '🤝', desc: '모든 대화가 열리고, 새 표정과 액세서리가 생겨요.', rewards: ['대화 전부 열림', '세눈', '머리 위 별'] },
+  { lv: 3, name: '빛의 발견', need: 20, emoji: '✨', desc: '몸에서 별빛이 나와요! 특별한 행성 장식도 생겨요.', rewards: ['반짝이는 별빛 효과', '무지개 다리 · 작은 행성', '오로라 배경'] },
+  { lv: 4, name: '밤의 수호자', need: 45, emoji: '🛡️', desc: '밤을 지키는 멋진 수호자가 되었어요!', rewards: ['수호자 후광 · 궤도 별', '은하수 배경', '꿈 수정'] },
 ];
 
 export const getStage = (total) => [...STAGES].reverse().find((s) => total >= s.need) || STAGES[0];
@@ -66,14 +66,19 @@ function deepMerge(base, saved) {
   return out;
 }
 
-// 예전 기본 파츠(입·안테나·날개·뿔)를 하나도 안 바꾼 저장 데이터만 새 디자인 기본값으로 바꿔요.
+// 예전(그림) 외계인 저장 데이터를 사진 외계인 파츠로 옮겨요.
 function upgradeAlien(s) {
   const a = s.alien || {};
-  if (a.design >= 2) return s;
-  const old = { mouth: 'smile', antenna: 'double', wings: 'none', horns: 'none' };
-  const untouched = Object.keys(old).every((k) => a[k] === old[k]);
-  const alien = { ...a, design: 2 };
-  if (untouched) for (const k of Object.keys(old)) alien[k] = DEFAULT_ALIEN[k];
+  if (a.design >= 3) return s;
+  const pickOr = (v, ok, fallback) => (ok.includes(v) ? v : fallback);
+  const alien = {
+    ...a,
+    design: 3,
+    eyes: pickOr(a.eyes, ['big', 'one', 'three', 'sleepy'], 'big'),
+    mouth: pickOr(a.mouth, ['smile', 'tooth', 'tongue'], 'smile'),
+    wings: a.wings === 'angel' ? 'angel' : 'none',
+    accessory: a.accessory === 'crown' ? 'star' : pickOr(a.accessory, ['star', 'nightcap'], 'none'),
+  };
   return { ...s, alien };
 }
 
@@ -180,8 +185,8 @@ export const useGame = () => useContext(GameContext);
 // 보물함 상점/목록에서 쓰는 전체 아이템 카탈로그
 export function getCatalog() {
   return [
-    { category: 'color', title: '외계인 색', items: PART_GROUPS.color },
-    { category: 'eyes', title: '표정', items: PART_GROUPS.eyes },
+    { category: 'eyes', title: '눈', items: PART_GROUPS.eyes },
+    { category: 'wings', title: '날개', items: PART_GROUPS.wings.filter((w) => w.id !== 'none') },
     { category: 'accessory', title: '액세서리', items: PART_GROUPS.accessory.filter((a) => a.id !== 'none') },
     { category: 'object', title: '행성 장식', items: PLANET_OBJECTS },
     { category: 'background', title: '특별한 배경', items: BACKGROUNDS },
