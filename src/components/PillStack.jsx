@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
-// 수면 모드를 켤 때 화면 가운데에 잠깐 나오는 인트로.
+// 수면 모드 홈 가운데에서 계속 도는 애니메이션.
 // 둥근 알약 다섯 개가 위아래로 쌓여, 길이가 늘었다 줄었다 하고(가끔 동그라미가 될 만큼),
 // 안에서 흐릿한 색 덩어리가 천천히 흘러요. 원래 레퍼런스보다 훨씬 어둡고 깊은 밤 색.
 
@@ -162,28 +162,4 @@ export function PillStack({ className = '' }) {
   }, []);
 
   return <canvas ref={ref} className={`pill-stack ${className}`} aria-hidden="true" />;
-}
-
-// 수면 모드 진입 인트로: 가운데 애니메이션 → 잠시 뒤 스르르 사라져요. 화면을 누르면 바로 넘어가요.
-export default function SleepIntro({ onDone, duration = 4200 }) {
-  const [leaving, setLeaving] = useState(false);
-
-  useEffect(() => {
-    const t1 = setTimeout(() => setLeaving(true), duration);
-    return () => clearTimeout(t1);
-  }, [duration]);
-
-  useEffect(() => {
-    if (!leaving) return undefined;
-    const t2 = setTimeout(onDone, 900);
-    return () => clearTimeout(t2);
-  }, [leaving, onDone]);
-
-  return (
-    <div className={`sleep-intro ${leaving ? 'leaving' : ''}`} onClick={() => setLeaving(true)} role="presentation">
-      <PillStack />
-      <p className="sleep-intro-text">천천히, 숨을 고르는 시간</p>
-      <span className="sleep-intro-skip">화면을 누르면 넘어가요</span>
-    </div>
-  );
 }

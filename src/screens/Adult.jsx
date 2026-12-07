@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Alien from '../components/Alien.jsx';
+import { PillStack } from '../components/PillStack.jsx';
 import NightScene from '../components/NightScene.jsx';
 import Icon from '../components/Icons.jsx';
 import { Modal } from '../components/UI.jsx';
@@ -54,7 +55,7 @@ export function AdultHome({ go }) {
 
   return (
     <div className="a-home">
-      <NightScene className="a-hero">
+      <NightScene className="a-hero" moon={false} center={<PillStack />}>
         <div className="a-hero-alien"><Alien alien={alien} stage={1} size={150} mood={check?.id === 'tired' ? 'tired' : 'normal'} className="a-float" /></div>
       </NightScene>
       <div className="a-hero-text">
