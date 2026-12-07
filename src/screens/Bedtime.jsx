@@ -406,8 +406,8 @@ export function Story({ go }) {
           <p className="the-end">- 끝 - 🌙 좋은 꿈 꾸세요</p>
           {path.length > 0 && <p className="hint">내가 고른 길: {path.join(' → ')}</p>}
           <div className="row-btns center">
-            <button className="btn secondary" onClick={() => open(story.id)}>🔁 다른 길로 다시 듣기</button>
-            <button className="btn primary" onClick={() => { stopSpeaking(); setStoryId(null); }}>📚 다른 이야기</button>
+            <button className="btn secondary" onClick={() => open(story.id)}>🔁 같은 이야기, 다른 결말</button>
+            <button className="btn primary" onClick={() => { stopSpeaking(); setStoryId(null); }}>📚 새 이야기 고르기</button>
           </div>
         </div>
       )}

@@ -75,8 +75,8 @@ export function TopBar({ go, screen, mode }) {
         )}
       </div>
       <div className="topbar-right">
-        <button className="mode-btn" onClick={() => { play('tap'); go('mode'); }} aria-label="모드 바꾸기">
-          {adult ? <><Icon name="user" size={16} /> 성인</> : <>🧒 어린이</>}
+        <button className="mode-btn" onClick={() => { play('tap'); go('mode'); }} aria-label="어린이 모드와 성인 모드 바꾸기" title={adult ? '지금은 성인 모드예요. 누르면 모드를 바꿀 수 있어요' : '지금은 어린이 모드예요. 누르면 모드를 바꿀 수 있어요'}>
+          <span aria-hidden="true">⇄</span> 모드<span className="mb-long"> 바꾸기</span>
         </button>
         <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">
           {adult ? <Icon name={state.settings.muted ? 'pause' : 'wave'} /> : state.settings.muted ? '🔇' : '🔊'}
@@ -116,7 +116,7 @@ function SoundPanel({ onClose }) {
         </label>
         <Toggle emoji="🎵" label="배경 음악" on={s.music} onChange={(v) => setSettings({ music: v })} />
         <Toggle emoji="✨" label="효과음" on={s.sfx} onChange={(v) => { setSettings({ sfx: v }); }} />
-        {canSpeak() && <Toggle emoji="🗣️" label="글 자동으로 읽어주기" on={s.voice} onChange={(v) => setSettings({ voice: v })} />}
+        {canSpeak() && <Toggle emoji="🗣️" label="글 자동으로 읽어주기" on={s.voice} onChange={(v) => setSettings({ voice: v, voiceTouched: true })} />}
         <details className="parents">
           <summary>👪 보호자 안내</summary>
           <p>이 게임은 회원가입이나 개인정보를 받지 않아요. 진행 기록은 이 기기의 브라우저에만 저장돼요.</p>

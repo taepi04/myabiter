@@ -73,7 +73,13 @@ const DEFAULT_REPLIES = [
   '오늘 밤은 정답을 찾지 않아도 괜찮아요. 그냥 여기 머물러요.',
 ];
 
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
+// 방금 한 답변이 연달아 나오지 않도록 직전 답변은 빼고 골라요.
+let lastReply = '';
+const pick = (a) => {
+  const pool = a.length > 1 ? a.filter((x) => x !== lastReply) : a;
+  lastReply = pool[Math.floor(Math.random() * pool.length)];
+  return lastReply;
+};
 
 export function alienReply(text) {
   const t = text.replace(/\s+/g, ' ');
