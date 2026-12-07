@@ -49,7 +49,7 @@ export default function NightScene({ children, compact = false, className = '', 
           </radialGradient>
         </defs>
 
-        <rect width="400" height="300" fill="url(#ns-sky)" />
+        {landscape && <rect width="400" height="300" fill="url(#ns-sky)" />}
         {stars.map((s) => <circle key={s.i} cx={s.x} cy={s.y} r={s.r} fill="#E8E6FF" className="ns-star" style={{ animationDelay: `${s.d}s` }} />)}
 
         {/* 달 */}

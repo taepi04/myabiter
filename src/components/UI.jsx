@@ -5,6 +5,7 @@ import { play, speak, canSpeak, unlockAudio } from '../audio/sound.js';
 import { josa } from '../utils/text.js';
 import Icon from './Icons.jsx';
 import { Logo } from '../screens/ModeSelect.jsx';
+import FlowGradient from './FlowGradient.jsx';
 
 // ───────── 별이 반짝이는 밤하늘 배경 ─────────
 export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids' }) {
@@ -17,10 +18,7 @@ export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids
   if (mode === 'adult') {
     return (
       <div className={`sky adult-sky ${dim ? 'sky-dim' : ''}`} aria-hidden="true">
-        <div className="glow g1" /><div className="glow g2" /><div className="glow g3" />
-        {stars.map((s) => (
-          <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s * 0.7, height: s.s * 0.7, animationDelay: `${s.d}s` }} />
-        ))}
+        <FlowGradient />
       </div>
     );
   }
