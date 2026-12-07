@@ -55,9 +55,7 @@ export function AdultHome({ go }) {
 
   return (
     <div className="a-home">
-      <NightScene className="a-hero" moon={false} center={<PillStack />}>
-        <div className="a-hero-alien"><Alien alien={alien} stage={1} size={150} mood={check?.id === 'tired' ? 'tired' : 'normal'} className="a-float" /></div>
-      </NightScene>
+      <NightScene className="a-hero" moon={false} landscape={false} center={<PillStack />} />
       <div className="a-hero-text">
         <span className="a-eyebrow">ABITER · MIDNIGHT SANCTUARY</span>
         <h1>{greeting()}</h1>

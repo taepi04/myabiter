@@ -337,3 +337,8 @@
 @media (max-width: 640px) {
   .night-scene-center { top: auto; bottom: 40%; height: 30%; }
 }
+/* 풍경 없이 밤하늘만: 애니메이션을 가운데에 크게 */
+.night-scene.no-land .night-scene-center { top: 46%; bottom: auto; height: 54%; transform: translate(-50%, -50%); }
+@media (max-width: 640px) {
+  .night-scene.no-land .night-scene-center { top: 56%; height: 40%; }
+}

@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 
 // 성인 모드의 몰입형 밤 풍경: 달빛, 고요한 숲, 잔잔한 호수와 달 그림자.
 // 외부 이미지 없이 SVG로 그려요. children(외계인 등)은 호숫가 위에 올라가요.
-export default function NightScene({ children, compact = false, className = '', moon = true, center = null }) {
+export default function NightScene({ children, compact = false, className = '', moon = true, landscape = true, center = null }) {
   const stars = useMemo(() => Array.from({ length: 46 }, (_, i) => ({
-    i, x: Math.random() * 400, y: Math.random() * 140, r: 0.4 + Math.random() * 1.1, d: (Math.random() * 5).toFixed(1),
-  })), []);
+    i, x: Math.random() * 400, y: Math.random() * (landscape ? 140 : 300), r: 0.4 + Math.random() * 1.1, d: (Math.random() * 5).toFixed(1),
+  })), [landscape]);
   const flies = useMemo(() => Array.from({ length: 9 }, (_, i) => ({
     i, x: 40 + Math.random() * 320, y: 170 + Math.random() * 40, d: (Math.random() * 6).toFixed(1),
   })), []);
@@ -22,7 +22,7 @@ export default function NightScene({ children, compact = false, className = '', 
   );
 
   return (
-    <div className={`night-scene ${compact ? 'compact' : ''} ${className}`}>
+    <div className={`night-scene ${compact ? 'compact' : ''} ${landscape ? '' : 'no-land'} ${className}`}>
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="ns-sky" x1="0" y1="0" x2="0" y2="1">
@@ -62,6 +62,8 @@ export default function NightScene({ children, compact = false, className = '', 
           </>
         )}
 
+        {landscape && (
+          <>
         {/* 먼 언덕과 숲 */}
         <path d="M0 196 Q60 160 120 178 T240 170 T400 180 L400 210 L0 210 Z" fill="#1E2452" />
         <g fill="#161B42">
@@ -89,6 +91,8 @@ export default function NightScene({ children, compact = false, className = '', 
             <circle cx={f.x} cy={f.y} r="1.1" fill="#FFF4C2" />
           </g>
         ))}
+          </>
+        )}
       </svg>
       {center && <div className="night-scene-center">{center}</div>}
       {children && <div className="night-scene-stage">{children}</div>}
