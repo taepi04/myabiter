@@ -91,7 +91,6 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 .mode-kids .chip.selected { background: var(--k2-yellow); box-shadow: 0 4px 0 var(--k2-yellow-lip); }
 
 /* ───── 홈: 외계인이 서 있는 받침대 ───── */
-.mode-kids .home .abiter-logo { text-shadow: 0 6px 0 var(--k2-lip); }
 .mode-kids .home .logo-sub, .mode-kids .home .logo-small { color: var(--k2-text-soft); }
 .mode-kids .home-stage .alien-shadow {
   position: relative; width: 210px; height: 46px; margin: -26px auto 0; filter: none; animation: none; border-radius: 50%;
@@ -141,3 +140,26 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 
 @media (prefers-reduced-motion: reduce) { .mode-kids .kids-sky::after { animation: none; } }
 .mode-kids .home-buttons { margin-top: 22px; }
+
+
+/* ───── 로고: 통통하고 동글동글한 한 가지 색 (모드 고르기 · 어린이 홈) ───── */
+.abiter-logo.chunky {
+  font-family: 'Fredoka', 'Jua', sans-serif; font-weight: 700; font-size: clamp(4rem, 16vw, 7.4rem); line-height: 0.95;
+  color: #FFF8EC; letter-spacing: -0.01em; text-transform: lowercase; align-items: flex-end; gap: 0.01em;
+  text-shadow: 0 5px 0 rgba(10, 9, 40, 0.55), 0 14px 24px rgba(5, 4, 30, 0.35);
+}
+.abiter-logo.chunky.duo { font-size: clamp(4.2rem, 17vw, 8rem); }
+.abiter-logo.chunky .logo-ch { display: inline-block; transform-origin: 50% 90%; animation: logoBob 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
+/* 손으로 빚은 것처럼 글자마다 살짝 다른 기울기·높이 */
+.abiter-logo.chunky .logo-ch:nth-child(1) { --r: -4deg; --y: 2px; }
+.abiter-logo.chunky .logo-ch:nth-child(2) { --r: 3deg; --y: -3px; }
+.abiter-logo.chunky .logo-ch:nth-child(3) { --r: -2deg; --y: 1px; }
+.abiter-logo.chunky .logo-ch:nth-child(4) { --r: 4deg; --y: -2px; }
+.abiter-logo.chunky .logo-ch:nth-child(5) { --r: -3deg; --y: 2px; }
+.abiter-logo.chunky .logo-ch:nth-child(6) { --r: 2deg; --y: -1px; }
+.abiter-logo.chunky .logo-star { top: 0.02em; right: -0.32em; width: 0.26em; height: 0.26em; background: #FFF8EC; }
+@keyframes logoBob {
+  0%, 100% { transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(calc(var(--y, 0px) - 4px)) rotate(calc(var(--r, 0deg) * -0.6)); }
+}
+@media (prefers-reduced-motion: reduce) { .abiter-logo.chunky .logo-ch { animation: none; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); } }

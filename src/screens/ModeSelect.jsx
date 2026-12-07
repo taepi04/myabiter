@@ -2,10 +2,22 @@ import Alien from '../components/Alien.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import { play, canSpeak } from '../audio/sound.js';
 
+// 로고: 어린이 쪽은 통통하고 동글동글한 한 가지 색 글자가 살짝씩 들썩여요. 수면 모드는 예전처럼 가는 글자.
+const LOGO_LETTERS = [...'abiter'];
 export function Logo({ variant = 'kids' }) {
+  if (variant.includes('adult')) {
+    return (
+      <div className={`abiter-logo ${variant}`} aria-label="ABITER">
+        <span>ABIT</span><span className="er">ER</span><i className="logo-star" />
+      </div>
+    );
+  }
   return (
-    <div className={`abiter-logo ${variant}`} aria-label="ABITER">
-      <span>ABIT</span><span className="er">ER</span><i className="logo-star" />
+    <div className={`abiter-logo chunky ${variant}`} role="img" aria-label="ABITER">
+      {LOGO_LETTERS.map((ch, i) => (
+        <span key={i} className="logo-ch" style={{ '--i': i }} aria-hidden="true">{ch}</span>
+      ))}
+      <i className="logo-star" aria-hidden="true" />
     </div>
   );
 }
