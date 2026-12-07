@@ -330,3 +330,27 @@
   .a-sched { gap: 8px; }
   .a-time { padding: 14px 8px; }
 }
+
+/* ───── 수면 모드 인트로: 가운데 알약 애니메이션 ───── */
+.sleep-intro {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: radial-gradient(ellipse at 50% 45%, #0E0C24 0%, #06060F 55%, #020207 100%);
+  animation: sleepIntroIn 0.9s ease-out both;
+  cursor: pointer;
+}
+.sleep-intro.leaving { animation: sleepIntroOut 0.9s ease-in both; pointer-events: none; }
+.sleep-intro .pill-stack {
+  width: min(64vw, 340px); aspect-ratio: 4 / 5; display: block;
+  filter: drop-shadow(0 0 40px rgba(70, 50, 160, 0.35));
+  animation: sleepStackIn 1.4s cubic-bezier(.2, .8, .2, 1) both;
+}
+.sleep-intro-text { margin: 0; color: #A9A6D8; font-family: 'Noto Sans KR', sans-serif; font-weight: 300; font-size: 1.05rem; letter-spacing: 0.08em; opacity: 0; animation: sleepTextIn 1.2s 0.8s ease-out forwards; }
+.sleep-intro-skip { position: absolute; bottom: 28px; color: #4E4C78; font-size: 0.78rem; letter-spacing: 0.04em; }
+@keyframes sleepIntroIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sleepIntroOut { to { opacity: 0; } }
+@keyframes sleepStackIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes sleepTextIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sleep-intro, .sleep-intro .pill-stack, .sleep-intro-text { animation-duration: 0.01s; animation-delay: 0s; }
+}

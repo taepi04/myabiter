@@ -18,6 +18,7 @@ export default function ModeSelect({ go }) {
     // 글을 아직 못 읽는 아이를 위해 어린이 모드는 '읽어 주기'를 켜고 시작해요 (소리 설정에서 직접 바꾼 적이 있으면 그대로 둬요)
     if (mode === 'kids' && canSpeak() && !state.settings.voiceTouched) setSettings({ voice: true });
     setMode(mode);
+    if (mode === 'adult') window.dispatchEvent(new Event('abiter:sleep-intro'));
     go(mode === 'adult' ? 'a-home' : 'home');
   };
   return (

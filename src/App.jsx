@@ -12,6 +12,7 @@ import Collection from './screens/Collection.jsx';
 import ModeSelect from './screens/ModeSelect.jsx';
 import { AdultHome, AdultTalk, AdultSound, AdultMind, AdultJournal, AdultTimer } from './screens/Adult.jsx';
 import { useNight, onTimerDone } from './state/nightStore.js';
+import SleepIntro from './components/SleepIntro.jsx';
 
 const SCREENS = {
   home: Home,
@@ -52,6 +53,14 @@ export default function App() {
   const night = useNight();
   useEffect(() => { onTimerDone(() => toast('타이머가 끝났어요. 좋은 꿈 꾸세요', '🌙')); }, [toast]);
   const [sleepMode, setSleepMode] = useState(false);
+  // 수면 모드를 켤 때 가운데에 잠깐 나오는 인트로 애니메이션
+  const [intro, setIntro] = useState(false);
+  useEffect(() => {
+    const show = () => setIntro(true);
+    window.addEventListener('abiter:sleep-intro', show);
+    return () => window.removeEventListener('abiter:sleep-intro', show);
+  }, []);
+  const endIntro = useCallback(() => setIntro(false), []);
   // 브라우저는 화면을 한 번 눌러야 소리를 낼 수 있어서, 그 전까지 안내를 보여 줘요
   const [audioReady, setAudioReady] = useState(false);
 
@@ -128,6 +137,7 @@ export default function App() {
       )}
       <Toasts />
       <LevelUpModal />
+      {intro && <SleepIntro onDone={endIntro} />}
     </div>
   );
 }
