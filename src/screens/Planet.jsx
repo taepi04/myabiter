@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Alien from '../components/Alien.jsx';
 import PlanetObject, { OBJECT_EFFECTS } from '../components/PlanetObjects.jsx';
 import { Burst, Modal, ScreenTitle } from '../components/UI.jsx';
+import { StarRating } from '../components/StarRating.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import { PLANET_OBJECTS, BACKGROUNDS, findObject } from '../data/planetObjects.js';
 import { play } from '../audio/sound.js';
@@ -10,6 +11,14 @@ import { pick, uid } from '../utils/text.js';
 const BASE_SIZE = { lake: 22, rainbow: 22, cloudBed: 16, moonHouse: 17, starTree: 16 };
 const MAX_ITEMS = 40;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// 별점에 따라 외계인이 하는 말
+const RATING_LINES = {
+  1: '앗, 아직 아쉽구나! 같이 더 꾸며 보자!',
+  2: '조금 더 꾸미면 훨씬 예뻐질 거야!',
+  3: '괜찮은 행성이야! 뭘 더 놓아 볼까?',
+  4: '우와, 정말 멋진 행성이야!',
+  5: '최고! 우리 행성이 우주에서 제일 좋아! ✨',
+};
 const PLANET_LINES = ['우리 행성 최고야!', '여기 너무 포근해~', '같이 산책하자!', '반짝반짝 예쁘다!', '다음엔 뭘 놓을까?'];
 
 function lockText(item) {
@@ -168,6 +177,12 @@ export default function Planet() {
     }
   };
 
+  const rating = state.planet.rating || 0;
+  const rate = (n) => {
+    play(n >= 4 ? 'magic' : 'pop');
+    update((s) => ({ planet: { ...s.planet, rating: n } }));
+  };
+
   const setBg = (bg) => {
     if (!isUnlocked('background', bg)) { play('soft'); toast(lockText(bg), '🔒'); return; }
     play('magic');
@@ -231,6 +246,7 @@ export default function Planet() {
 
       </div>
 
+      <div className="planet-side">
       <div className="card palette-card">
         <div className="planet-actions">
           <button className="btn primary" onClick={save}>💾 행성 저장하기</button>
@@ -259,6 +275,13 @@ export default function Planet() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="card rating-card">
+        <h3>행성이 맘에 드시나요?</h3>
+        <StarRating value={rating} onValueChange={rate} size={28} label="내 행성 별점" />
+        <p className="rating-line" aria-live="polite">{rating ? RATING_LINES[rating] : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
+      </div>
       </div>
       </div>
 
