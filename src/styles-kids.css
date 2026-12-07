@@ -1,6 +1,6 @@
 /* ═════════════ ABITER · KIDS MODE — Colorful Space Playground ═════════════
    선명한 바이올렛 우주 + 딥 네이비 타일 + 노랑/시안/오렌지 포인트.
-   기본 styles.css 위에 덮어써요. (성인 모드는 styles-adult.css에서 .mode-adult로 다시 덮어써요) */
+   기본 styles.css 위에 덮어써요. (수면 모드는 styles-adult.css에서 .mode-adult로 다시 덮어써요) */
 :root {
   --k-violet: #6B3BFF;
   --k-violet-2: #5328EA;
