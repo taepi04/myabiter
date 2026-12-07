@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import './PreviewRail.css';
 
 // 프리뷰 레일: 작은 눈금이 늘어선 링크 내비게이션.
 // 눈금에 마우스를 올리거나, 톡 누르거나, 키보드로 고르면 그 목적지의 미리보기 카드가 나타나요.
