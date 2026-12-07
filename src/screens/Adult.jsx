@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Alien from '../components/Alien.jsx';
 import { PillStack } from '../components/PillStack.jsx';
+import { PreviewRail } from '../components/PreviewRail.jsx';
 import NightScene from '../components/NightScene.jsx';
 import Icon from '../components/Icons.jsx';
 import { Modal } from '../components/UI.jsx';
@@ -78,42 +79,41 @@ export function AdultHome({ go }) {
         )}
       </section>
 
-      <section className="a-grid">
-        <button className="a-glass a-tile" onClick={() => go('a-timer')}>
-          <Icon name="timer" />
-          <b>수면 타이머</b>
-          <span className="a-tile-big">{timerOn ? fmt(timeLeft(night)) : `${adult.timerMinutes}분`}</span>
-          <small>{night.endAt ? '천천히 잠드는 중' : night.pausedLeft != null ? '잠시 멈춤' : '맞춰 두고 잠들기'}</small>
-        </button>
-        <button className="a-glass a-tile" onClick={() => go('a-sound')}>
-          <Icon name="wave" />
-          <b>사운드스케이프</b>
-          <span className="a-tile-big">{night.playing && scene ? scene.name : '쉬는 중'}</span>
-          <small>{night.playing ? '재생 중 · 눌러서 조절' : '빗소리, 파도, 숲…'}</small>
-        </button>
-        <button className="a-glass a-tile" onClick={() => go('a-mind')}>
-          <Icon name="sparkle" />
-          <b>생각 비우기</b>
-          <span className="a-tile-big">{adult.released}</span>
-          <small>지금까지 보낸 생각</small>
-        </button>
-        <button className="a-glass a-tile" onClick={() => go('a-journal')}>
-          <Icon name="book" />
-          <b>감정 기록</b>
-          <span className="a-tile-big">{last ? findMood(last.mood).name : '—'}</span>
-          <small>{last ? `${last.date.slice(5).replace('-', '/')} 마지막 기록` : '오늘의 마음 남기기'}</small>
-        </button>
-      </section>
-
-      <section className="a-glass a-talk-cta">
-        <Alien alien={alien} size={72} idle={false} />
-        <div>
-          <b>{alien.name}에게 오늘 이야기하기</b>
-          <small>판단하지 않고 조용히 들어 줄게요</small>
-        </div>
-        <button className="a-btn" onClick={() => go('a-talk')}>대화하기</button>
-        <button className="a-btn ghost" onClick={() => go('create')}>친구 꾸미기</button>
-      </section>
+      <PreviewRail
+        items={[
+          {
+            id: 'a-timer', href: '#a-timer', label: '수면 타이머', icon: <Icon name="timer" />,
+            stat: timerOn ? fmt(timeLeft(night)) : `${adult.timerMinutes}분`,
+            description: night.endAt ? '천천히 잠드는 중이에요. 소리는 조금씩 작아져요.' : night.pausedLeft != null ? '잠시 멈춰 있어요.' : '시간을 맞춰 두고 편하게 잠들어요.',
+          },
+          {
+            id: 'a-sound', href: '#a-sound', label: '사운드스케이프', icon: <Icon name="wave" />,
+            stat: night.playing && scene ? scene.name : '쉬는 중',
+            description: night.playing ? '재생 중이에요. 눌러서 소리를 조절해요.' : '빗소리, 파도, 숲… 잠들기 좋은 소리를 골라요.',
+          },
+          {
+            id: 'a-mind', href: '#a-mind', label: '생각 비우기', icon: <Icon name="sparkle" />,
+            stat: adult.released, description: '머릿속 생각을 적어서 밤하늘로 날려 보내요.', note: '지금까지 보낸 생각',
+          },
+          {
+            id: 'a-journal', href: '#a-journal', label: '감정 기록', icon: <Icon name="book" />,
+            stat: last ? findMood(last.mood).name : '—',
+            description: '오늘의 마음을 짧게 남겨요.', note: last ? `${last.date.slice(5).replace('-', '/')} 마지막 기록` : undefined,
+          },
+          {
+            id: 'a-talk', href: '#a-talk', label: '대화하기', icon: <Icon name="chat" />,
+            description: `${alien.name}에게 오늘 이야기를 해요. 판단하지 않고 조용히 들어 줄게요.`,
+          },
+          {
+            id: 'create', href: '#create', label: '친구 꾸미기', icon: <Icon name="user" />,
+            description: `${alien.name}의 눈과 입, 소품을 골라 꾸며요.`,
+          },
+        ]}
+        defaultActiveId="a-timer"
+        orientation="horizontal"
+        className="a-rail"
+        label="수면 모드 바로가기"
+      />
     </div>
   );
 }

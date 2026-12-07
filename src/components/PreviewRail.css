@@ -1,0 +1,54 @@
+/* ───── 프리뷰 레일 (수면 모드 홈 바로가기) ───── */
+.preview-rail { position: relative; display: flex; gap: 10px; }
+.preview-rail.is-horizontal { flex-direction: column; }
+.preview-rail.is-vertical { flex-direction: row; }
+.pr-stage { position: relative; flex: 1; min-height: 0; }
+.pr-card {
+  position: absolute; display: block; box-sizing: border-box; width: min(340px, 100%); padding: 20px 22px; text-decoration: none; color: var(--a-ink, #ECEBFF);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(122, 77, 255, 0.12);
+  transition: left 0.5s cubic-bezier(.2, .8, .2, 1), top 0.5s cubic-bezier(.2, .8, .2, 1), border-color 0.2s;
+}
+.pr-card:hover, .pr-card:focus-visible { border-color: rgba(157, 123, 255, 0.55); outline: none; }
+.is-horizontal .pr-card { bottom: 6px; left: clamp(min(170px, 50%), var(--pr-pos), calc(100% - min(170px, 50%))); transform: translateX(-50%); }
+.is-vertical .pr-card { left: 8px; top: clamp(90px, var(--pr-pos), calc(100% - 90px)); transform: translateY(-50%); }
+.pr-card-body { display: flex; flex-direction: column; gap: 6px; animation: prIn 0.35s ease-out both; }
+.pr-card-head { display: flex; align-items: center; gap: 10px; }
+.pr-card-head b { font-size: 0.95rem; font-weight: 400; color: var(--a-sub, #9AA0C3); }
+.pr-icon { display: inline-flex; color: var(--a-violet, #9D7BFF); }
+.pr-stat { font-size: 1.9rem; font-weight: 300; color: #fff; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.pr-desc { font-size: 0.92rem; color: #C9C6EA; line-height: 1.5; }
+.pr-note { color: var(--a-dim, #6C7299); font-size: 0.8rem; }
+.pr-go { margin-top: 4px; font-size: 0.82rem; color: var(--a-violet, #9D7BFF); }
+@keyframes prIn { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+.pr-rail { display: flex; }
+.is-horizontal .pr-rail { flex-direction: row; height: 64px; }
+.is-vertical .pr-rail { flex-direction: column; width: 150px; order: -1; }
+.pr-slot { position: relative; flex: 1; display: flex; justify-content: center; }
+.is-vertical .pr-slot { align-items: center; justify-content: flex-start; }
+.pr-tick { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 10px; text-decoration: none; border-radius: 12px; outline: none; }
+.is-vertical .pr-tick { flex-direction: row; }
+.pr-tick:focus-visible { box-shadow: 0 0 0 2px rgba(157, 123, 255, 0.7); }
+.pr-mark { display: block; width: 2px; height: 14px; border-radius: 2px; background: rgba(236, 235, 255, 0.35); transition: height 0.3s cubic-bezier(.2, .8, .2, 1), width 0.3s cubic-bezier(.2, .8, .2, 1), background 0.3s, box-shadow 0.3s; }
+.is-vertical .pr-mark { width: 14px; height: 2px; }
+.pr-tick:hover .pr-mark { height: 20px; background: rgba(236, 235, 255, 0.6); }
+.is-vertical .pr-tick:hover .pr-mark { width: 20px; height: 2px; }
+.pr-slot.active .pr-mark { height: 30px; background: #B79CFF; box-shadow: 0 0 14px rgba(157, 123, 255, 0.9); }
+.is-vertical .pr-slot.active .pr-mark { width: 30px; height: 2px; }
+.pr-tick-label { font-size: 0.74rem; color: var(--a-dim, #6C7299); white-space: nowrap; transition: color 0.3s; }
+.pr-slot.active .pr-tick-label { color: #E4DEFF; }
+.pr-minors { position: absolute; left: 50%; width: 100%; top: 6px; height: 14px; display: flex; justify-content: space-evenly; align-items: flex-start; pointer-events: none; }
+.is-vertical .pr-minors { left: 10px; top: 50%; width: 14px; height: 100%; flex-direction: column; align-items: flex-start; }
+.pr-minor { width: 1px; height: 8px; background: rgba(236, 235, 255, 0.14); }
+.is-vertical .pr-minor { width: 8px; height: 1px; }
+.a-rail { height: 300px; }
+@media (max-width: 640px) {
+  .a-rail { height: 300px; }
+  .is-horizontal .pr-tick-label { position: absolute; top: 44px; opacity: 0; transition: opacity 0.3s; }
+  .is-horizontal .pr-slot.active .pr-tick-label { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-card, .pr-mark { transition: none; }
+  .pr-card-body { animation: none; }
+}
