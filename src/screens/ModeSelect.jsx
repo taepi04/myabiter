@@ -1,6 +1,6 @@
 import Alien from '../components/Alien.jsx';
 import { useGame } from '../state/GameContext.jsx';
-import { play } from '../audio/sound.js';
+import { play, canSpeak } from '../audio/sound.js';
 
 export function Logo({ variant = 'kids' }) {
   return (
@@ -12,9 +12,11 @@ export function Logo({ variant = 'kids' }) {
 
 // 처음 들어왔을 때, 또는 상단의 모드 버튼을 눌렀을 때 보이는 화면
 export default function ModeSelect({ go }) {
-  const { state, setMode } = useGame();
+  const { state, setMode, setSettings } = useGame();
   const choose = (mode) => {
     play('select');
+    // 글을 아직 못 읽는 아이를 위해 어린이 모드는 '읽어 주기'를 켜고 시작해요 (소리 설정에서 직접 바꾼 적이 있으면 그대로 둬요)
+    if (mode === 'kids' && canSpeak() && !state.settings.voiceTouched) setSettings({ voice: true });
     setMode(mode);
     go(mode === 'adult' ? 'a-home' : 'home');
   };
@@ -38,6 +40,7 @@ export default function ModeSelect({ go }) {
           <span className="mode-go">들어가기 →</span>
         </button>
       </div>
+      <p className="mode-sound-hint">🔊 화면을 한 번 누르면 소리가 켜져요</p>
       <p className="mode-note">회원가입 없이 이 기기에만 기록이 저장돼요. 모드는 언제든 위쪽 버튼으로 바꿀 수 있어요.</p>
     </div>
   );

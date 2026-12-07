@@ -52,6 +52,30 @@ export default function App() {
   const night = useNight();
   useEffect(() => { onTimerDone(() => toast('타이머가 끝났어요. 좋은 꿈 꾸세요', '🌙')); }, [toast]);
   const [sleepMode, setSleepMode] = useState(false);
+  // 브라우저는 화면을 한 번 눌러야 소리를 낼 수 있어서, 그 전까지 안내를 보여 줘요
+  const [audioReady, setAudioReady] = useState(false);
+
+  // 수면 타이머가 도는 동안 화면이 꺼지지 않게 해요 (화면이 꺼지면 브라우저가 소리를 멈춰요)
+  const timerRunning = !!night.endAt;
+  useEffect(() => {
+    if (!timerRunning || !('wakeLock' in navigator)) return undefined;
+    let lock = null;
+    let alive = true;
+    const request = async () => {
+      try {
+        const l = await navigator.wakeLock.request('screen');
+        if (alive) lock = l; else l.release();
+      } catch { /* 지원하지 않거나 거부되면 그냥 넘어가요 */ }
+    };
+    const onVisible = () => { if (document.visibilityState === 'visible') request(); };
+    request();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      alive = false;
+      document.removeEventListener('visibilitychange', onVisible);
+      lock?.release?.();
+    };
+  }, [timerRunning]);
 
   useEffect(() => {
     const onHash = () => setScreen(readHash());
@@ -68,7 +92,7 @@ export default function App() {
 
   // 첫 터치에서 오디오를 깨우고 배경음악을 시작해요 (브라우저 자동재생 규칙)
   useEffect(() => {
-    const first = () => { unlockAudio(); setMusicWanted(true); };
+    const first = () => { unlockAudio(); setMusicWanted(true); setAudioReady(true); };
     window.addEventListener('pointerdown', first, { once: true });
     return () => window.removeEventListener('pointerdown', first);
   }, []);
@@ -99,6 +123,9 @@ export default function App() {
         <Screen go={go} setSleepMode={setSleepMode} />
       </main>
       <NavBar screen={shown} go={go} mode={mode} />
+      {!audioReady && !state.settings.muted && shown !== 'mode' && (
+        <div className="sound-hint" role="status">🔊 화면을 한 번 누르면 소리가 켜져요</div>
+      )}
       <Toasts />
       <LevelUpModal />
     </div>

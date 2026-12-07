@@ -526,6 +526,7 @@ export function AdultTimer({ go, setSleepMode }) {
             </label>
           </div>
           <p className="a-note">목표 수면 시간 {sleepSpan(state.adult.bedtime, state.adult.wake)}. 알람은 휴대폰 시계 앱에서 맞춰 주세요.</p>
+          <p className="a-note">휴대폰 화면이 꺼지면 소리가 멈출 수 있어요. 화면을 끄는 대신 아래 '화면 어둡게'를 눌러 주세요.</p>
           <button className="a-btn ghost wide" onClick={() => setDimMode(true)}>화면 어둡게 하고 쉬기</button>
         </section>
       </div>
