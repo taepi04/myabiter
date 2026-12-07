@@ -1,9 +1,10 @@
-// 외계인 꾸미기 파츠 데이터
+// 외계인 꾸미기 파츠 데이터 (펠트 인형 사진: 눈 × 입 조합 + 소품)
+// 색·머리 모양·안테나·뿔은 사진으로 바꿀 수 없어서 꾸미기에서 뺐어요 (예전 저장 데이터 호환용으로만 남겨 둠).
 // unlock: { stage: n } → 외계인이 n단계로 자라면 자동으로 열림
 // unlock: { price: n } → 보물함 상점에서 별 n개로 열 수 있음
 
 export const COLORS = [
-  { id: 'mint', name: '민트', main: '#7FE6D3', shade: '#34B8A5', light: '#E2FFF9' },
+  { id: 'mint', name: '민트', main: '#A2D8C2', shade: '#6CB39B', light: '#D8F2E7' },
   { id: 'lavender', name: '라벤더', main: '#B79CFF', shade: '#7E5CE8', light: '#F0E9FF' },
   { id: 'pink', name: '딸기우유', main: '#FFB8D9', shade: '#F28FBE', light: '#FFE6F2' },
   { id: 'sky', name: '하늘', main: '#8FD0FF', shade: '#4C9BE8', light: '#E6F5FF' },
@@ -16,30 +17,24 @@ export const COLORS = [
 ];
 
 export const BODIES = [
-  { id: 'round', name: '동글이', top: 36 },
-  { id: 'bean', name: '콩알', top: 30 },
-  { id: 'jelly', name: '젤리', top: 40 },
+  { id: 'round', name: '동글이', top: 42 },
+  { id: 'bean', name: '콩알', top: 34 },
+  { id: 'jelly', name: '젤리', top: 44 },
   { id: 'drop', name: '물방울', top: 28 },
   { id: 'cloud', name: '구름빵', top: 44 },
 ];
 
 export const EYES = [
-  { id: 'big', name: '초롱초롱' },
-  { id: 'sparkle', name: '반짝반짝' },
+  { id: 'big', name: '두 눈' },
   { id: 'one', name: '외눈' },
-  { id: 'three', name: '세눈' },
+  { id: 'three', name: '세눈', unlock: { stage: 2 } },
   { id: 'sleepy', name: '졸린 눈' },
-  { id: 'heart', name: '하트 눈', unlock: { stage: 2 } },
-  { id: 'star', name: '별 눈', unlock: { stage: 2 } },
 ];
 
 export const MOUTHS = [
-  { id: 'smile', name: '방긋' },
-  { id: 'open', name: '와아' },
-  { id: 'cat', name: '고양이' },
-  { id: 'o', name: '오!' },
-  { id: 'tongue', name: '메롱' },
+  { id: 'smile', name: '기본 입' },
   { id: 'tooth', name: '뻐드렁니' },
+  { id: 'tongue', name: '메롱' },
 ];
 
 export const ANTENNAS = [
@@ -53,14 +48,12 @@ export const ANTENNAS = [
 
 export const WINGS = [
   { id: 'none', name: '없음' },
-  { id: 'fairy', name: '요정' },
-  { id: 'angel', name: '천사' },
-  { id: 'butterfly', name: '나비' },
-  { id: 'tiny', name: '아기 날개' },
+  { id: 'angel', name: '천사 날개', unlock: { price: 10 } },
 ];
 
 export const HORNS = [
   { id: 'none', name: '없음' },
+  { id: 'bulbs', name: '구슬 귀' },
   { id: 'nubs', name: '꼬마 뿔' },
   { id: 'unicorn', name: '유니콘' },
   { id: 'moon', name: '초승달' },
@@ -69,19 +62,12 @@ export const HORNS = [
 
 export const ACCESSORIES = [
   { id: 'none', name: '없음' },
-  { id: 'bow', name: '리본' },
-  { id: 'nightcap', name: '수면 모자' },
-  { id: 'glasses', name: '동글 안경' },
-  { id: 'flower', name: '꽃핀' },
-  { id: 'scarf', name: '목도리' },
-  { id: 'headphones', name: '헤드폰', unlock: { price: 8 } },
-  { id: 'crown', name: '별 왕관', unlock: { stage: 2 } },
-  { id: 'necklace', name: '달 목걸이', unlock: { price: 10 } },
-  { id: 'cape', name: '수호자 망토', unlock: { stage: 4 } },
+  { id: 'star', name: '머리 위 별', unlock: { stage: 2 } },
+  { id: 'nightcap', name: '수면 모자', unlock: { price: 8 } },
 ];
 
 export const PAJAMAS = [
-  { id: 'none', name: '안 입기', emoji: '🙅' },
+  { id: 'none', name: '기본 옷', emoji: '👕' },
   { id: 'stars', name: '별무늬', emoji: '⭐' },
   { id: 'moons', name: '달무늬', emoji: '🌙' },
   { id: 'stripes', name: '줄무늬', emoji: '🦓' },
@@ -108,27 +94,20 @@ export const NAME_SUGGESTIONS = ['뽀글이', '별똥이', '몽실이', '반짝�
 
 export const DEFAULT_ALIEN = {
   name: '뽀글이',
-  color: 'mint',
-  body: 'round',
   eyes: 'big',
   mouth: 'smile',
-  antenna: 'double',
   wings: 'none',
-  horns: 'none',
   accessory: 'none',
   pajama: 'none',
   personality: 'kind',
   ability: 'starlight',
+  design: 3,
 };
 
 export const PART_GROUPS = {
-  color: COLORS,
-  body: BODIES,
   eyes: EYES,
   mouth: MOUTHS,
-  antenna: ANTENNAS,
   wings: WINGS,
-  horns: HORNS,
   accessory: ACCESSORIES,
 };
 

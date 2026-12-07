@@ -3,14 +3,13 @@ import Alien from '../components/Alien.jsx';
 import { Burst, Modal, ScreenTitle } from '../components/UI.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import {
-  COLORS, BODIES, EYES, MOUTHS, ANTENNAS, WINGS, HORNS, ACCESSORIES,
+  EYES, MOUTHS, WINGS, ACCESSORIES,
   PERSONALITIES, ABILITIES, NAME_SUGGESTIONS,
 } from '../data/alienParts.js';
 import { play } from '../audio/sound.js';
 import { pick, josa } from '../utils/text.js';
 
 const TABS = [
-  { id: 'shape', emoji: '🎨', label: '색·모양' },
   { id: 'face', emoji: '👀', label: '얼굴' },
   { id: 'deco', emoji: '🦄', label: '꾸미기' },
   { id: 'heart', emoji: '💖', label: '마음' },
@@ -18,19 +17,13 @@ const TABS = [
 ];
 
 const SECTIONS = {
-  shape: [
-    { key: 'color', title: '몸 색깔', items: COLORS, swatch: true, cat: 'color' },
-    { key: 'body', title: '머리·몸 모양', items: BODIES },
-  ],
   face: [
     { key: 'eyes', title: '눈 모양', items: EYES, cat: 'eyes', zoom: true },
     { key: 'mouth', title: '입 모양', items: MOUTHS, zoom: true },
   ],
   deco: [
-    { key: 'antenna', title: '안테나', items: ANTENNAS },
-    { key: 'wings', title: '날개', items: WINGS },
-    { key: 'horns', title: '뿔', items: HORNS },
-    { key: 'accessory', title: '액세서리', items: ACCESSORIES, cat: 'accessory' },
+    { key: 'accessory', title: '머리 장식', items: ACCESSORIES, cat: 'accessory' },
+    { key: 'wings', title: '날개', items: WINGS, cat: 'wings' },
   ],
 };
 
@@ -43,7 +36,7 @@ function lockText(item) {
 export default function CreateAlien({ go }) {
   const { state, stage, update, earnStars, isUnlocked, toast } = useGame();
   const [draft, setDraft] = useState(() => ({ ...state.alien }));
-  const [tab, setTab] = useState('shape');
+  const [tab, setTab] = useState('face');
   const [done, setDone] = useState(false);
   const [mood, setMood] = useState('normal');
 
@@ -68,13 +61,9 @@ export default function CreateAlien({ go }) {
     const free = (list, cat) => list.filter((i) => !cat || isUnlocked(cat, i));
     setDraft((d) => ({
       ...d,
-      color: pick(free(COLORS, 'color')).id,
-      body: pick(BODIES).id,
       eyes: pick(free(EYES, 'eyes')).id,
       mouth: pick(MOUTHS).id,
-      antenna: pick(ANTENNAS).id,
-      wings: pick(WINGS).id,
-      horns: pick(HORNS).id,
+      wings: pick(free(WINGS, 'wings')).id,
       accessory: pick(free(ACCESSORIES, 'accessory')).id,
     }));
     setMood('surprised');
@@ -135,7 +124,7 @@ export default function CreateAlien({ go }) {
                           <span className="swatch" style={{ background: item.gradient ? `linear-gradient(135deg, ${item.gradient.join(',')})` : item.main }} />
                         ) : (
                           <span className={`thumb ${section.zoom ? 'zoom' : ''}`}>
-                            <Alien alien={{ ...draft, [section.key]: item.id }} stage={1} size={section.zoom ? 120 : 70} idle={false} still />
+                            <Alien alien={{ ...draft, [section.key]: item.id }} stage={1} size={section.zoom ? 170 : 70} idle={false} still />
                           </span>
                         )}
                         <span className="option-name">{item.name}</span>

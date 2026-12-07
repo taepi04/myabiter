@@ -244,7 +244,11 @@ p { line-height: 1.6; }
 .alien-aura { animation: auraPulse 3.5s ease-in-out infinite; }
 @keyframes auraPulse { 50% { opacity: 0.65; } }
 .halo { animation: glowPulse 2s ease-in-out infinite; filter: drop-shadow(0 0 6px #ffe68a); }
-.orbit { animation: gentleSpin 10s linear infinite; transform-origin: 100px 120px; }
+.orbit { animation: gentleSpin 10s linear infinite; transform-origin: 260px 300px; }
+.alien-bounce svg { animation: alienBounce 0.7s ease-out; }
+@keyframes alienBounce { 0%, 100% { transform: translateY(0) scale(1); } 30% { transform: translateY(-14px) scale(1.03, 0.97); } 60% { transform: translateY(0) scale(0.98, 1.02); } }
+.wing-flap { animation: wingFlap 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 70%; }
+@keyframes wingFlap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.06) translateY(-4px); } }
 .twinkle { animation: twinkleSvg 2.2s ease-in-out infinite; }
 .twinkle.d1 { animation-delay: 0.4s; } .twinkle.d2 { animation-delay: 0.9s; } .twinkle.d3 { animation-delay: 1.4s; }
 @keyframes twinkleSvg { 50% { opacity: 0.3; } }
@@ -299,7 +303,7 @@ p { line-height: 1.6; }
 .swatch.rect { border-radius: 14px; width: 80px; }
 .thumb { display: block; width: 70px; height: 70px; overflow: hidden; border-radius: 16px; background: linear-gradient(180deg, #f6f1ff, #ece2ff); }
 .thumb .alien-wrap { display: block; }
-.thumb.zoom .alien-wrap { margin: -44px 0 0 -25px; }
+.thumb.zoom .alien-wrap { margin: -66px 0 0 -45px; }
 .thumb.obj { padding: 6px; }
 .choice-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .choice-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 10px; border-radius: 20px; background: #fff; border: 3px solid #eee5ff; text-align: center; transition: transform 0.12s; }

@@ -99,9 +99,9 @@
 .mode-adult .volume { color: var(--a-ink); }
 .mode-adult .toast { background: rgba(23, 24, 58, 0.92); color: var(--a-ink); border: 1px solid rgba(157, 123, 255, 0.4); backdrop-filter: blur(12px); font-family: var(--font-title); font-weight: 400; }
 .mode-adult .bubble { background: rgba(255, 255, 255, 0.92); }
-.mode-adult .alien-wrap { filter: brightness(0.86) saturate(0.82) drop-shadow(0 0 22px rgba(150, 120, 255, 0.35)); }
+.mode-adult .alien-wrap { filter: drop-shadow(0 0 22px rgba(150, 120, 255, 0.35)); }
 .mode-adult .alien-wrap .alien-wrap { filter: none; }
-.mode-adult .thumb .alien-wrap { filter: brightness(0.9) saturate(0.85); }
+.mode-adult .thumb .alien-wrap { filter: none; }
 
 /* 성인 모드의 외계인 꾸미기 화면 */
 .mode-adult .create-preview { background: radial-gradient(circle at 50% 35%, #2A2160, #0B0C1F 80%); }

@@ -12,8 +12,9 @@ function ItemPreview({ category, item, alien }) {
     case 'color':
       return <span className="swatch big" style={{ background: item.gradient ? `linear-gradient(135deg, ${item.gradient.join(',')})` : item.main }} />;
     case 'eyes':
+    case 'wings':
     case 'accessory':
-      return <span className={`thumb ${category === 'eyes' ? 'zoom' : ''}`}><Alien alien={{ ...alien, [category]: item.id }} size={category === 'eyes' ? 120 : 70} idle={false} still /></span>;
+      return <span className={`thumb ${category === 'eyes' ? 'zoom' : ''}`}><Alien alien={{ ...alien, [category]: item.id }} size={category === 'eyes' ? 170 : 70} idle={false} still /></span>;
     case 'object':
       return <span className="thumb obj"><PlanetObject type={item.id} /></span>;
     case 'background':
