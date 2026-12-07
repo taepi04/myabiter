@@ -75,7 +75,7 @@ export function TopBar({ go, screen, mode }) {
         )}
       </div>
       <div className="topbar-right">
-        <button className="mode-btn" onClick={() => { play('tap'); go('mode'); }} aria-label="어린이 모드와 성인 모드 바꾸기" title={adult ? '지금은 성인 모드예요. 누르면 모드를 바꿀 수 있어요' : '지금은 어린이 모드예요. 누르면 모드를 바꿀 수 있어요'}>
+        <button className="mode-btn" onClick={() => { play('tap'); go('mode'); }} aria-label="어린이 모드와 수면 모드 바꾸기" title={adult ? '지금은 수면 모드예요. 누르면 모드를 바꿀 수 있어요' : '지금은 어린이 모드예요. 누르면 모드를 바꿀 수 있어요'}>
           <span aria-hidden="true">⇄</span> 모드<span className="mb-long"> 바꾸기</span>
         </button>
         <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">

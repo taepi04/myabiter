@@ -34,8 +34,8 @@ export default function ModeSelect({ go }) {
         </button>
         <button className="mode-card adult" onClick={() => choose('adult')}>
           <div className="mode-art"><span className="mode-moon" /><Alien alien={state.alien} size={130} idle={false} /></div>
-          <span className="mode-tag">ADULT MODE</span>
-          <b>성인 모드</b>
+          <span className="mode-tag">SLEEP MODE</span>
+          <b>수면 모드</b>
           <small>잠들기 전, 고요한 밤의 쉼터에 머물러요</small>
           <span className="mode-go">들어가기 →</span>
         </button>

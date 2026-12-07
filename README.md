@@ -5,8 +5,8 @@
 어린이와 어른이 함께 쓰는 밤의 힐링 서비스입니다. 처음 들어오면 모드를 고르고, 위쪽 버튼으로 언제든 바꿀 수 있어요.
 
 - **KIDS MODE · Colorful Space Playground**: 선명한 바이올렛 우주 게임. 외계인 친구를 꾸미고, 탐험하고, 대화하면서 밤이 무섭지 않게 도와줘요. (4~7세도 혼자 할 수 있게 설계)
-- **ADULT MODE · Midnight Sanctuary**: 거의 검은 딥 네이비 배경과 반투명 글래스 카드로 만든 고요한 밤의 쉼터. 달빛 숲과 호수 풍경, 사운드스케이프, 수면 타이머, 감정 기록, 생각 비우기, 외계인과의 차분한 대화.
-- **ABITER 외계인**: 둥근 머리와 짧은 몸, 큰 검은 눈, 보라색 구슬 안테나를 가진 매끄러운 민트색 3D 피규어 스타일. 두 모드에서 같은 캐릭터를 쓰고, 성인 모드에서는 더 차분한 조명으로 보여요.
+- **SLEEP MODE · Midnight Sanctuary**: 거의 검은 딥 네이비 배경과 반투명 글래스 카드로 만든 고요한 밤의 쉼터. 달빛 숲과 호수 풍경, 사운드스케이프, 수면 타이머, 감정 기록, 생각 비우기, 외계인과의 차분한 대화.
+- **ABITER 외계인**: 둥근 머리와 짧은 몸, 큰 검은 눈, 보라색 구슬 안테나를 가진 매끄러운 민트색 3D 피규어 스타일. 두 모드에서 같은 캐릭터를 쓰고, 수면 모드에서는 더 차분한 조명으로 보여요.
 
 - 회원가입·개인정보 입력 없음 (기록은 이 기기 브라우저의 localStorage에만 저장)
 - 외부 이미지·오디오·유료 에셋 없음: 그래픽은 SVG/CSS/이모지, 소리는 Web Audio API로 직접 만듦
@@ -27,7 +27,7 @@
 | 🌙 **잠자리** | **잠자리 미션 5개** (양치 미니게임, 외계인 잠옷 입히기, 인사, 오늘 기분 이야기, 자장가) → 완료 시 칭찬 + 별 · **자장가 3곡** (반복, 화면 어둡게 하기) · **꿈나라 이야기 4편**: 선택에 따라 결말이 달라지는 동화 (총 15개 결말), 🔈 읽어 주기 |
 | 🎁 **보물함** | 가진 별 / 모은 별, 성장 단계, 기록, 별로 아이템 열기(상점), 그림자 도감 |
 
-### 🌙 성인 모드 (Midnight Sanctuary)
+### 🌙 수면 모드 (Midnight Sanctuary)
 
 | 메뉴 | 내용 |
 |---|---|
@@ -113,15 +113,15 @@ my-alien-friend/
    ├─ App.jsx                       # 화면 전환(해시 라우팅), 배경, 메뉴
    ├─ styles.css                    # 전체 디자인
    ├─ styles-kids.css               # 어린이 모드 테마 (선명한 바이올렛 우주)
-   ├─ styles-adult.css              # 성인 모드 테마 (.mode-adult, 글래스모피즘)
-   ├─ state/GameContext.jsx         # 게임 상태, 모드, localStorage 저장, 별·성장·상점, 성인 기록
-   ├─ state/nightStore.js           # 성인 모드 사운드스케이프·수면 타이머 (화면 이동에도 유지)
+   ├─ styles-adult.css              # 수면 모드 테마 (.mode-adult, 글래스모피즘)
+   ├─ state/GameContext.jsx         # 게임 상태, 모드, localStorage 저장, 별·성장·상점, 수면 모드 기록
+   ├─ state/nightStore.js           # 수면 모드 사운드스케이프·수면 타이머 (화면 이동에도 유지)
    ├─ audio/sound.js                # Web Audio 효과음·배경음악·밤의 소리·자장가·읽어주기
    ├─ components/
    │  ├─ Alien.jsx                  # SVG 외계인 캐릭터 (파츠 조합, 표정, 성장 효과, 눈 따라보기)
    │  ├─ PlanetObjects.jsx          # 행성 장식 SVG 그림과 누름 효과
-   │  ├─ NightScene.jsx             # 성인 모드 달빛 숲·호수 풍경 (SVG)
-   │  ├─ Icons.jsx                  # 성인 모드 선 아이콘
+   │  ├─ NightScene.jsx             # 수면 모드 달빛 숲·호수 풍경 (SVG)
+   │  ├─ Icons.jsx                  # 수면 모드 선 아이콘
    │  └─ UI.jsx                     # 밤하늘, 상단 바, 소리 설정, 메뉴, 모달, 말풍선, 성장 바
    ├─ screens/
    │  ├─ Home.jsx  CreateAlien.jsx  MyAlien.jsx  Planet.jsx
@@ -129,7 +129,7 @@ my-alien-friend/
    │  ├─ Bedtime.jsx                # 잠자리 미션, 자장가, 꿈나라 이야기
    │  ├─ Collection.jsx             # 보물함
    │  ├─ ModeSelect.jsx             # 모드 고르기 + ABITER 로고
-   │  └─ Adult.jsx                  # 성인 모드 6개 화면
+   │  └─ Adult.jsx                  # 수면 모드 6개 화면
    ├─ data/                         # 파츠, 대화, 동화, 그림자·소리, 행성 장식 데이터
    └─ utils/text.js                 # 한국어 조사 자동 처리(이/가, 은/는 …) 등
 ```

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 // 성인 모드의 몰입형 밤 풍경: 달빛, 고요한 숲, 잔잔한 호수와 달 그림자.
 // 외부 이미지 없이 SVG로 그려요. children(외계인 등)은 호숫가 위에 올라가요.
-export default function NightScene({ children, compact = false, className = '' }) {
+export default function NightScene({ children, compact = false, className = '', moon = true, center = null }) {
   const stars = useMemo(() => Array.from({ length: 46 }, (_, i) => ({
     i, x: Math.random() * 400, y: Math.random() * 140, r: 0.4 + Math.random() * 1.1, d: (Math.random() * 5).toFixed(1),
   })), []);
@@ -53,10 +53,14 @@ export default function NightScene({ children, compact = false, className = '' }
         {stars.map((s) => <circle key={s.i} cx={s.x} cy={s.y} r={s.r} fill="#E8E6FF" className="ns-star" style={{ animationDelay: `${s.d}s` }} />)}
 
         {/* 달 */}
-        <circle cx="200" cy="92" r="110" fill="url(#ns-moon-glow)" />
-        <circle cx="200" cy="92" r="44" fill="#F5D9CC" />
-        <circle cx="186" cy="82" r="7" fill="#EBC6B8" opacity="0.6" />
-        <circle cx="214" cy="104" r="5" fill="#EBC6B8" opacity="0.5" />
+        {moon && (
+          <>
+            <circle cx="200" cy="92" r="110" fill="url(#ns-moon-glow)" />
+            <circle cx="200" cy="92" r="44" fill="#F5D9CC" />
+            <circle cx="186" cy="82" r="7" fill="#EBC6B8" opacity="0.6" />
+            <circle cx="214" cy="104" r="5" fill="#EBC6B8" opacity="0.5" />
+          </>
+        )}
 
         {/* 먼 언덕과 숲 */}
         <path d="M0 196 Q60 160 120 178 T240 170 T400 180 L400 210 L0 210 Z" fill="#1E2452" />
@@ -70,7 +74,7 @@ export default function NightScene({ children, compact = false, className = '' }
 
         {/* 호수 */}
         <rect x="0" y="206" width="400" height="94" fill="url(#ns-lake)" />
-        <ellipse cx="200" cy="246" rx="34" ry="44" fill="url(#ns-reflect)" className="ns-reflect" />
+        {moon && <ellipse cx="200" cy="246" rx="34" ry="44" fill="url(#ns-reflect)" className="ns-reflect" />}
         <g stroke="#B8A6E8" strokeWidth="1" opacity="0.35" strokeLinecap="round" className="ns-ripples">
           <path d="M150 226 H182" /><path d="M214 232 H252" /><path d="M120 252 H160" /><path d="M236 262 H282" /><path d="M170 276 H206" />
         </g>
@@ -86,6 +90,7 @@ export default function NightScene({ children, compact = false, className = '' }
           </g>
         ))}
       </svg>
+      {center && <div className="night-scene-center">{center}</div>}
       {children && <div className="night-scene-stage">{children}</div>}
     </div>
   );
