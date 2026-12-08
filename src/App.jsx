@@ -13,6 +13,7 @@ import ModeSelect from './screens/ModeSelect.jsx';
 import { AdultHome, AdultTalk, AdultSound, AdultMind, AdultJournal, AdultTimer } from './screens/Adult.jsx';
 import { useNight, onTimerDone } from './state/nightStore.js';
 import { Ico } from './components/Ico.jsx';
+import Footer from './components/Footer.jsx';
 
 const SCREENS = {
   home: Home,
@@ -122,6 +123,7 @@ export default function App() {
       <TopBar go={go} screen={shown} mode={mode} />
       <main className={`screen screen-${shown}`} key={shown}>
         <Screen go={go} setSleepMode={setSleepMode} />
+        <Footer />
       </main>
       <NavBar screen={shown} go={go} mode={mode} />
       {!audioReady && !state.settings.muted && shown !== 'mode' && (
