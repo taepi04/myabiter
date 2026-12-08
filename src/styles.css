@@ -662,3 +662,8 @@ p { line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .sound-hint { animation: none; } }
 .mode-btn { white-space: nowrap; }
 @media (max-width: 430px) { .mode-kids .mode-btn .mb-long { display: none; } }
+
+
+/* ───── 행성 장식 그림: 불이 켜지면 더 밝게 ───── */
+.po-lit { filter: brightness(1.12) saturate(1.1) drop-shadow(0 0 6px rgba(255, 229, 138, 0.9)); }
+.po-glow { animation: twinkleSvg 2.4s ease-in-out infinite; }
