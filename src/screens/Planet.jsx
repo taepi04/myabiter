@@ -7,6 +7,7 @@ import { useGame } from '../state/GameContext.jsx';
 import { PLANET_OBJECTS, BACKGROUNDS, findObject } from '../data/planetObjects.js';
 import { play } from '../audio/sound.js';
 import { pick, uid } from '../utils/text.js';
+import { IconText, Ico } from '../components/Ico.jsx';
 
 const BASE_SIZE = { lake: 22, rainbow: 22, cloudBed: 16, moonHouse: 17, starTree: 16 };
 const MAX_ITEMS = 40;
@@ -234,11 +235,11 @@ export default function Planet() {
         {sel && (
           <div className="item-toolbar" onPointerDown={(e) => e.stopPropagation()}>
             <span className="tb-name"><span className="tb-thumb"><PlanetObject type={sel.type} /></span>{findObject(sel.type)?.name}</span>
-            <button className="btn round" onClick={() => { play('tap'); changeSel((it) => ({ scale: clamp(+(it.scale - 0.2).toFixed(1), 0.5, 2.2) })); }} aria-label="작게">➖</button>
-            <button className="btn round" onClick={() => { play('tap'); changeSel((it) => ({ scale: clamp(+(it.scale + 0.2).toFixed(1), 0.5, 2.2) })); }} aria-label="크게">➕</button>
-            <button className="btn round" onClick={() => { play('tap'); changeSel((it) => ({ flip: !it.flip })); }} aria-label="뒤집기">↔️</button>
-            <button className="btn round danger" onClick={() => { play('whoosh'); setItems((l) => l.filter((it) => it.id !== selected)); setSelected(null); }} aria-label="치우기">🗑️</button>
-            <button className="btn small" onClick={() => setSelected(null)}>완료 ✔</button>
+            <button className="btn round" onClick={() => { play('tap'); changeSel((it) => ({ scale: clamp(+(it.scale - 0.2).toFixed(1), 0.5, 2.2) })); }} aria-label="작게"><Ico e="➖" /></button>
+            <button className="btn round" onClick={() => { play('tap'); changeSel((it) => ({ scale: clamp(+(it.scale + 0.2).toFixed(1), 0.5, 2.2) })); }} aria-label="크게"><Ico e="➕" /></button>
+            <button className="btn round" onClick={() => { play('tap'); changeSel((it) => ({ flip: !it.flip })); }} aria-label="뒤집기"><Ico e="↔️" /></button>
+            <button className="btn round danger" onClick={() => { play('whoosh'); setItems((l) => l.filter((it) => it.id !== selected)); setSelected(null); }} aria-label="치우기"><Ico e="🗑️" /></button>
+            <button className="btn small" onClick={() => setSelected(null)}>완료 <Ico e="✔" /></button>
           </div>
         )}
         {items.length === 0 && <div className="planet-empty">장식 상자에서 골라 행성에 놓아 봐요!</div>}
@@ -249,10 +250,10 @@ export default function Planet() {
       <div className="planet-side">
       <div className="card palette-card">
         <div className="planet-actions">
-          <button className="btn primary" onClick={save}>💾 행성 저장하기</button>
-          <button className="btn ghost small" onClick={() => setConfirmClear(true)} disabled={!items.length}>🧹 모두 치우기</button>
+          <button className="btn primary" onClick={save}><Ico e="💾" /> 행성 저장하기</button>
+          <button className="btn ghost small" onClick={() => setConfirmClear(true)} disabled={!items.length}><Ico e="🧹" /> 모두 치우기</button>
         </div>
-        <h3>🧺 장식 상자 <small>(끌어다 놓거나 톡 누르기)</small></h3>
+        <h3><Ico e="🧺" /> 장식 상자 <small>(끌어다 놓거나 톡 누르기)</small></h3>
         <div className="palette">
           {PLANET_OBJECTS.map((obj) => {
             const locked = !isUnlocked('object', obj);
@@ -260,18 +261,18 @@ export default function Planet() {
               <button key={obj.id} className={`palette-item ${locked ? 'locked' : ''}`} onPointerDown={(e) => startNew(e, obj)} aria-label={obj.name}>
                 <span className="pal-thumb"><PlanetObject type={obj.id} /></span>
                 <span className="pal-name">{obj.name}</span>
-                {locked && <span className="lock">🔒</span>}
+                {locked && <span className="lock"><Ico e="🔒" /></span>}
               </button>
             );
           })}
         </div>
-        <h3>🌌 하늘 바꾸기</h3>
+        <h3><Ico e="🌌" /> 하늘 바꾸기</h3>
         <div className="bg-row">
           {BACKGROUNDS.map((bg) => (
             <button key={bg.id} className={`bg-btn ${state.planet.background === bg.id ? 'selected' : ''} ${!isUnlocked('background', bg) ? 'locked' : ''}`}
               style={{ background: `linear-gradient(180deg, ${bg.colors.join(',')})` }} onClick={() => setBg(bg)}>
               <span>{bg.name}</span>
-              {!isUnlocked('background', bg) && <span className="lock">🔒</span>}
+              {!isUnlocked('background', bg) && <span className="lock"><Ico e="🔒" /></span>}
             </button>
           ))}
         </div>
@@ -280,7 +281,7 @@ export default function Planet() {
       <div className="card rating-card">
         <h3>행성이 맘에 드시나요?</h3>
         <StarRating value={rating} onValueChange={rate} size={28} label="내 행성 별점" />
-        <p className="rating-line" aria-live="polite">{rating ? RATING_LINES[rating] : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
+        <p className="rating-line" aria-live="polite">{rating ? <IconText text={RATING_LINES[rating]} /> : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
       </div>
       </div>
       </div>

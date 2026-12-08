@@ -97,7 +97,7 @@ export default function CreateAlien({ go }) {
             <span><Ico e={PERSONALITIES.find((p) => p.id === draft.personality)?.emoji} /> {PERSONALITIES.find((p) => p.id === draft.personality)?.name}</span>
             <span><Ico e={ABILITIES.find((a) => a.id === draft.ability)?.emoji} /> {ABILITIES.find((a) => a.id === draft.ability)?.name}</span>
           </div>
-          <button className="btn ghost" onClick={randomize}>🎲 깜짝 변신!</button>
+          <button className="btn ghost" onClick={randomize}><Ico e="🎲" /> 깜짝 변신!</button>
         </div>
 
         <div className="create-panel card">
@@ -129,7 +129,7 @@ export default function CreateAlien({ go }) {
                           </span>
                         )}
                         <span className="option-name">{item.name}</span>
-                        {locked && <span className="lock">🔒</span>}
+                        {locked && <span className="lock"><Ico e="🔒" /></span>}
                       </button>
                     );
                   })}
@@ -184,9 +184,9 @@ export default function CreateAlien({ go }) {
           <div className="create-footer">
             {tabIndex > 0 && <button className="btn ghost" onClick={() => { play('tap'); setTab(TABS[tabIndex - 1].id); }}>◀ 이전</button>}
             {tabIndex < TABS.length - 1
-              ? <button className="btn secondary" onClick={() => { play('tap'); setTab(TABS[tabIndex + 1].id); }}>다음 ▶</button>
+              ? <button className="btn secondary" onClick={() => { play('tap'); setTab(TABS[tabIndex + 1].id); }}>다음 <Ico e="▶" /></button>
               : <span />}
-            <button className="btn primary" onClick={finish}>✨ 외계인 완성하기</button>
+            <button className="btn primary" onClick={finish}><Ico e="✨" /> 외계인 완성하기</button>
           </div>
         </div>
       </div>
@@ -199,7 +199,7 @@ export default function CreateAlien({ go }) {
           <p>"{PERSONALITIES.find((p) => p.id === state.alien.personality)?.hello}"</p>
           <div className="modal-actions">
             <button className="btn primary" onClick={() => go('alien')}><Ico e="💬" /> 친구랑 이야기하기</button>
-            <button className="btn secondary" onClick={() => go('planet')}>🪐 행성 꾸미러 가기</button>
+            <button className="btn secondary" onClick={() => go('planet')}><Ico e="🪐" /> 행성 꾸미러 가기</button>
           </div>
         </Modal>
       )}

@@ -7,6 +7,7 @@ import { TAP_LINES } from '../data/dialogues.js';
 import { play } from '../audio/sound.js';
 import { pick } from '../utils/text.js';
 import { Logo } from './ModeSelect.jsx';
+import { Ico } from '../components/Ico.jsx';
 
 export default function Home({ go }) {
   const { state, stage } = useGame();
@@ -47,10 +48,10 @@ export default function Home({ go }) {
       </div>
 
       <div className="home-buttons">
-        <button className="btn primary huge" onClick={start}>🚀 게임 시작하기</button>
+        <button className="btn primary huge" onClick={start}><Ico e="🚀" /> 게임 시작하기</button>
         <div className="home-row">
-          <button className="btn secondary" onClick={() => { play('tap'); go(created ? 'alien' : 'create'); }}>👽 나의 외계인</button>
-          <button className="btn secondary" onClick={() => { play('tap'); go('planet'); }}>🪐 나의 행성</button>
+          <button className="btn secondary" onClick={() => { play('tap'); go(created ? 'alien' : 'create'); }}><Ico e="👽" /> 나의 외계인</button>
+          <button className="btn secondary" onClick={() => { play('tap'); go('planet'); }}><Ico e="🪐" /> 나의 행성</button>
         </div>
       </div>
     </div>

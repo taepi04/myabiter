@@ -67,11 +67,11 @@ export const ACCESSORIES = [
 ];
 
 export const PAJAMAS = [
-  { id: 'none', name: '기본 옷', emoji: '👕' },
+  { id: 'none', name: '기본 옷', emoji: 'icon:tshirt' },
   { id: 'stars', name: '별무늬', emoji: '⭐' },
   { id: 'moons', name: '달무늬', emoji: '🌙' },
-  { id: 'stripes', name: '줄무늬', emoji: '🦓' },
-  { id: 'dots', name: '물방울', emoji: '🫧' },
+  { id: 'stripes', name: '줄무늬', emoji: 'icon:stripes' },
+  { id: 'dots', name: '물방울', emoji: 'icon:dots' },
 ];
 
 export const PERSONALITIES = [

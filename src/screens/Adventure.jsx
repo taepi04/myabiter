@@ -5,7 +5,7 @@ import { useGame } from '../state/GameContext.jsx';
 import { SHADOWS, SHADOW_COLORS, SHADOW_DECOS, NIGHT_SOUNDS } from '../data/adventure.js';
 import { play, playNightSound } from '../audio/sound.js';
 import { pick, shuffle, josa } from '../utils/text.js';
-import { Ico } from '../components/Ico.jsx';
+import { Ico, IconText } from '../components/Ico.jsx';
 
 // ───────── 밤 모험 메뉴 ─────────
 export function AdventureHub({ go }) {
@@ -96,15 +96,15 @@ export function ShadowGame({ go }) {
       <ScreenTitle emoji="🔦" title="그림자 변신 게임" sub={count ? `오늘 찾은 그림자 ${count}개!` : '벽에 비친 그림자의 정체를 알아봐요'} />
 
       <div className={`dark-room card ${bright ? 'bright' : ''} ${phase !== 'appear' ? 'flashlight-on' : ''}`}>
-        <div className="room-window"><span className="win-moon">🌙</span><span className="win-star">✦</span></div>
+        <div className="room-window"><span className="win-moon"><Ico e="🌙" /></span><span className="win-star"><Ico e="✦" /></span></div>
         <div className="room-bed" />
         <div className="room-lamp" />
         {phase !== 'appear' && <div className="flash-beam" style={{ left: `${round.x}%` }} />}
 
         <button className={`wall-shadow ${phase === 'reveal' ? 'revealed' : ''}`} style={{ left: `${round.x}%` }} onClick={tapShadow} aria-label="그림자 누르기" disabled={phase !== 'appear'}>
           {phase === 'reveal' && <Burst count={14} emojis={['✨', '⭐', '💖']} />}
-          <span className="shadow-emoji">{phase === 'reveal' ? round.answer.cute : round.answer.shadow}</span>
-          {phase === 'appear' && <span className="tap-hint">👆</span>}
+          <span className="shadow-emoji"><Ico e={phase === 'reveal' ? round.answer.cute : round.answer.shadow} /></span>
+          {phase === 'appear' && <span className="tap-hint"><Ico e="👆" /></span>}
         </button>
 
         <div className="shadow-alien">
@@ -117,15 +117,15 @@ export function ShadowGame({ go }) {
         <div className="guess-options">
           {round.options.map((o) => (
             <button key={o.id} className={`guess-btn ${hasShadowPower && o.id === round.answer.id ? 'hinted' : ''}`} onClick={() => guess(o)}>
-              <span className="guess-emoji">{o.cute}</span>{o.name}
+              <span className="guess-emoji"><Ico e={o.cute} /></span>{o.name}
             </button>
           ))}
         </div>
       )}
       {phase === 'reveal' && (
         <div className="guess-options">
-          <button className="btn primary" onClick={next}>🔦 다음 그림자 찾기</button>
-          <button className="btn secondary" onClick={() => go('shadowStudio')}>🎨 그림자 꾸미기</button>
+          <button className="btn primary" onClick={next}><Ico e="🔦" /> 다음 그림자 찾기</button>
+          <button className="btn secondary" onClick={() => go('shadowStudio')}><Ico e="🎨" /> 그림자 꾸미기</button>
         </div>
       )}
     </div>
@@ -162,15 +162,15 @@ export function ShadowStudio({ go }) {
           {lightOn && <Burst key={burst} count={12} emojis={['✨', '⭐', '💫']} />}
           <div className="studio-figure" style={{ transform: `scale(${size})`, '--tint': color }}>
             {lightOn && <div className="studio-halo" style={{ background: color }} />}
-            <span className="studio-emoji">{lightOn ? shape.cute : shape.shadow}</span>
-            {deco.emoji && <span className="studio-deco">{deco.emoji}</span>}
+            <span className="studio-emoji"><Ico e={lightOn ? shape.cute : shape.shadow} /></span>
+            {deco.emoji && <span className="studio-deco"><Ico e={deco.emoji} /></span>}
           </div>
-          <button className="btn primary studio-light" onClick={toggle}>{lightOn ? '🌑 다시 그림자로' : '💡 불 켜서 정체 보기'}</button>
+          <button className="btn primary studio-light" onClick={toggle}><IconText text={lightOn ? '🌑 다시 그림자로' : '💡 불 켜서 정체 보기'} /></button>
         </div>
         <div className="card studio-panel">
           <h3>모양</h3>
           <div className="chips">
-            {SHADOWS.map((s) => <button key={s.id} className={`chip big ${shape.id === s.id ? 'selected' : ''}`} onClick={() => { play('select'); setShape(s); }}>{s.cute} {s.name}</button>)}
+            {SHADOWS.map((s) => <button key={s.id} className={`chip big ${shape.id === s.id ? 'selected' : ''}`} onClick={() => { play('select'); setShape(s); }}><Ico e={s.cute} /> {s.name}</button>)}
           </div>
           <h3>색깔</h3>
           <div className="chips">
@@ -178,7 +178,7 @@ export function ShadowStudio({ go }) {
           </div>
           <h3>꾸미기</h3>
           <div className="chips">
-            {SHADOW_DECOS.map((d) => <button key={d.id} className={`chip big ${deco.id === d.id ? 'selected' : ''}`} onClick={() => { play('pop'); setDeco(d); }}>{d.emoji || '🚫'} {d.name}</button>)}
+            {SHADOW_DECOS.map((d) => <button key={d.id} className={`chip big ${deco.id === d.id ? 'selected' : ''}`} onClick={() => { play('pop'); setDeco(d); }}><Ico e={d.emoji || '🚫'} /> {d.name}</button>)}
           </div>
           <h3>크기</h3>
           <div className="chips">
@@ -282,25 +282,25 @@ export function SoundExplore({ go }) {
           {phase === 'reveal' ? (
             <div className="sound-reveal">
               <Burst count={12} emojis={['🎵', '✨', '⭐']} />
-              <div className="reveal-art">{current.art.map((e, i) => <span key={i} style={{ animationDelay: `${i * 0.15}s` }}>{e}</span>)}</div>
+              <div className="reveal-art">{current.art.map((e, i) => <span key={i} style={{ animationDelay: `${i * 0.15}s` }}><Ico e={e} /></span>)}</div>
               <b>{current.name}</b>
               <div className="row-btns">
-                <button className="btn ghost" onClick={() => listen(current.id)}>🔊 다시 듣기</button>
-                <button className="btn primary" onClick={next}>다음 소리 ▶</button>
+                <button className="btn ghost" onClick={() => listen(current.id)}><Ico e="🔊" /> 다시 듣기</button>
+                <button className="btn primary" onClick={next}>다음 소리 <Ico e="▶" /></button>
               </div>
             </div>
           ) : (
             <>
               <button className={`listen-btn ${playing ? 'playing' : ''}`} onClick={listenMain} disabled={playing}>
                 <span className="waves"><i /><i /><i /></span>
-                <span className="listen-icon">🔊</span>
+                <span className="listen-icon"><Ico e="🔊" /></span>
                 <span>{playing ? '듣는 중…' : phase === 'listen' ? '소리 듣기' : '한 번 더 듣기'}</span>
               </button>
               {phase === 'choose' && (
                 <div className="sound-options">
                   {options.map((o) => (
                     <button key={o.id} className={`sound-opt ${wrong.includes(o.id) ? 'dim' : ''}`} onClick={() => choose(o)}>
-                      <span>{o.emoji}</span>{o.name}
+                      <span><Ico e={o.emoji} /></span>{o.name}
                     </button>
                   ))}
                 </div>
@@ -311,13 +311,13 @@ export function SoundExplore({ go }) {
       </div>
 
       <div className="card">
-        <h3>📒 나의 소리 도감 <small>(찾은 소리는 눌러서 다시 들을 수 있어요)</small></h3>
+        <h3><Ico e="📒" /> 나의 소리 도감 <small>(찾은 소리는 눌러서 다시 들을 수 있어요)</small></h3>
         <div className="sound-book">
           {NIGHT_SOUNDS.map((s) => {
             const has = found.includes(s.id);
             return (
               <button key={s.id} className={`book-card ${has ? '' : 'unknown'}`} disabled={!has || playing} onClick={() => listen(s.id)}>
-                <span>{has ? s.emoji : '❔'}</span>
+                <span><Ico e={has ? s.emoji : '❔'} /></span>
                 <small>{has ? s.name : '아직 몰라요'}</small>
               </button>
             );
