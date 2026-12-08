@@ -6,6 +6,7 @@ import { useGame, getCatalog } from '../state/GameContext.jsx';
 import { SHADOWS, NIGHT_SOUNDS } from '../data/adventure.js';
 import { STORIES } from '../data/stories.js';
 import { play } from '../audio/sound.js';
+import { Ico } from '../components/Ico.jsx';
 
 function ItemPreview({ category, item, alien }) {
   switch (category) {
@@ -62,14 +63,14 @@ export default function Collection({ go }) {
           <div className="bank-total">지금까지 모은 별 <b>{state.totalStars}</b>개</div>
         </div>
         <div className="card">
-          <h3>{stage.emoji} {state.alien.name}의 성장 · {stage.name}</h3>
+          <h3><Ico e={stage.emoji} /> {state.alien.name}의 성장 · {stage.name}</h3>
           <StageBar />
         </div>
       </div>
 
       <div className="stats">
         {stats.map((s) => (
-          <div key={s.label} className="stat card"><span>{s.emoji}</span><b>{s.value}</b><small>{s.label}</small></div>
+          <div key={s.label} className="stat card"><span><Ico e={s.emoji} /></span><b>{s.value}</b><small>{s.label}</small></div>
         ))}
       </div>
 

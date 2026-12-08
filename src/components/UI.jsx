@@ -6,6 +6,7 @@ import { josa } from '../utils/text.js';
 import Icon from './Icons.jsx';
 import { Logo } from '../screens/ModeSelect.jsx';
 import FlowGradient from './FlowGradient.jsx';
+import { Ico } from './Ico.jsx';
 
 // ───────── 별이 반짝이는 밤하늘 배경 ─────────
 export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids' }) {
@@ -60,15 +61,15 @@ export function TopBar({ go, screen, mode }) {
   return (
     <header className="topbar">
       <button className="icon-btn" onClick={() => { play('tap'); go(homeId); }} aria-label="처음 화면으로" disabled={screen === homeId}>
-        {adult ? <Icon name="home" /> : '🏠'}
+        {adult ? <Icon name="home" /> : <Ico e="🏠" />}
       </button>
       <div className="topbar-mid">
         {adult ? (
           <Logo variant="adult small" />
         ) : (
           <>
-            <div className="pill star-pill" title="모은 별"><span className="spin-star">⭐</span> {state.stars}</div>
-            <div className="pill stage-pill" title="성장 단계">{stage.emoji} {stage.lv}단계</div>
+            <div className="pill star-pill" title="모은 별"><span className="spin-star"><Ico e="⭐" /></span> {state.stars}</div>
+            <div className="pill stage-pill" title="성장 단계"><Ico e={stage.emoji} /> {stage.lv}단계</div>
           </>
         )}
       </div>
@@ -88,7 +89,7 @@ export function TopBar({ go, screen, mode }) {
 function Toggle({ label, emoji, on, onChange }) {
   return (
     <button className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)} aria-pressed={on}>
-      <span className="toggle-emoji">{emoji}</span>
+      <span className="toggle-emoji"><Ico e={emoji} /></span>
       <span className="toggle-label">{label}</span>
       <span className="toggle-switch"><span /></span>
     </button>
@@ -133,6 +134,10 @@ function SoundPanel({ onClose }) {
 }
 
 // ───────── 하단 메뉴 ─────────
+// 어린이 모드 아래 메뉴 아이콘 (흰 실루엣 그림을 글자색으로 칠해서 써요)
+const NAV_ICONS = import.meta.glob('../assets/nav/*.png', { eager: true, import: 'default' });
+const navIcon = (id) => NAV_ICONS[`../assets/nav/${id}.png`];
+
 export const NAV_ITEMS = [
   { id: 'home', emoji: '🏠', label: '홈' },
   { id: 'create', emoji: '🎨', label: '만들기' },
@@ -178,7 +183,9 @@ export function NavBar({ screen, go, mode }) {
       {NAV_ITEMS.map((n) => (
         <button key={n.id} className={`nav-btn ${current === n.id ? 'active' : ''}`}
           onClick={() => { play('tap'); go(n.id); }} aria-current={current === n.id ? 'page' : undefined}>
-          <span className="nav-emoji">{n.emoji}</span>
+          {navIcon(n.id)
+            ? <span className="nav-emoji nav-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${navIcon(n.id)})`, maskImage: `url(${navIcon(n.id)})` }} />
+            : <span className="nav-emoji">{n.emoji}</span>}
           <span className="nav-label">{n.label}</span>
         </button>
       ))}
@@ -209,7 +216,7 @@ export function Toasts() {
   const { toasts } = useGame();
   return (
     <div className="toasts" aria-live="polite">
-      {toasts.map((t) => <div key={t.id} className="toast"><span>{t.emoji}</span> {t.text}</div>)}
+      {toasts.map((t) => <div key={t.id} className="toast"><span><Ico e={t.emoji} /></span> {t.text}</div>)}
     </div>
   );
 }
@@ -220,7 +227,7 @@ export function LevelUpModal() {
   return (
     <Modal onClose={closeLevelUp} className="levelup">
       <Burst count={16} />
-      <div className="levelup-emoji">{levelUp.emoji}</div>
+      <div className="levelup-emoji"><Ico e={levelUp.emoji} /></div>
       <h2>{josa(state.alien.name, '이/가')} 자랐어요!</h2>
       <p className="levelup-stage">{levelUp.lv}단계 · {levelUp.name}</p>
       <p>{levelUp.desc}</p>
@@ -260,7 +267,7 @@ export function Bubble({ text, name, className = '' }) {
 export function ScreenTitle({ emoji, title, sub }) {
   return (
     <div className="screen-title">
-      <h1><span className="title-emoji">{emoji}</span> {title}</h1>
+      <h1><span className="title-emoji"><Ico e={emoji} /></span> {title}</h1>
       {sub && <p>{sub}</p>}
     </div>
   );
@@ -275,7 +282,7 @@ export function StageBar() {
       <div className="stagebar-steps">
         {STAGES.map((s) => (
           <div key={s.lv} className={`stage-step ${s.lv <= stage.lv ? 'done' : ''} ${s.lv === stage.lv ? 'now' : ''}`}>
-            <span>{s.emoji}</span><small>{s.name}</small>
+            <span><Ico e={s.emoji} /></span><small>{s.name}</small>
           </div>
         ))}
       </div>
