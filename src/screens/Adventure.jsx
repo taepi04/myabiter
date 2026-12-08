@@ -124,8 +124,8 @@ export function ShadowGame({ go }) {
       )}
       {phase === 'reveal' && (
         <div className="guess-options">
-          <button className="btn primary" onClick={next}>🔦 다음 그림자 찾기</button>
-          <button className="btn secondary" onClick={() => go('shadowStudio')}>🎨 그림자 꾸미기</button>
+          <button className="btn primary" onClick={next}><Ico e="🔦" /> 다음 그림자 찾기</button>
+          <button className="btn secondary" onClick={() => go('shadowStudio')}><Ico e="🎨" /> 그림자 꾸미기</button>
         </div>
       )}
     </div>

@@ -17,7 +17,7 @@ function SleepOverlay({ onWake }) {
   const { state, stage } = useGame();
   return (
     <div className="sleep-overlay" onClick={onWake} role="button" aria-label="깨우기">
-      <div className="sleep-moon">🌙</div>
+      <div className="sleep-moon"><Ico e="🌙" /></div>
       <Alien alien={state.alien} stage={stage.lv} mood="sleep" size={170} idle={false} className="breathe" />
       <p>잘 자, 좋은 꿈 꿔! 💤</p>
       <small>화면을 누르면 다시 밝아져요</small>
@@ -260,7 +260,7 @@ export function Routine({ go, setSleepMode }) {
       {allDone && (
         <div className="card routine-complete" ref={completeRef}>
           <Burst count={16} emojis={['⭐', '🌙', '💜', '✨']} />
-          <div className="complete-moon">🌙</div>
+          <div className="complete-moon"><Ico e="🌙" /></div>
           <h2>오늘도 정말 잘했어!<br />이제 편안하게 꿈나라로 떠나볼까?</h2>
           <p>{josa(alien.name, '이/가')} 너를 칭찬해 주고 있어요. 최고야! 👍</p>
           <div className="modal-actions">
@@ -302,7 +302,7 @@ export function Lullaby({ go, setSleepMode }) {
       <ScreenTitle emoji="🎵" title="자장가" sub={`${josa(state.alien.name, '이/가')} 오르골 자장가를 불러 줄게요`} />
       <div className="card lullaby-stage">
         <div className="note-layer">{notes.map((n) => <span key={n.k} style={{ left: `${n.x}%` }}>{n.e}</span>)}</div>
-        <div className="lullaby-moon">🌙</div>
+        <div className="lullaby-moon"><Ico e="🌙" /></div>
         <Alien alien={state.alien} stage={stage.lv} size={190} mood={playingId ? 'sleep' : 'normal'} className={playingId ? 'sway' : 'float'} />
         <p className="lullaby-now">{playingId ? `♪ ${LULLABIES.find((l) => l.id === playingId)?.name} 재생 중` : '듣고 싶은 노래를 골라 봐!'}</p>
       </div>
@@ -374,7 +374,7 @@ export function Story({ go }) {
               <button key={s.id} className="story-card" style={{ '--c': s.color }} onClick={() => open(s.id)}>
                 <span className="story-emoji">{s.emoji}</span>
                 <b>{s.title}</b>
-                <small>찾은 결말 {'⭐'.repeat(found)}{'☆'.repeat(total - found)}</small>
+                <small>찾은 결말 {Array.from({ length: total }, (_, k) => <Ico key={k} e="⭐" className={k < found ? 'ico-on' : 'ico-off'} />)}</small>
               </button>
             );
           })}
@@ -404,7 +404,7 @@ export function Story({ go }) {
       ) : (
         <div className="story-end">
           <Burst count={12} emojis={['🌙', '⭐', '💤', '✨']} />
-          <p className="the-end">- 끝 - 🌙 좋은 꿈 꾸세요</p>
+          <p className="the-end">- 끝 - <Ico e="🌙" /> 좋은 꿈 꾸세요</p>
           {path.length > 0 && <p className="hint">내가 고른 길: {path.join(' → ')}</p>}
           <div className="row-btns center">
             <button className="btn secondary" onClick={() => open(story.id)}>🔁 같은 이야기, 다른 결말</button>

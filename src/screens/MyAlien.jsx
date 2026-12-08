@@ -7,7 +7,7 @@ import { CHAT_TOPICS, STAGE1_TOPICS, PERSONALITY_OPENERS, TAP_LINES, ABILITY_LIN
 import { NIGHT_SOUNDS } from '../data/adventure.js';
 import { play, playLullaby, stopLullaby, playNightSound } from '../audio/sound.js';
 import { fill, pick } from '../utils/text.js';
-import { Ico } from '../components/Ico.jsx';
+import { Ico, IconText } from '../components/Ico.jsx';
 
 export default function MyAlien({ go }) {
   const { state, stage, earnStars, setProgress, setDaily } = useGame();
@@ -35,7 +35,7 @@ export default function MyAlien({ go }) {
         <Alien alien={alien} stage={1} size={170} className="float" />
         <h2>아직 외계인 친구가 없어요!</h2>
         <p>먼저 나만의 외계인 친구를 만들어 볼까?</p>
-        <button className="btn primary huge" onClick={() => go('create')}>🎨 외계인 만들러 가기</button>
+        <button className="btn primary huge" onClick={() => go('create')}><Ico e="🎨" /> 외계인 만들러 가기</button>
       </div>
     );
   }
@@ -125,7 +125,7 @@ export default function MyAlien({ go }) {
           </div>
           <div className="alien-shadow" />
           {action && (
-            <button className="btn primary action-btn" onClick={() => go(action.to)}>{action.label}</button>
+            <button className="btn primary action-btn" onClick={() => go(action.to)}><IconText text={action.label} /></button>
           )}
         </div>
 
@@ -158,7 +158,7 @@ export default function MyAlien({ go }) {
             <StageBar />
             <div className="info-tags">
               <span><Ico e={personality.emoji} /> {personality.name}</span>
-              <button className="chip" onClick={() => go('create')}>🎨 다시 꾸미기</button>
+              <button className="chip" onClick={() => go('create')}><Ico e="🎨" /> 다시 꾸미기</button>
             </div>
           </div>
         </div>

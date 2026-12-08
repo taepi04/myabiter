@@ -7,6 +7,7 @@ import { useGame } from '../state/GameContext.jsx';
 import { PLANET_OBJECTS, BACKGROUNDS, findObject } from '../data/planetObjects.js';
 import { play } from '../audio/sound.js';
 import { pick, uid } from '../utils/text.js';
+import { IconText } from '../components/Ico.jsx';
 
 const BASE_SIZE = { lake: 22, rainbow: 22, cloudBed: 16, moonHouse: 17, starTree: 16 };
 const MAX_ITEMS = 40;
@@ -280,7 +281,7 @@ export default function Planet() {
       <div className="card rating-card">
         <h3>행성이 맘에 드시나요?</h3>
         <StarRating value={rating} onValueChange={rate} size={28} label="내 행성 별점" />
-        <p className="rating-line" aria-live="polite">{rating ? RATING_LINES[rating] : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
+        <p className="rating-line" aria-live="polite">{rating ? <IconText text={RATING_LINES[rating]} /> : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
       </div>
       </div>
       </div>

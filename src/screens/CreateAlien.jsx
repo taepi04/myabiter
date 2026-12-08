@@ -186,7 +186,7 @@ export default function CreateAlien({ go }) {
             {tabIndex < TABS.length - 1
               ? <button className="btn secondary" onClick={() => { play('tap'); setTab(TABS[tabIndex + 1].id); }}>다음 ▶</button>
               : <span />}
-            <button className="btn primary" onClick={finish}>✨ 외계인 완성하기</button>
+            <button className="btn primary" onClick={finish}><Ico e="✨" /> 외계인 완성하기</button>
           </div>
         </div>
       </div>
@@ -199,7 +199,7 @@ export default function CreateAlien({ go }) {
           <p>"{PERSONALITIES.find((p) => p.id === state.alien.personality)?.hello}"</p>
           <div className="modal-actions">
             <button className="btn primary" onClick={() => go('alien')}><Ico e="💬" /> 친구랑 이야기하기</button>
-            <button className="btn secondary" onClick={() => go('planet')}>🪐 행성 꾸미러 가기</button>
+            <button className="btn secondary" onClick={() => go('planet')}><Ico e="🪐" /> 행성 꾸미러 가기</button>
           </div>
         </Modal>
       )}

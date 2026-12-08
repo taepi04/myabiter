@@ -6,7 +6,7 @@ import { josa } from '../utils/text.js';
 import Icon from './Icons.jsx';
 import { Logo } from '../screens/ModeSelect.jsx';
 import FlowGradient from './FlowGradient.jsx';
-import { Ico } from './Ico.jsx';
+import { Ico, IconText } from './Ico.jsx';
 
 // ───────── 별이 반짝이는 밤하늘 배경 ─────────
 export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids' }) {
@@ -216,7 +216,7 @@ export function Toasts() {
   const { toasts } = useGame();
   return (
     <div className="toasts" aria-live="polite">
-      {toasts.map((t) => <div key={t.id} className="toast"><span><Ico e={t.emoji} /></span> {t.text}</div>)}
+      {toasts.map((t) => <div key={t.id} className="toast"><span><Ico e={t.emoji} /></span> <IconText text={t.text} /></div>)}
     </div>
   );
 }
@@ -231,8 +231,8 @@ export function LevelUpModal() {
       <h2>{josa(state.alien.name, '이/가')} 자랐어요!</h2>
       <p className="levelup-stage">{levelUp.lv}단계 · {levelUp.name}</p>
       <p>{levelUp.desc}</p>
-      <ul className="reward-list">{levelUp.rewards.map((r) => <li key={r}>🎁 {r}</li>)}</ul>
-      <button className="btn primary" onClick={closeLevelUp}>야호! 고마워 💜</button>
+      <ul className="reward-list">{levelUp.rewards.map((r) => <li key={r}><Ico e="🎁" /> {r}</li>)}</ul>
+      <button className="btn primary" onClick={closeLevelUp}>야호! 고마워 <Ico e="💜" /></button>
     </Modal>
   );
 }
@@ -258,7 +258,7 @@ export function Bubble({ text, name, className = '' }) {
   return (
     <div className={`bubble ${className}`} key={text}>
       {name && <div className="bubble-name">{name}</div>}
-      <p>{text}</p>
+      <p><IconText text={text} /></p>
       {canSpeak() && <button className="read-btn" onClick={(e) => { e.stopPropagation(); speak(text, true); }} aria-label="읽어 주기">🔈</button>}
     </div>
   );
@@ -288,7 +288,7 @@ export function StageBar() {
       </div>
       <div className="progress"><div style={{ width: `${pct}%` }} /></div>
       <p className="stagebar-hint">
-        {next ? `별을 ${next.need - state.totalStars}개 더 모으면 "${next.name}" 단계가 돼요!` : '최고 단계! 멋진 밤의 수호자예요 🛡️'}
+        {next ? `별을 ${next.need - state.totalStars}개 더 모으면 "${next.name}" 단계가 돼요!` : <IconText text="최고 단계! 멋진 밤의 수호자예요 🛡️" />}
       </p>
     </div>
   );

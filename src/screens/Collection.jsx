@@ -55,7 +55,7 @@ export default function Collection({ go }) {
 
       <div className="collection-top">
         <div className="card star-bank">
-          <div className="bank-star">⭐</div>
+          <div className="bank-star"><Ico e="⭐" /></div>
           <div>
             <div className="bank-num">{state.stars}</div>
             <small>지금 가진 별</small>
@@ -87,7 +87,7 @@ export default function Collection({ go }) {
                   {open ? (
                     <span className="ci-tag ok">✔ 가지고 있어요</span>
                   ) : item.unlock?.price ? (
-                    <button className="btn small buy" onClick={() => tryBuy(group.category, item)}>⭐ {item.unlock.price}개로 열기</button>
+                    <button className="btn small buy" onClick={() => tryBuy(group.category, item)}><Ico e="⭐" /> {item.unlock.price}개로 열기</button>
                   ) : (
                     <span className="ci-tag">🔒 {item.unlock.stage}단계에 열려요</span>
                   )}
@@ -99,7 +99,7 @@ export default function Collection({ go }) {
       ))}
 
       <div className="card">
-        <h3>🔦 그림자 도감</h3>
+        <h3><Ico e="🔦" /> 그림자 도감</h3>
         <div className="dex">
           {SHADOWS.map((s) => (
             <div key={s.id} className={`dex-item ${p.shadowsFound.includes(s.id) ? '' : 'unknown'}`}>
@@ -114,7 +114,7 @@ export default function Collection({ go }) {
       {bought && (
         <Modal onClose={() => setBought(null)} className="celebrate">
           <Burst count={14} />
-          <div className="levelup-emoji">🎁</div>
+          <div className="levelup-emoji"><Ico e="🎁" /></div>
           <h2>"{bought.name}" 열었어요!</h2>
           <p>이제 꾸미기에서 쓸 수 있어요.</p>
           <div className="modal-actions">
