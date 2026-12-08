@@ -203,7 +203,7 @@ export function Modal({ title, children, onClose, className = '' }) {
   return (
     <div className="modal-back" onClick={onClose}>
       <div className={`modal ${className}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        {onClose && <button className="modal-x" onClick={onClose} aria-label="닫기">✕</button>}
+        {onClose && <button className="modal-x" onClick={onClose} aria-label="닫기"><Ico e="✕" /></button>}
         {title && <h2 className="modal-title">{typeof title === 'string' ? <IconText text={title} /> : title}</h2>}
         {children}
       </div>

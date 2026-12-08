@@ -191,3 +191,15 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 .mode-kids .btn.buy .ico { color: #8A5A00; }
 .ico.ico-on { color: var(--k2-yellow, #FFD23F); }
 .ico.ico-off { opacity: 0.3; }
+
+/* 내 행성: 그림 배경 + 그림 행성(하나로 통일) */
+.planet-map .planet-ground.art, .mode-kids .planet-map .planet-ground.art {
+  left: -8%; right: -8%; top: 42%; bottom: 0; height: auto; border-radius: 0;
+  background-color: transparent; background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
+  box-shadow: none; filter: drop-shadow(0 -6px 22px rgba(150, 165, 255, 0.35));
+}
+
+/* 추가 아이콘: 흰 배경 위에서도 보이도록 */
+.tooth .ico { color: #8C9CF0; }
+.foam .ico { color: #6FC3FF; }
+.modal-x .ico { width: 0.95em; height: 0.95em; }

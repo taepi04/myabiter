@@ -188,8 +188,8 @@ export function Routine({ go, setSleepMode }) {
                     {m.id === 'brush' && (
                       <div className="brush-game">
                         <button className="tooth" onClick={brushTap} aria-label="이 닦기">
-                          🦷
-                          {bubbles.map((b) => <span key={b.k} className="foam" style={{ left: `${b.x}%`, top: `${b.y}%` }}>🫧</span>)}
+                          <Ico e="🦷" />
+                          {bubbles.map((b) => <span key={b.k} className="foam" style={{ left: `${b.x}%`, top: `${b.y}%` }}><Ico e="🫧" /></span>)}
                         </button>
                         <div className="progress"><div style={{ width: `${brush * 10}%` }} /></div>
                         <p className="hint">치카치카 {brush} / 10</p>
