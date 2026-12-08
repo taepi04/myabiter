@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import { findById, EYES, MOUTHS } from '../data/alienParts.js';
 
-// ABITER 외계인: 양모 펠트 인형 사진으로 그려요.
-// 눈(두 눈·외눈·세눈·졸린 눈) × 입(기본·뻐드렁니·메롱) 조합 사진 12장 + 소품 사진(별·수면 모자·천사 날개)을 겹쳐요.
-// 사진 좌표계: 520 × 640 (캐릭터 발끝이 y=630)
+// ABITER 외계인: 선이 있는 일러스트 그림으로 그려요.
+// 눈(두 눈·외눈·세눈·졸린 눈) × 입(기본·뻐드렁니·메롱) 조합 그림 12장 + 소품 그림(별·수면 모자·천사 날개)을 겹쳐요.
+// 그림 좌표계: 520 × 640 (캐릭터 발끝이 y=630)
 
 const ASSETS = import.meta.glob('../assets/alien/*.webp', { eager: true, import: 'default' });
 const asset = (name) => ASSETS[`../assets/alien/${name}.webp`];
 
-// 소품 사진과 위치 (사진 좌표: 왼쪽 위 x, y, 너비, 높이)
+// 소품 그림과 위치 (그림 좌표: 왼쪽 위 x, y, 너비, 높이)
 const PROPS = {
-  star: { file: 'star', x: 206, y: 15, w: 112, h: 110 },
-  nightcap: { file: 'hat', x: 127, y: -60.5, w: 290, h: 237 },
-  angel: { file: 'wings', x: 52, y: 352.5, w: 420, h: 191 },
+  star: { file: 'star', x: 205, y: 36, w: 110, h: 108 },
+  nightcap: { file: 'hat', x: 128, y: -43.5, w: 300, h: 221 },
+  angel: { file: 'wings', x: 40, y: 339.5, w: 440, h: 201 },
 };
 
 // ───────── 도형 도우미 (다른 화면에서도 써요) ─────────
@@ -48,10 +48,12 @@ export default function Alien({
     return () => clearTimeout(t);
   }, [mood]);
 
-  // 잠자기·피곤해요는 졸린 눈 사진으로
+  // 잠자기·피곤해요는 졸린 눈 그림으로
   const sleepy = mood === 'sleep' || mood === 'tired';
   const eyes = sleepy ? 'sleepy' : findById(EYES, alien.eyes).id;
   const mouth = findById(MOUTHS, alien.mouth).id;
+  // 두 눈 외계인은 기분이 좋으면 윙크하며 활짝 웃는 그림으로 바뀌어요
+  const sprite = !sleepy && eyes === 'big' && (mood === 'happy' || mood === 'love') ? 'big-happy' : `${eyes}-${mouth}`;
   const scale = [0.84, 0.9, 0.96, 1][stage - 1] || 1;
   const wings = alien.wings === 'angel';
   const acc = alien.accessory === 'star' || alien.accessory === 'nightcap' ? alien.accessory : null;
@@ -77,7 +79,7 @@ export default function Alien({
           {stage >= 4 && <ellipse cx="262" cy="-40" rx="70" ry="18" fill="none" stroke="#FFE27A" strokeWidth="9" className="halo" />}
 
           {wings && <g className="wing-flap"><Prop id="angel" /></g>}
-          <image href={asset(`${eyes}-${mouth}`)} x="0" y="0" width="520" height="640" />
+          <image href={asset(sprite)} x="0" y="0" width="520" height="640" />
           {acc && <Prop id={acc} />}
 
           {stage >= 3 && (
