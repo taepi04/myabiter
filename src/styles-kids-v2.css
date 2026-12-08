@@ -198,3 +198,8 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
   background-color: transparent; background-position: center top; background-size: 100% auto; background-repeat: no-repeat;
   box-shadow: none; filter: drop-shadow(0 -6px 22px rgba(150, 165, 255, 0.35));
 }
+
+/* 추가 아이콘: 흰 배경 위에서도 보이도록 */
+.tooth .ico { color: #8C9CF0; }
+.foam .ico { color: #6FC3FF; }
+.modal-x .ico { width: 0.95em; height: 0.95em; }

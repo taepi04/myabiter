@@ -5,6 +5,8 @@
 const FILES = import.meta.glob('../assets/icons/*.png', { eager: true, import: 'default' });
 
 const EMOJI_TO_ICON = {
+  // 추가 6종
+  '✕': 'close', '✖': 'close', '✖️': 'close', '🎠': 'carousel', '☂️': 'umbrella', '☂': 'umbrella', '☔': 'umbrella', '🫧': 'bubbles', '🚫': 'no', '🦷': 'tooth',
   // 1차
   '👀': 'eyes', '🦄': 'unicorn', '💖': 'heart-sparkle', '🏷': 'tag', '🦁': 'lion',
   '💗': 'heart', '❤': 'heart', '💜': 'heart', '💛': 'heart', '🤍': 'heart', '💙': 'heart',
