@@ -20,9 +20,9 @@ export const PLANET_ART = bgArt('planet');
 
 export const BACKGROUNDS = [
   { id: 'night', image: bgArt('night'), name: '보랏빛 우주', colors: ['#1C0C66', '#4A22D6', '#7A4BFF'] },
-  { id: 'dawn', image: bgArt('dawn'), name: '분홍 새벽', colors: ['#2E0B6B', '#9A2BB8', '#FF6FAE'], unlock: { price: 10 } },
-  { id: 'aurora', image: bgArt('aurora'), name: '오로라', colors: ['#10186B', '#2552D6', '#22C3C9'], unlock: { stage: 3 } },
-  { id: 'galaxy', image: bgArt('galaxy'), name: '은하수', colors: ['#0E0838', '#3B1A9F', '#A040E0'], unlock: { stage: 4 } },
+  { id: 'dawn', image: bgArt('dawn'), name: '분홍 새벽', colors: ['#2E0B6B', '#9A2BB8', '#FF6FAE'] },
+  { id: 'aurora', image: bgArt('aurora'), name: '오로라', colors: ['#10186B', '#2552D6', '#22C3C9'] },
+  { id: 'galaxy', image: bgArt('galaxy'), name: '은하수', colors: ['#0E0838', '#3B1A9F', '#A040E0'] },
 ];
 
 export const bgStyle = (bg) => (bg?.image

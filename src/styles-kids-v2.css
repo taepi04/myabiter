@@ -203,3 +203,11 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 .tooth .ico { color: #8C9CF0; }
 .foam .ico { color: #6FC3FF; }
 .modal-x .ico { width: 0.95em; height: 0.95em; }
+
+/* 모든 페이지 타이틀: 홈 로고와 같은 폰트(Fredoka + 한글은 Jua) */
+.mode-kids .screen-title h1, .mode-kids .story-title {
+  font-family: 'Fredoka', 'Jua', sans-serif; font-weight: 700; font-synthesis: none;
+  color: #FFF8EC; letter-spacing: -0.01em;
+  text-shadow: 0 4px 0 rgba(10, 9, 40, 0.55), 0 10px 20px rgba(5, 4, 30, 0.35);
+}
+.mode-kids .screen-title h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); }
