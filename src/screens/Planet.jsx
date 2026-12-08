@@ -4,7 +4,7 @@ import PlanetObject, { OBJECT_EFFECTS } from '../components/PlanetObjects.jsx';
 import { Burst, Modal, ScreenTitle } from '../components/UI.jsx';
 import { StarRating } from '../components/StarRating.jsx';
 import { useGame } from '../state/GameContext.jsx';
-import { PLANET_OBJECTS, BACKGROUNDS, findObject } from '../data/planetObjects.js';
+import { PLANET_OBJECTS, BACKGROUNDS, PLANET_ART, bgStyle, findObject } from '../data/planetObjects.js';
 import { play } from '../audio/sound.js';
 import { pick, uid } from '../utils/text.js';
 import { IconText, Ico } from '../components/Ico.jsx';
@@ -198,8 +198,9 @@ export default function Planet() {
 
       <div className="planet-layout">
       <div className="planet-main">
-      <div className={`planet-map card ${ghost ? 'dropping' : ''}`} ref={mapRef} onPointerDown={mapDown}>
-        <div className="planet-ground"><span className="crater a" /><span className="crater b" /><span className="crater c" /></div>
+      <div className={`planet-map card ${ghost ? 'dropping' : ''}`} ref={mapRef} onPointerDown={mapDown}
+        style={bgStyle(BACKGROUNDS.find((b) => b.id === state.planet.background) || BACKGROUNDS[0])}>
+        <div className="planet-ground art" style={{ backgroundImage: `url(${PLANET_ART})` }} />
         {items.filter((it) => it.lit && OBJECT_EFFECTS[it.type]?.light).map((it) => (
           <div key={`l-${it.id}`} className="light-pool" style={{ left: `${it.x}%`, top: `${it.y - 8}%` }} />
         ))}
@@ -270,7 +271,7 @@ export default function Planet() {
         <div className="bg-row">
           {BACKGROUNDS.map((bg) => (
             <button key={bg.id} className={`bg-btn ${state.planet.background === bg.id ? 'selected' : ''} ${!isUnlocked('background', bg) ? 'locked' : ''}`}
-              style={{ background: `linear-gradient(180deg, ${bg.colors.join(',')})` }} onClick={() => setBg(bg)}>
+              style={bgStyle(bg)} onClick={() => setBg(bg)}>
               <span>{bg.name}</span>
               {!isUnlocked('background', bg) && <span className="lock"><Ico e="🔒" /></span>}
             </button>

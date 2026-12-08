@@ -7,6 +7,7 @@ import { SHADOWS, NIGHT_SOUNDS } from '../data/adventure.js';
 import { STORIES } from '../data/stories.js';
 import { play } from '../audio/sound.js';
 import { Ico } from '../components/Ico.jsx';
+import { bgStyle } from '../data/planetObjects.js';
 
 function ItemPreview({ category, item, alien }) {
   switch (category) {
@@ -19,7 +20,7 @@ function ItemPreview({ category, item, alien }) {
     case 'object':
       return <span className="thumb obj"><PlanetObject type={item.id} /></span>;
     case 'background':
-      return <span className="swatch big rect" style={{ background: `linear-gradient(180deg, ${item.colors.join(',')})` }} />;
+      return <span className="swatch big rect" style={bgStyle(item)} />;
     default:
       return null;
   }

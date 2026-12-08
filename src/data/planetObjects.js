@@ -14,11 +14,19 @@ export const PLANET_OBJECTS = [
   { id: 'crystal', name: '꿈 수정', tapText: '꿈 수정이 노래해요!', unlock: { stage: 4 } },
 ];
 
+const BG_ART = import.meta.glob('../assets/bg/*.webp', { eager: true, import: 'default' });
+const bgArt = (id) => BG_ART[`../assets/bg/${id}.webp`];
+export const PLANET_ART = bgArt('planet');
+
 export const BACKGROUNDS = [
-  { id: 'night', name: '보랏빛 우주', colors: ['#1C0C66', '#4A22D6', '#7A4BFF'] },
-  { id: 'dawn', name: '분홍 새벽', colors: ['#2E0B6B', '#9A2BB8', '#FF6FAE'], unlock: { price: 10 } },
-  { id: 'aurora', name: '오로라', colors: ['#10186B', '#2552D6', '#22C3C9'], unlock: { stage: 3 } },
-  { id: 'galaxy', name: '은하수', colors: ['#0E0838', '#3B1A9F', '#A040E0'], unlock: { stage: 4 } },
+  { id: 'night', image: bgArt('night'), name: '보랏빛 우주', colors: ['#1C0C66', '#4A22D6', '#7A4BFF'] },
+  { id: 'dawn', image: bgArt('dawn'), name: '분홍 새벽', colors: ['#2E0B6B', '#9A2BB8', '#FF6FAE'], unlock: { price: 10 } },
+  { id: 'aurora', image: bgArt('aurora'), name: '오로라', colors: ['#10186B', '#2552D6', '#22C3C9'], unlock: { stage: 3 } },
+  { id: 'galaxy', image: bgArt('galaxy'), name: '은하수', colors: ['#0E0838', '#3B1A9F', '#A040E0'], unlock: { stage: 4 } },
 ];
+
+export const bgStyle = (bg) => (bg?.image
+  ? { background: `url(${bg.image}) center / cover no-repeat` }
+  : { background: `linear-gradient(180deg, ${bg.colors.join(',')})` });
 
 export const findObject = (id) => PLANET_OBJECTS.find((o) => o.id === id);
