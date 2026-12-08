@@ -5,6 +5,7 @@ import { useGame } from '../state/GameContext.jsx';
 import { SHADOWS, SHADOW_COLORS, SHADOW_DECOS, NIGHT_SOUNDS } from '../data/adventure.js';
 import { play, playNightSound } from '../audio/sound.js';
 import { pick, shuffle, josa } from '../utils/text.js';
+import { Ico } from '../components/Ico.jsx';
 
 // ───────── 밤 모험 메뉴 ─────────
 export function AdventureHub({ go }) {
@@ -16,19 +17,19 @@ export function AdventureHub({ go }) {
       <div className="hub-alien"><Alien alien={state.alien} stage={stage.lv} size={140} className="float" /></div>
       <div className="hub-cards">
         <button className="hub-card shadow-card" onClick={() => { play('select'); go('shadow'); }}>
-          <span className="hub-emoji">🐰</span>
+          <span className="hub-emoji"><Ico e="🐰" /></span>
           <b>그림자 변신 게임</b>
           <small>벽에 비친 그림자의 정체를 찾아봐요</small>
           <span className="hub-progress">찾은 그림자 {p.shadowsFound.length} / {SHADOWS.length}</span>
         </button>
         <button className="hub-card studio-card" onClick={() => { play('select'); go('shadowStudio'); }}>
-          <span className="hub-emoji">🎨</span>
+          <span className="hub-emoji"><Ico e="🎨" /></span>
           <b>그림자 꾸미기 놀이</b>
           <small>내가 만든 그림자를 벽에 비춰요</small>
           <span className="hub-progress">자유 놀이</span>
         </button>
         <button className="hub-card sound-card" onClick={() => { play('select'); go('sounds'); }}>
-          <span className="hub-emoji">🦉</span>
+          <span className="hub-emoji"><Ico e="🦉" /></span>
           <b>밤의 소리 탐험</b>
           <small>밤에 들리는 소리의 주인공은 누구?</small>
           <span className="hub-progress">찾은 소리 {p.soundsFound.length} / {NIGHT_SOUNDS.length}</span>

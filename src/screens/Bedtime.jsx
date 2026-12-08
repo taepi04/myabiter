@@ -6,6 +6,7 @@ import { PAJAMAS } from '../data/alienParts.js';
 import { STORIES } from '../data/stories.js';
 import { play, playLullaby, stopLullaby, speak, stopSpeaking, LULLABIES, canSpeak } from '../audio/sound.js';
 import { fill, josa } from '../utils/text.js';
+import { Ico } from '../components/Ico.jsx';
 
 function BackBtn({ go, to, label }) {
   return <button className="btn ghost small back-btn" onClick={() => { play('tap'); go(to); }}>◀ {label}</button>;
@@ -46,13 +47,13 @@ export function BedtimeHub({ go }) {
           <span className="hub-progress">오늘 {done} / 5</span>
         </button>
         <button className="hub-card lullaby-card" onClick={() => { play('select'); go('lullaby'); }}>
-          <span className="hub-emoji">🎵</span>
+          <span className="hub-emoji"><Ico e="🎵" /></span>
           <b>자장가</b>
           <small>오르골 자장가를 들어요</small>
           <span className="hub-progress">{LULLABIES.length}곡</span>
         </button>
         <button className="hub-card story-card" onClick={() => { play('select'); go('story'); }}>
-          <span className="hub-emoji">📖</span>
+          <span className="hub-emoji"><Ico e="📖" /></span>
           <b>꿈나라 이야기</b>
           <small>내가 고르면 이야기가 달라져요</small>
           <span className="hub-progress">찾은 결말 {state.progress.storyEndings.length}개</span>
@@ -263,7 +264,7 @@ export function Routine({ go, setSleepMode }) {
           <h2>오늘도 정말 잘했어!<br />이제 편안하게 꿈나라로 떠나볼까?</h2>
           <p>{josa(alien.name, '이/가')} 너를 칭찬해 주고 있어요. 최고야! 👍</p>
           <div className="modal-actions">
-            <button className="btn primary" onClick={() => go('story')}>📖 꿈나라 이야기 듣기</button>
+            <button className="btn primary" onClick={() => go('story')}><Ico e="📖" /> 꿈나라 이야기 듣기</button>
             <button className="btn secondary" onClick={() => setSleeping(true)}>💤 불 끄고 잘 자기</button>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { CHAT_TOPICS, STAGE1_TOPICS, PERSONALITY_OPENERS, TAP_LINES, ABILITY_LIN
 import { NIGHT_SOUNDS } from '../data/adventure.js';
 import { play, playLullaby, stopLullaby, playNightSound } from '../audio/sound.js';
 import { fill, pick } from '../utils/text.js';
+import { Ico } from '../components/Ico.jsx';
 
 export default function MyAlien({ go }) {
   const { state, stage, earnStars, setProgress, setDaily } = useGame();
@@ -130,7 +131,7 @@ export default function MyAlien({ go }) {
 
         <div className="myalien-side">
           <div className="card chat-card">
-            <h3>💬 {alien.name}에게 말하기</h3>
+            <h3><Ico e="💬" /> {alien.name}에게 말하기</h3>
             <div className="chat-options">
               {topics.map((t) => (
                 <button key={t.id} className="chat-btn" onClick={() => chat(t)}>
@@ -143,20 +144,20 @@ export default function MyAlien({ go }) {
 
           <div className="card ability-card">
             <div className="ability-info">
-              <span className="big-emoji">{ability.emoji}</span>
+              <span className="big-emoji"><Ico e={ability.emoji} /></span>
               <div>
                 <b>{ability.name}</b>
                 <small>{ability.desc}</small>
               </div>
             </div>
-            <button className="btn primary" onClick={useAbility}>{ability.emoji} 능력 쓰기!</button>
+            <button className="btn primary" onClick={useAbility}><Ico e={ability.emoji} /> 능력 쓰기!</button>
           </div>
 
           <div className="card">
             <h3>🌱 {alien.name}의 성장</h3>
             <StageBar />
             <div className="info-tags">
-              <span>{personality.emoji} {personality.name}</span>
+              <span><Ico e={personality.emoji} /> {personality.name}</span>
               <button className="chip" onClick={() => go('create')}>🎨 다시 꾸미기</button>
             </div>
           </div>

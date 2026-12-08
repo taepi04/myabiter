@@ -8,6 +8,7 @@ import {
 } from '../data/alienParts.js';
 import { play } from '../audio/sound.js';
 import { pick, josa } from '../utils/text.js';
+import { Ico } from '../components/Ico.jsx';
 
 const TABS = [
   { id: 'face', emoji: '👀', label: '얼굴' },
@@ -93,8 +94,8 @@ export default function CreateAlien({ go }) {
           <Alien alien={draft} stage={stage.lv} mood={mood} size={210} className="float" />
           <div className="preview-name">{draft.name || '이름을 지어 줘!'}</div>
           <div className="preview-tags">
-            <span>{PERSONALITIES.find((p) => p.id === draft.personality)?.emoji} {PERSONALITIES.find((p) => p.id === draft.personality)?.name}</span>
-            <span>{ABILITIES.find((a) => a.id === draft.ability)?.emoji} {ABILITIES.find((a) => a.id === draft.ability)?.name}</span>
+            <span><Ico e={PERSONALITIES.find((p) => p.id === draft.personality)?.emoji} /> {PERSONALITIES.find((p) => p.id === draft.personality)?.name}</span>
+            <span><Ico e={ABILITIES.find((a) => a.id === draft.ability)?.emoji} /> {ABILITIES.find((a) => a.id === draft.ability)?.name}</span>
           </div>
           <button className="btn ghost" onClick={randomize}>🎲 깜짝 변신!</button>
         </div>
@@ -104,7 +105,7 @@ export default function CreateAlien({ go }) {
             {TABS.map((t) => (
               <button key={t.id} role="tab" aria-selected={tab === t.id} className={`tab ${tab === t.id ? 'active' : ''}`}
                 onClick={() => { play('tap'); setTab(t.id); }}>
-                <span>{t.emoji}</span>{t.label}
+                <span><Ico e={t.emoji} /></span>{t.label}
               </button>
             ))}
           </div>
@@ -143,7 +144,7 @@ export default function CreateAlien({ go }) {
                   <div className="choice-cards">
                     {PERSONALITIES.map((p) => (
                       <button key={p.id} className={`choice-card ${draft.personality === p.id ? 'selected' : ''}`} onClick={() => { play('select'); set('personality', p.id); }}>
-                        <span className="cc-emoji">{p.emoji}</span>
+                        <span className="cc-emoji"><Ico e={p.emoji} /></span>
                         <b>{p.name}</b>
                         <small>{p.desc}</small>
                       </button>
@@ -155,7 +156,7 @@ export default function CreateAlien({ go }) {
                   <div className="choice-cards">
                     {ABILITIES.map((a) => (
                       <button key={a.id} className={`choice-card ${draft.ability === a.id ? 'selected' : ''}`} onClick={() => { play('magic'); set('ability', a.id); }}>
-                        <span className="cc-emoji">{a.emoji}</span>
+                        <span className="cc-emoji"><Ico e={a.emoji} /></span>
                         <b>{a.name}</b>
                         <small>{a.desc}</small>
                       </button>
@@ -197,7 +198,7 @@ export default function CreateAlien({ go }) {
           <h2>{josa(state.alien.name, '이/가')} 태어났어요!</h2>
           <p>"{PERSONALITIES.find((p) => p.id === state.alien.personality)?.hello}"</p>
           <div className="modal-actions">
-            <button className="btn primary" onClick={() => go('alien')}>💬 친구랑 이야기하기</button>
+            <button className="btn primary" onClick={() => go('alien')}><Ico e="💬" /> 친구랑 이야기하기</button>
             <button className="btn secondary" onClick={() => go('planet')}>🪐 행성 꾸미러 가기</button>
           </div>
         </Modal>
