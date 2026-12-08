@@ -267,7 +267,7 @@ export function Bubble({ text, name, className = '' }) {
 export function ScreenTitle({ emoji, title, sub }) {
   return (
     <div className="screen-title">
-      <h1><span className="title-emoji"><Ico e={emoji} /></span> {title}</h1>
+      <h1>{title}</h1>
       {sub && <p>{sub}</p>}
     </div>
   );

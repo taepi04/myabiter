@@ -386,7 +386,7 @@ export function Story({ go }) {
   return (
     <div className="story-reader">
       <button className="btn ghost small back-btn" onClick={() => { stopSpeaking(); setStoryId(null); }}>◀ 이야기 고르기</button>
-      <h2 className="story-title"><Ico e={story.emoji} /> {story.title}</h2>
+      <h2 className="story-title">{story.title}</h2>
       <div className="story-scene card" style={{ background: `linear-gradient(180deg, ${node.sky[0]}, ${node.sky[1]})` }} key={nodeId}>
         <div className="scene-stars" />
         <div className="scene-art">{node.scene.map((e, i) => <span key={i} style={{ animationDelay: `${i * 0.3}s` }}><Ico e={e} /></span>)}</div>
