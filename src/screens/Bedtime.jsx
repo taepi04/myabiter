@@ -6,7 +6,7 @@ import { PAJAMAS } from '../data/alienParts.js';
 import { STORIES } from '../data/stories.js';
 import { play, playLullaby, stopLullaby, speak, stopSpeaking, LULLABIES, canSpeak } from '../audio/sound.js';
 import { fill, josa } from '../utils/text.js';
-import { Ico } from '../components/Ico.jsx';
+import { Ico, IconText } from '../components/Ico.jsx';
 
 function BackBtn({ go, to, label }) {
   return <button className="btn ghost small back-btn" onClick={() => { play('tap'); go(to); }}>◀ {label}</button>;
@@ -17,9 +17,9 @@ function SleepOverlay({ onWake }) {
   const { state, stage } = useGame();
   return (
     <div className="sleep-overlay" onClick={onWake} role="button" aria-label="깨우기">
-      <div className="sleep-moon">🌙</div>
+      <div className="sleep-moon"><Ico e="🌙" /></div>
       <Alien alien={state.alien} stage={stage.lv} mood="sleep" size={170} idle={false} className="breathe" />
-      <p>잘 자, 좋은 꿈 꿔! 💤</p>
+      <p>잘 자, 좋은 꿈 꿔! <Ico e="💤" /></p>
       <small>화면을 누르면 다시 밝아져요</small>
     </div>
   );
@@ -41,7 +41,7 @@ export function BedtimeHub({ go }) {
       <div className="hub-alien"><Alien alien={state.alien} stage={stage.lv} size={140} mood="normal" className="float" /></div>
       <div className="hub-cards">
         <button className="hub-card routine-card" onClick={() => { play('select'); go('routine'); }}>
-          <span className="hub-emoji">✅</span>
+          <span className="hub-emoji"><Ico e="✅" /></span>
           <b>잠자리 미션</b>
           <small>양치, 잠옷, 인사까지 하나씩!</small>
           <span className="hub-progress">오늘 {done} / 5</span>
@@ -178,9 +178,9 @@ export function Routine({ go, setSleepMode }) {
             return (
               <div key={m.id} className={`mission card ${isDone ? 'done' : ''} ${open === m.id ? 'open' : ''}`}>
                 <button className="mission-head" onClick={() => (open === m.id ? setOpen(null) : openMission(m))}>
-                  <span className="mission-emoji">{m.emoji}</span>
+                  <span className="mission-emoji"><Ico e={m.emoji} /></span>
                   <span className="mission-title">{m.title}</span>
-                  <span className={`check ${isDone ? 'on' : ''}`}>{isDone ? '✔' : ''}</span>
+                  <span className={`check ${isDone ? 'on' : ''}`}>{isDone ? <Ico e="✔" /> : ''}</span>
                 </button>
 
                 {open === m.id && (
@@ -201,17 +201,17 @@ export function Routine({ go, setSleepMode }) {
                           {PAJAMAS.filter((p) => p.id !== 'none').map((p) => (
                             <button key={p.id} className={`chip big ${alien.pajama === p.id ? 'selected' : ''}`}
                               onClick={() => { play('pop'); update((s) => ({ alien: { ...s.alien, pajama: p.id } })); setLine(`${p.name} 잠옷 너무 포근해! 고마워~`); }}>
-                              {p.emoji} {p.name}
+                              <Ico e={p.emoji} /> {p.name}
                             </button>
                           ))}
                         </div>
-                        <button className="btn primary" onClick={() => complete('pajama', '우리 둘 다 잠옷 입었다! 잠옷 친구 짝꿍! 👕')}>👕 나도 잠옷 입었어!</button>
+                        <button className="btn primary" onClick={() => complete('pajama', '우리 둘 다 잠옷 입었다! 잠옷 친구 짝꿍! 👕')}><Ico e="👕" /> 나도 잠옷 입었어!</button>
                       </div>
                     )}
                     {m.id === 'hello' && (
                       <div className="chips">
                         {[`잘 자, ${alien.name}!`, '사랑해!', '오늘 고마워!', '내일 또 놀자!'].map((t) => (
-                          <button key={t} className="chip big" onClick={() => sayHello(t)}>👋 {t}</button>
+                          <button key={t} className="chip big" onClick={() => sayHello(t)}><Ico e="👋" /> {t}</button>
                         ))}
                       </div>
                     )}
@@ -221,7 +221,7 @@ export function Routine({ go, setSleepMode }) {
                         <div className="chips">
                           {FEELINGS.map((f) => (
                             <button key={f.id} className={`chip big ${feeling?.id === f.id ? 'selected' : ''}`} onClick={() => { play('pop'); setFeeling(f); setLine(`${f.label}? 무슨 일이 있었는지 골라 줄래?`); }}>
-                              {f.emoji} {f.label}
+                              <Ico e={f.emoji} /> {f.label}
                             </button>
                           ))}
                         </div>
@@ -230,7 +230,7 @@ export function Routine({ go, setSleepMode }) {
                             <p className="hint">어떤 일이었어?</p>
                             <div className="chips">
                               {TOPICS.map((t) => (
-                                <button key={t} className="chip big" onClick={() => { setMood(feeling.id === 'sad' || feeling.id === 'worry' ? 'love' : 'happy'); complete('talk', `${t.slice(2)} 이야기구나! ${feeling.reply}`); }}>{t}</button>
+                                <button key={t} className="chip big" onClick={() => { setMood(feeling.id === 'sad' || feeling.id === 'worry' ? 'love' : 'happy'); complete('talk', `${t.slice(2)} 이야기구나! ${feeling.reply}`); }}><IconText text={t} /></button>
                               ))}
                             </div>
                           </>
@@ -240,11 +240,11 @@ export function Routine({ go, setSleepMode }) {
                     {m.id === 'lullaby' && (
                       <div className="lullaby-mini">
                         {!songOn ? (
-                          <button className="btn primary" onClick={startSong}>▶ 반짝반짝 작은 별 듣기</button>
+                          <button className="btn primary" onClick={startSong}><Ico e="▶" /> 반짝반짝 작은 별 듣기</button>
                         ) : (
                           <>
-                            <div className="notes-float"><span>🎵</span><span>🎶</span><span>🎵</span></div>
-                            <button className="btn ghost small" onClick={() => { stopLullaby(); setSongOn(false); complete('lullaby', '자장가 고마워~ 마음이 포근해졌어.'); }}>다 들었어요 ✔</button>
+                            <div className="notes-float"><span><Ico e="🎵" /></span><span><Ico e="🎶" /></span><span><Ico e="🎵" /></span></div>
+                            <button className="btn ghost small" onClick={() => { stopLullaby(); setSongOn(false); complete('lullaby', '자장가 고마워~ 마음이 포근해졌어.'); }}>다 들었어요 <Ico e="✔" /></button>
                           </>
                         )}
                       </div>
@@ -260,12 +260,12 @@ export function Routine({ go, setSleepMode }) {
       {allDone && (
         <div className="card routine-complete" ref={completeRef}>
           <Burst count={16} emojis={['⭐', '🌙', '💜', '✨']} />
-          <div className="complete-moon">🌙</div>
+          <div className="complete-moon"><Ico e="🌙" /></div>
           <h2>오늘도 정말 잘했어!<br />이제 편안하게 꿈나라로 떠나볼까?</h2>
-          <p>{josa(alien.name, '이/가')} 너를 칭찬해 주고 있어요. 최고야! 👍</p>
+          <p>{josa(alien.name, '이/가')} 너를 칭찬해 주고 있어요. 최고야! <Ico e="👍" /></p>
           <div className="modal-actions">
             <button className="btn primary" onClick={() => go('story')}><Ico e="📖" /> 꿈나라 이야기 듣기</button>
-            <button className="btn secondary" onClick={() => setSleeping(true)}>💤 불 끄고 잘 자기</button>
+            <button className="btn secondary" onClick={() => setSleeping(true)}><Ico e="💤" /> 불 끄고 잘 자기</button>
           </div>
         </div>
       )}
@@ -301,25 +301,25 @@ export function Lullaby({ go, setSleepMode }) {
       <BackBtn go={go} to="bedtime" label="잠자리" />
       <ScreenTitle emoji="🎵" title="자장가" sub={`${josa(state.alien.name, '이/가')} 오르골 자장가를 불러 줄게요`} />
       <div className="card lullaby-stage">
-        <div className="note-layer">{notes.map((n) => <span key={n.k} style={{ left: `${n.x}%` }}>{n.e}</span>)}</div>
-        <div className="lullaby-moon">🌙</div>
+        <div className="note-layer">{notes.map((n) => <span key={n.k} style={{ left: `${n.x}%` }}><Ico e={n.e} /></span>)}</div>
+        <div className="lullaby-moon"><Ico e="🌙" /></div>
         <Alien alien={state.alien} stage={stage.lv} size={190} mood={playingId ? 'sleep' : 'normal'} className={playingId ? 'sway' : 'float'} />
-        <p className="lullaby-now">{playingId ? `♪ ${LULLABIES.find((l) => l.id === playingId)?.name} 재생 중` : '듣고 싶은 노래를 골라 봐!'}</p>
+        <p className="lullaby-now"><IconText text={playingId ? `♪ ${LULLABIES.find((l) => l.id === playingId)?.name} 재생 중` : '듣고 싶은 노래를 골라 봐!'} /></p>
       </div>
       <div className="song-list">
         {LULLABIES.map((l) => (
           <button key={l.id} className={`song-card ${playingId === l.id ? 'playing' : ''}`} onClick={() => (playingId === l.id ? stop() : start(l.id))}>
-            <span className="song-emoji">{l.emoji}</span>
+            <span className="song-emoji"><Ico e={l.emoji} /></span>
             <b>{l.name}</b>
-            <span className="song-btn">{playingId === l.id ? '⏹ 멈추기' : '▶ 듣기'}</span>
+            <span className="song-btn"><IconText text={playingId === l.id ? '⏹ 멈추기' : '▶ 듣기'} /></span>
           </button>
         ))}
       </div>
       <div className="row-btns center">
-        <button className={`toggle-chip ${repeat ? 'on' : ''}`} onClick={() => { play('tap'); setRepeat(!repeat); }}>🔁 계속 반복 {repeat ? '켜짐' : '꺼짐'}</button>
-        <button className="btn secondary" onClick={() => setSleeping(true)}>💤 화면 어둡게 하기</button>
+        <button className={`toggle-chip ${repeat ? 'on' : ''}`} onClick={() => { play('tap'); setRepeat(!repeat); }}><Ico e="🔁" /> 계속 반복 {repeat ? '켜짐' : '꺼짐'}</button>
+        <button className="btn secondary" onClick={() => setSleeping(true)}><Ico e="💤" /> 화면 어둡게 하기</button>
       </div>
-      {state.settings.muted && <p className="hint center">지금 소리가 꺼져 있어요. 위쪽 🔇 버튼에서 켤 수 있어요.</p>}
+      {state.settings.muted && <p className="hint center">지금 소리가 꺼져 있어요. 위쪽 <Ico e="🔇" /> 버튼에서 켤 수 있어요.</p>}
       {sleeping && <SleepOverlay onWake={() => setSleeping(false)} />}
     </div>
   );
@@ -372,9 +372,9 @@ export function Story({ go }) {
             const found = endings.filter((e) => e.startsWith(`${s.id}:`)).length;
             return (
               <button key={s.id} className="story-card" style={{ '--c': s.color }} onClick={() => open(s.id)}>
-                <span className="story-emoji">{s.emoji}</span>
+                <span className="story-emoji"><Ico e={s.emoji} /></span>
                 <b>{s.title}</b>
-                <small>찾은 결말 {'⭐'.repeat(found)}{'☆'.repeat(total - found)}</small>
+                <small>찾은 결말 {Array.from({ length: total }, (_, k) => <Ico key={k} e="⭐" className={k < found ? 'ico-on' : 'ico-off'} />)}</small>
               </button>
             );
           })}
@@ -386,29 +386,29 @@ export function Story({ go }) {
   return (
     <div className="story-reader">
       <button className="btn ghost small back-btn" onClick={() => { stopSpeaking(); setStoryId(null); }}>◀ 이야기 고르기</button>
-      <h2 className="story-title">{story.emoji} {story.title}</h2>
+      <h2 className="story-title"><Ico e={story.emoji} /> {story.title}</h2>
       <div className="story-scene card" style={{ background: `linear-gradient(180deg, ${node.sky[0]}, ${node.sky[1]})` }} key={nodeId}>
         <div className="scene-stars" />
-        <div className="scene-art">{node.scene.map((e, i) => <span key={i} style={{ animationDelay: `${i * 0.3}s` }}>{e}</span>)}</div>
+        <div className="scene-art">{node.scene.map((e, i) => <span key={i} style={{ animationDelay: `${i * 0.3}s` }}><Ico e={e} /></span>)}</div>
         <div className="scene-alien"><Alien alien={state.alien} stage={stage.lv} size={110} mood={node.end ? 'sleep' : 'happy'} /></div>
       </div>
       <div className="card story-text">
         <p>{text}</p>
-        {canSpeak() && <button className="read-btn big" onClick={() => speak(text, true)}>🔈 읽어 줘</button>}
+        {canSpeak() && <button className="read-btn big" onClick={() => speak(text, true)}><Ico e="🔈" /> 읽어 줘</button>}
       </div>
       {node.choices ? (
         <div className="story-choices">
-          <p className="hint">👇 어떻게 할까? 골라 봐!</p>
-          {node.choices.map((c) => <button key={c.next} className="btn choice" onClick={() => choose(c)}>{c.label}</button>)}
+          <p className="hint"><Ico e="👇" /> 어떻게 할까? 골라 봐!</p>
+          {node.choices.map((c) => <button key={c.next} className="btn choice" onClick={() => choose(c)}><IconText text={c.label} /></button>)}
         </div>
       ) : (
         <div className="story-end">
           <Burst count={12} emojis={['🌙', '⭐', '💤', '✨']} />
-          <p className="the-end">- 끝 - 🌙 좋은 꿈 꾸세요</p>
+          <p className="the-end">- 끝 - <Ico e="🌙" /> 좋은 꿈 꾸세요</p>
           {path.length > 0 && <p className="hint">내가 고른 길: {path.join(' → ')}</p>}
           <div className="row-btns center">
-            <button className="btn secondary" onClick={() => open(story.id)}>🔁 같은 이야기, 다른 결말</button>
-            <button className="btn primary" onClick={() => { stopSpeaking(); setStoryId(null); }}>📚 새 이야기 고르기</button>
+            <button className="btn secondary" onClick={() => open(story.id)}><Ico e="🔁" /> 같은 이야기, 다른 결말</button>
+            <button className="btn primary" onClick={() => { stopSpeaking(); setStoryId(null); }}><Ico e="📚" /> 새 이야기 고르기</button>
           </div>
         </div>
       )}

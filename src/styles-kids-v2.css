@@ -186,3 +186,8 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 .mode-kids .star-pill .ico { color: var(--k2-yellow); }
 .mode-kids .hub-emoji .ico, .mode-kids .levelup-emoji .ico, .mode-kids .big-emoji .ico { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.2)); }
 .mode-kids .title-emoji .ico { color: var(--k2-yellow); }
+
+.mode-kids .bank-star .ico, .mode-kids .sleep-moon .ico, .mode-kids .complete-moon .ico, .mode-kids .lullaby-moon .ico { color: var(--k2-yellow); filter: drop-shadow(0 0 12px rgba(255, 210, 63, 0.45)); }
+.mode-kids .btn.buy .ico { color: #8A5A00; }
+.ico.ico-on { color: var(--k2-yellow, #FFD23F); }
+.ico.ico-off { opacity: 0.3; }

@@ -12,6 +12,7 @@ import Collection from './screens/Collection.jsx';
 import ModeSelect from './screens/ModeSelect.jsx';
 import { AdultHome, AdultTalk, AdultSound, AdultMind, AdultJournal, AdultTimer } from './screens/Adult.jsx';
 import { useNight, onTimerDone } from './state/nightStore.js';
+import { Ico } from './components/Ico.jsx';
 
 const SCREENS = {
   home: Home,
@@ -124,7 +125,7 @@ export default function App() {
       </main>
       <NavBar screen={shown} go={go} mode={mode} />
       {!audioReady && !state.settings.muted && shown !== 'mode' && (
-        <div className="sound-hint" role="status">🔊 화면을 한 번 누르면 소리가 켜져요</div>
+        <div className="sound-hint" role="status"><Ico e="🔊" /> 화면을 한 번 누르면 소리가 켜져요</div>
       )}
       <Toasts />
       <LevelUpModal />
