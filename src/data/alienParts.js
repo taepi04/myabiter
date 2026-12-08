@@ -1,7 +1,5 @@
 // 외계인 꾸미기 파츠 데이터 (펠트 인형 사진: 눈 × 입 조합 + 소품)
 // 색·머리 모양·안테나·뿔은 사진으로 바꿀 수 없어서 꾸미기에서 뺐어요 (예전 저장 데이터 호환용으로만 남겨 둠).
-// unlock: { stage: n } → 외계인이 n단계로 자라면 자동으로 열림
-// unlock: { price: n } → 보물함 상점에서 별 n개로 열 수 있음
 
 export const COLORS = [
   { id: 'mint', name: '민트', main: '#A2D8C2', shade: '#6CB39B', light: '#D8F2E7' },
@@ -10,10 +8,10 @@ export const COLORS = [
   { id: 'sky', name: '하늘', main: '#8FD0FF', shade: '#4C9BE8', light: '#E6F5FF' },
   { id: 'lemon', name: '레몬', main: '#FFEB99', shade: '#F2D25A', light: '#FFF9DB' },
   { id: 'peach', name: '복숭아', main: '#FFCBA8', shade: '#F5A97F', light: '#FFECDF' },
-  { id: 'cream', name: '크림', main: '#FFF3DC', shade: '#EFD9B4', light: '#FFFFFF', unlock: { price: 6 } },
-  { id: 'gold', name: '황금별', main: '#FFD86B', shade: '#EDB536', light: '#FFF2C4', unlock: { stage: 3 } },
-  { id: 'rainbow', name: '무지개', gradient: ['#FFC1E3', '#C9B6FF', '#A9D8FF', '#9EEBCF'], main: '#D7C4FF', shade: '#A890F0', light: '#FFFFFF', unlock: { price: 15 } },
-  { id: 'galaxy', name: '은하수', gradient: ['#8E7CF0', '#5B4BC4', '#E08BD8'], main: '#8E7CF0', shade: '#5444B8', light: '#D9D0FF', unlock: { stage: 4 } },
+  { id: 'cream', name: '크림', main: '#FFF3DC', shade: '#EFD9B4', light: '#FFFFFF' },
+  { id: 'gold', name: '황금별', main: '#FFD86B', shade: '#EDB536', light: '#FFF2C4' },
+  { id: 'rainbow', name: '무지개', gradient: ['#FFC1E3', '#C9B6FF', '#A9D8FF', '#9EEBCF'], main: '#D7C4FF', shade: '#A890F0', light: '#FFFFFF' },
+  { id: 'galaxy', name: '은하수', gradient: ['#8E7CF0', '#5B4BC4', '#E08BD8'], main: '#8E7CF0', shade: '#5444B8', light: '#D9D0FF' },
 ];
 
 export const BODIES = [
@@ -27,7 +25,7 @@ export const BODIES = [
 export const EYES = [
   { id: 'big', name: '두 눈' },
   { id: 'one', name: '외눈' },
-  { id: 'three', name: '세눈', unlock: { stage: 2 } },
+  { id: 'three', name: '세눈' },
   { id: 'sleepy', name: '졸린 눈' },
 ];
 
@@ -48,7 +46,7 @@ export const ANTENNAS = [
 
 export const WINGS = [
   { id: 'none', name: '없음' },
-  { id: 'angel', name: '천사 날개', unlock: { price: 10 } },
+  { id: 'angel', name: '천사 날개' },
 ];
 
 export const HORNS = [
@@ -62,8 +60,8 @@ export const HORNS = [
 
 export const ACCESSORIES = [
   { id: 'none', name: '없음' },
-  { id: 'star', name: '머리 위 별', unlock: { stage: 2 } },
-  { id: 'nightcap', name: '수면 모자', unlock: { price: 8 } },
+  { id: 'star', name: '머리 위 별' },
+  { id: 'nightcap', name: '수면 모자' },
 ];
 
 export const PAJAMAS = [
