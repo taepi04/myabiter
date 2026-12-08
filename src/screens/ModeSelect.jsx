@@ -1,6 +1,7 @@
 import Alien from '../components/Alien.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import { play, canSpeak } from '../audio/sound.js';
+import { Ico } from '../components/Ico.jsx';
 
 // 로고: 어린이 쪽은 통통하고 동글동글한 한 가지 색 글자가 살짝씩 들썩여요. 수면 모드는 예전처럼 가는 글자.
 const LOGO_LETTERS = [...'abiter'];
@@ -52,7 +53,7 @@ export default function ModeSelect({ go }) {
           <span className="mode-go">들어가기 →</span>
         </button>
       </div>
-      <p className="mode-sound-hint">🔊 화면을 한 번 누르면 소리가 켜져요</p>
+      <p className="mode-sound-hint"><Ico e="🔊" /> 화면을 한 번 누르면 소리가 켜져요</p>
       <p className="mode-note">회원가입 없이 이 기기에만 기록이 저장돼요. 모드는 언제든 위쪽 버튼으로 바꿀 수 있어요.</p>
     </div>
   );

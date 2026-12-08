@@ -114,7 +114,7 @@ export default function MyAlien({ go }) {
 
       <div className="myalien-layout">
         <div className={`alien-room card ${lit ? 'room-lit' : ''}`} ref={ref}>
-          {lit && <div className="room-stars">{Array.from({ length: 18 }, (_, i) => <span key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 90}%`, animationDelay: `${(i % 6) * 0.2}s` }}>✦</span>)}</div>}
+          {lit && <div className="room-stars">{Array.from({ length: 18 }, (_, i) => <span key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 90}%`, animationDelay: `${(i % 6) * 0.2}s` }}><Ico e="✦" /></span>)}</div>}
           <div className="room-bubble">
             {asked && <div className="kid-says">나: "{asked}"</div>}
             <Bubble text={line} name={alien.name} />
@@ -135,11 +135,11 @@ export default function MyAlien({ go }) {
             <div className="chat-options">
               {topics.map((t) => (
                 <button key={t.id} className="chat-btn" onClick={() => chat(t)}>
-                  <span className="chat-emoji">{t.emoji}</span>{t.label}
+                  <span className="chat-emoji"><Ico e={t.emoji} /></span>{t.label}
                 </button>
               ))}
             </div>
-            {stage.lv < 2 && <p className="hint">🔒 별 5개를 모아 "친구 되기" 단계가 되면 더 많은 이야기를 할 수 있어요!</p>}
+            {stage.lv < 2 && <p className="hint"><Ico e="🔒" /> 별 5개를 모아 "친구 되기" 단계가 되면 더 많은 이야기를 할 수 있어요!</p>}
           </div>
 
           <div className="card ability-card">
@@ -154,7 +154,7 @@ export default function MyAlien({ go }) {
           </div>
 
           <div className="card">
-            <h3>🌱 {alien.name}의 성장</h3>
+            <h3><Ico e="🌱" /> {alien.name}의 성장</h3>
             <StageBar />
             <div className="info-tags">
               <span><Ico e={personality.emoji} /> {personality.name}</span>

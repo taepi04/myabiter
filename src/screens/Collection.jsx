@@ -85,11 +85,11 @@ export default function Collection({ go }) {
                   <ItemPreview category={group.category} item={item} alien={state.alien} />
                   <span className="ci-name">{item.name}</span>
                   {open ? (
-                    <span className="ci-tag ok">✔ 가지고 있어요</span>
+                    <span className="ci-tag ok"><Ico e="✔" /> 가지고 있어요</span>
                   ) : item.unlock?.price ? (
                     <button className="btn small buy" onClick={() => tryBuy(group.category, item)}><Ico e="⭐" /> {item.unlock.price}개로 열기</button>
                   ) : (
-                    <span className="ci-tag">🔒 {item.unlock.stage}단계에 열려요</span>
+                    <span className="ci-tag"><Ico e="🔒" /> {item.unlock.stage}단계에 열려요</span>
                   )}
                 </div>
               );
@@ -103,12 +103,12 @@ export default function Collection({ go }) {
         <div className="dex">
           {SHADOWS.map((s) => (
             <div key={s.id} className={`dex-item ${p.shadowsFound.includes(s.id) ? '' : 'unknown'}`}>
-              <span>{p.shadowsFound.includes(s.id) ? s.cute : s.shadow}</span>
+              <span className={p.shadowsFound.includes(s.id) ? '' : 'is-shadow'}><Ico e={p.shadowsFound.includes(s.id) ? s.cute : s.shadow} /></span>
               <small>{p.shadowsFound.includes(s.id) ? s.name : '???'}</small>
             </div>
           ))}
         </div>
-        <button className="btn ghost small" onClick={() => go('shadow')}>그림자 찾으러 가기 ▶</button>
+        <button className="btn ghost small" onClick={() => go('shadow')}>그림자 찾으러 가기 <Ico e="▶" /></button>
       </div>
 
       {bought && (

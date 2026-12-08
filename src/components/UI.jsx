@@ -38,7 +38,7 @@ export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids
       {bg === 'aurora' && <div className="aurora" />}
       {bg === 'galaxy' && <div className="milkyway" />}
       {stars.map((s) => s.big ? (
-        <span key={s.i} className="star-big" style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${s.d}s` }}>✦</span>
+        <span key={s.i} className="star-big" style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${s.d}s` }}><Ico e="✦" /></span>
       ) : (
         <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }} />
       ))}
@@ -78,7 +78,7 @@ export function TopBar({ go, screen, mode }) {
           <span aria-hidden="true">⇄</span> 모드<span className="mb-long"> 바꾸기</span>
         </button>
         <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">
-          {adult ? <Icon name={state.settings.muted ? 'pause' : 'wave'} /> : state.settings.muted ? '🔇' : '🔊'}
+          {adult ? <Icon name={state.settings.muted ? 'pause' : 'wave'} /> : <Ico e={state.settings.muted ? '🔇' : '🔊'} />}
         </button>
       </div>
       {open && <SoundPanel onClose={() => setOpen(false)} />}
@@ -104,20 +104,20 @@ function SoundPanel({ onClose }) {
     <Modal onClose={onClose} title="🔊 소리 설정">
       <div className="sound-panel">
         <button className={`big-mute ${s.muted ? 'muted' : ''}`} onClick={() => setSettings({ muted: !s.muted })}>
-          {s.muted ? '🔇 소리 꺼짐 (눌러서 켜기)' : '🔊 소리 켜짐 (눌러서 끄기)'}
+          <IconText text={s.muted ? '🔇 소리 꺼짐 (눌러서 켜기)' : '🔊 소리 켜짐 (눌러서 끄기)'} />
         </button>
         <label className="volume">
-          <span>🔈</span>
+          <span><Ico e="🔈" /></span>
           <input type="range" min="0" max="1" step="0.05" value={s.volume}
             onChange={(e) => setSettings({ volume: Number(e.target.value) })}
             onPointerUp={() => play('pop')} aria-label="소리 크기" />
-          <span>🔊</span>
+          <span><Ico e="🔊" /></span>
         </label>
         <Toggle emoji="🎵" label="배경 음악" on={s.music} onChange={(v) => setSettings({ music: v })} />
         <Toggle emoji="✨" label="효과음" on={s.sfx} onChange={(v) => { setSettings({ sfx: v }); }} />
         {canSpeak() && <Toggle emoji="🗣️" label="글 자동으로 읽어주기" on={s.voice} onChange={(v) => setSettings({ voice: v, voiceTouched: true })} />}
         <details className="parents">
-          <summary>👪 보호자 안내</summary>
+          <summary><Ico e="👪" /> 보호자 안내</summary>
           <p>이 게임은 회원가입이나 개인정보를 받지 않아요. 진행 기록은 이 기기의 브라우저에만 저장돼요.</p>
           {confirmReset === 0 && <button className="btn ghost small" onClick={() => setConfirmReset(1)}>기록 처음부터 다시 하기</button>}
           {confirmReset === 1 && (
@@ -204,7 +204,7 @@ export function Modal({ title, children, onClose, className = '' }) {
     <div className="modal-back" onClick={onClose}>
       <div className={`modal ${className}`} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         {onClose && <button className="modal-x" onClick={onClose} aria-label="닫기">✕</button>}
-        {title && <h2 className="modal-title">{title}</h2>}
+        {title && <h2 className="modal-title">{typeof title === 'string' ? <IconText text={title} /> : title}</h2>}
         {children}
       </div>
     </div>
@@ -245,7 +245,7 @@ export function Burst({ count = 10, emojis = ['⭐', '✨', '💫', '🌟'], cla
   return (
     <div className={`burst ${className}`} aria-hidden="true">
       {parts.map((p) => (
-        <span key={p.i} style={{ '--a': `${p.a}deg`, '--d': `${p.d}px`, fontSize: `${p.s}rem` }}>{p.e}</span>
+        <span key={p.i} style={{ '--a': `${p.a}deg`, '--d': `${p.d}px`, fontSize: `${p.s}rem` }} className={`fx-ico fx-${p.i % 4}`}><Ico e={p.e} /></span>
       ))}
     </div>
   );
@@ -259,7 +259,7 @@ export function Bubble({ text, name, className = '' }) {
     <div className={`bubble ${className}`} key={text}>
       {name && <div className="bubble-name">{name}</div>}
       <p><IconText text={text} /></p>
-      {canSpeak() && <button className="read-btn" onClick={(e) => { e.stopPropagation(); speak(text, true); }} aria-label="읽어 주기">🔈</button>}
+      {canSpeak() && <button className="read-btn" onClick={(e) => { e.stopPropagation(); speak(text, true); }} aria-label="읽어 주기"><Ico e="🔈" /></button>}
     </div>
   );
 }

@@ -662,3 +662,13 @@ p { line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .sound-hint { animation: none; } }
 .mode-btn { white-space: nowrap; }
 @media (max-width: 430px) { .mode-kids .mode-btn .mb-long { display: none; } }
+
+/* ───── 효과로 튀어 오르는 아이콘: 노랑·분홍·민트·연보라로 번갈아 ───── */
+.fx-ico .ico { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35)); }
+.fx-0 { color: #FFD23F; }
+.fx-1 { color: #FF8FC8; }
+.fx-2 { color: #7FF0D0; }
+.fx-3 { color: #C9B8FF; }
+.studio-wall.on .studio-emoji .ico { color: var(--tint, #fff); }
+.is-shadow .ico { filter: brightness(0.25); opacity: 0.6; }
+.win-moon .ico, .tap-hint .ico { color: #FFD23F; }

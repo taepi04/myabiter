@@ -5,17 +5,41 @@
 const FILES = import.meta.glob('../assets/icons/*.png', { eager: true, import: 'default' });
 
 const EMOJI_TO_ICON = {
+  // 1차
   '👀': 'eyes', '🦄': 'unicorn', '💖': 'heart-sparkle', '🏷': 'tag', '🦁': 'lion',
-  '💗': 'heart', '❤': 'heart', '💜': 'heart', '🔍': 'search', '😜': 'playful', '😴': 'sleepy',
-  '✨': 'sparkles', '🪄': 'wand', '🎵': 'music', '👂': 'ear', '🤗': 'hug', '🐰': 'rabbit',
-  '🎨': 'palette', '🦉': 'owl', '⭐': 'star', '🥚': 'egg', '🤝': 'handshake', '🛡': 'shield',
+  '💗': 'heart', '❤': 'heart', '💜': 'heart', '💛': 'heart', '🤍': 'heart', '💙': 'heart',
+  '🔍': 'search', '😜': 'playful', '😴': 'sleepy', '💤': 'sleepy',
+  '✨': 'sparkles', '🌌': 'sparkles', '🪄': 'wand', '🎵': 'music', '♪': 'note', '🎶': 'notes', '👂': 'ear', '🤗': 'hug',
+  '🐰': 'rabbit', '🎨': 'palette', '🦉': 'owl', '⭐': 'star', '☆': 'star', '🥚': 'egg', '🤝': 'handshake', '🛡': 'shield',
   '💬': 'chat', '🔦': 'flashlight', '📖': 'book', '🌙': 'moon',
   '🏠': 'home', '👽': 'alien', '🪐': 'planet', '🎁': 'gift',
+  // 버튼 · 조작
+  '🚀': 'rocket', '🔊': 'sound-on', '🔇': 'sound-off', '🔈': 'speaker', '🗣': 'speak', '👪': 'parents',
+  '🔒': 'lock', '✔': 'check', '💾': 'save', '🧹': 'broom', '🧺': 'basket', '➖': 'minus', '➕': 'plus',
+  '↔': 'flip', '🗑': 'trash', '🎲': 'dice', '✅': 'check-box', '🔁': 'repeat', '📚': 'books', '▶': 'play',
+  '⏹': 'stop', '📒': 'notebook', '❔': 'question', '❓': 'question', '👆': 'point-up', '👇': 'point-down',
+  '👍': 'thumbs-up', '✦': 'sparkle4',
+  // 목록 내용
+  '👕': 'pajama', '🦓': 'stripes',
+  '🪥': 'toothbrush', '👋': 'wave-hand', '😄': 'grin', '😁': 'grin', '🤩': 'star-eyes', '😢': 'cry', '😟': 'worried',
+  '🥺': 'pleading', '🧸': 'teddy', '👫': 'kids', '👨‍👩‍👧': 'family', '🍚': 'rice', '🌳': 'tree', '🌑': 'new-moon',
+  '🌕': 'full-moon', '☁': 'cloud', '⛅': 'cloud',
+  // 그림 내용 · 효과
+  '🐇': 'rabbit-side', '🐈': 'cat', '😺': 'cat-face', '🐱': 'cat-face', '🦕': 'sauropod', '🦖': 'trex',
+  '🦋': 'butterfly', '👑': 'crown', '💞': 'revolving-hearts', '💕': 'two-hearts', '💓': 'beating-heart',
+  '🎀': 'ribbon', '🎩': 'top-hat', '🦗': 'cricket', '🌧': 'rain', '🌬': 'wind', '🍃': 'leaves', '🍂': 'leaves',
+  '🌱': 'leaves', '🌾': 'leaves', '💧': 'drop', '🍡': 'dango', '🛸': 'ufo', '🐑': 'sheep', '🌊': 'ocean-wave',
+  '🐢': 'turtle', '⛰': 'mountain', '🎈': 'balloon', '🧀': 'cheese', '⛲': 'fountain', '🛝': 'slide', '🦢': 'swan',
+  '🚣': 'rowboat', '🐭': 'mouse', '🍬': 'candy', '🌃': 'night-city', '🏘': 'houses', '🌟': 'glowing-star',
+  '💫': 'dizzy', '🌸': 'blossom', '💮': 'blossom', '🍄': 'mushroom', '💎': 'gem', '🌈': 'rainbow', '🐟': 'fish',
+  '💡': 'bulb', '🔆': 'sun', '☀': 'sun', '🎉': 'party',
 };
 
 const strip = (e) => String(e ?? '').replace(/\uFE0F/g, '');
+// 'icon:이름' 으로 아이콘 그림을 직접 고를 수도 있어요 (같은 이모지라도 다른 그림이 필요할 때)
 export const iconFor = (e) => {
-  const name = EMOJI_TO_ICON[strip(e)];
+  const raw = String(e ?? '');
+  const name = raw.startsWith('icon:') ? raw.slice(5) : EMOJI_TO_ICON[strip(raw)];
   return name ? FILES[`../assets/icons/${name}.png`] : null;
 };
 
