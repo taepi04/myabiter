@@ -303,7 +303,7 @@ p { line-height: 1.6; }
 .swatch.rect { border-radius: 14px; width: 80px; }
 .thumb { display: block; width: 70px; height: 70px; overflow: hidden; border-radius: 16px; background: linear-gradient(180deg, #f6f1ff, #ece2ff); }
 .thumb .alien-wrap { display: block; }
-.thumb.zoom .alien-wrap { margin: -66px 0 0 -45px; }
+.thumb.zoom .alien-wrap { margin: -68px 0 0 -45px; }
 .thumb.obj { padding: 6px; }
 .choice-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .choice-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 10px; border-radius: 20px; background: #fff; border: 3px solid #eee5ff; text-align: center; transition: transform 0.12s; }
