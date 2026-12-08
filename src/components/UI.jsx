@@ -133,6 +133,10 @@ function SoundPanel({ onClose }) {
 }
 
 // ───────── 하단 메뉴 ─────────
+// 어린이 모드 아래 메뉴 아이콘 (흰 실루엣 그림을 글자색으로 칠해서 써요)
+const NAV_ICONS = import.meta.glob('../assets/nav/*.png', { eager: true, import: 'default' });
+const navIcon = (id) => NAV_ICONS[`../assets/nav/${id}.png`];
+
 export const NAV_ITEMS = [
   { id: 'home', emoji: '🏠', label: '홈' },
   { id: 'create', emoji: '🎨', label: '만들기' },
@@ -178,7 +182,9 @@ export function NavBar({ screen, go, mode }) {
       {NAV_ITEMS.map((n) => (
         <button key={n.id} className={`nav-btn ${current === n.id ? 'active' : ''}`}
           onClick={() => { play('tap'); go(n.id); }} aria-current={current === n.id ? 'page' : undefined}>
-          <span className="nav-emoji">{n.emoji}</span>
+          {navIcon(n.id)
+            ? <span className="nav-emoji nav-icon" aria-hidden="true" style={{ WebkitMaskImage: `url(${navIcon(n.id)})`, maskImage: `url(${navIcon(n.id)})` }} />
+            : <span className="nav-emoji">{n.emoji}</span>}
           <span className="nav-label">{n.label}</span>
         </button>
       ))}

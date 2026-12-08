@@ -163,3 +163,15 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
   50% { transform: translateY(calc(var(--y, 0px) - 4px)) rotate(calc(var(--r, 0deg) * -0.6)); }
 }
 @media (prefers-reduced-motion: reduce) { .abiter-logo.chunky .logo-ch { animation: none; transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); } }
+
+
+/* ───── 아래 메뉴 아이콘: 흰 실루엣 그림 (선택 안 됨 = 연보라, 선택됨 = 흰색) ───── */
+.nav-icon {
+  display: block; width: 30px; height: 30px; font-size: 0; background-color: currentColor;
+  -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.mode-kids .nav-btn .nav-icon { color: #8C87D2; transition: color 0.2s, transform 0.25s; }
+.mode-kids .nav-btn:hover .nav-icon { color: #C9C5F5; }
+.mode-kids .nav-btn.active .nav-icon { color: #fff; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.3)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.35)); }
+@media (max-width: 640px) { .nav-icon { width: 25px; height: 25px; } }
