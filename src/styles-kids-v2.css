@@ -309,3 +309,19 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 }
 .mode-art .mode-pills { display: block; width: 190px; height: 150px; align-self: center; filter: drop-shadow(0 0 30px rgba(70, 50, 160, 0.45)); }
 @media (max-width: 640px) { .mode-art .mode-pills { width: 160px; height: 118px; } }
+
+/* 밤 모험 · 잠자리 허브 카드: 알록달록한 그라데이션 대신 다른 카드와 같은 남색 패널로 통일 */
+.mode-kids .hub-card.shadow-card, .mode-kids .hub-card.studio-card, .mode-kids .hub-card.sound-card,
+.mode-kids .hub-card.routine-card, .mode-kids .hub-card.lullaby-card, .mode-kids .hub-card.story-card {
+  background: var(--card); color: #fff;
+}
+.mode-kids .hub-card small { color: var(--k2-text-soft); }
+
+/* 첫 화면: 어린이 모드 카드도 수면 모드 카드처럼 반투명 패널로 */
+.mode-card.kids {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.14); color: #ECEBFF;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(122, 77, 255, 0.15); backdrop-filter: blur(16px);
+}
+.mode-card.kids small { color: #9AA0C3; }
+.mode-card.kids .mode-tag { color: #B8A6FF; }
