@@ -82,8 +82,8 @@ export function AdultHome({ go }) {
   const STEPS = [
     { id: 'journal', label: '마음 기록', short: '기록', time: '1분', desc: '오늘 밤 마음을 한 줄로', run: () => go('a-journal') },
     { id: 'mind', label: '생각 비우기', short: '비우기', time: '3분', desc: '떠오르는 생각을 별로 띄워 보내요', run: () => go('a-mind') },
-    { id: 'sound', label: '소리 켜기', short: '소리', time: '자유', desc: `${scene.name} 소리를 켜고 머물러요`, run: () => playSound(scene.id) },
-    { id: 'timer', label: '수면 타이머', short: '타이머', time: `${adult.timerMinutes}분`, desc: '소리가 서서히 줄어들며 꺼져요', run: () => { if (!night.playing) playSound(scene.id); startTimer(adult.timerMinutes); } },
+    { id: 'sound', label: '소리 켜기', short: '소리', time: '자유', desc: `${scene.name} 소리를 켜고 머물러요`, run: () => { playSound(scene.id); go('a-sound'); } },
+    { id: 'timer', label: '수면 타이머', short: '타이머', time: `${adult.timerMinutes}분`, desc: '소리가 서서히 줄어들며 꺼져요', run: () => { if (!night.playing) playSound(scene.id); startTimer(adult.timerMinutes); go('a-timer'); } },
   ];
   const done = step >= STEPS.length;
   const press = () => {
