@@ -120,10 +120,11 @@ export default function Home({ go }) {
           {MISSIONS.map((m, i) => {
             const d = done.includes(m.id);
             return (
-              <button key={m.id} className={`kh-task ${d ? 'done' : ''}`} onClick={() => open('routine')}>
+              <button key={m.id} className={`kh-task ${d ? 'done' : ''}`} onClick={() => open(`routine?m=${m.id}`)}
+                aria-label={`${m.title} ${d ? '(했어요) 다시 보러 가기' : '하러 가기'}`}>
                 <span className="kh-tile" style={{ background: TILES[i % TILES.length] }}><Ico e={m.emoji} /></span>
                 <span className="kh-task-t">{m.title}</span>
-                <span className="kh-check" aria-label={d ? '했어요' : '아직이에요'}>{d && <Ico e="✅" />}</span>
+                {d ? <span className="kh-did"><Ico e="✅" /> 했어요</span> : <span className="kh-goto">하러 가기 <span aria-hidden="true">›</span></span>}
               </button>
             );
           })}

@@ -123,6 +123,15 @@ export function Routine({ go, setSleepMode }) {
     }
   }, [allDone]);
 
+  // 홈의 '오늘 밤 할 일'에서 #routine?m=brush 처럼 들어오면 그 미션을 바로 열어요
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.hash.split('?')[1] || '').get('m');
+    const m = MISSIONS.find((x) => x.id === id);
+    if (!m) return;
+    openMission(m);
+    setTimeout(() => document.getElementById(`mission-${m.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+  }, []);
+
   const openMission = (m) => {
     play('select');
     setOpen(m.id);
@@ -176,7 +185,7 @@ export function Routine({ go, setSleepMode }) {
           {MISSIONS.map((m) => {
             const isDone = done.includes(m.id);
             return (
-              <div key={m.id} className={`mission card ${isDone ? 'done' : ''} ${open === m.id ? 'open' : ''}`}>
+              <div key={m.id} id={`mission-${m.id}`} className={`mission card ${isDone ? 'done' : ''} ${open === m.id ? 'open' : ''}`}>
                 <button className="mission-head" onClick={() => (open === m.id ? setOpen(null) : openMission(m))}>
                   <span className="mission-emoji"><Ico e={m.emoji} /></span>
                   <span className="mission-title">{m.title}</span>

@@ -689,3 +689,4 @@ p { line-height: 1.6; }
 .mode-adult .sf-brand { font-family: 'Noto Sans KR', sans-serif; font-weight: 300; font-size: 1.4rem; letter-spacing: 0.3em; text-shadow: none; text-transform: uppercase; }
 .mode-adult .sf-tag, .mode-adult .sf-notice { font-family: 'Noto Sans KR', sans-serif; font-weight: 300; }
 .mode-adult .sf-notice { background: rgba(255, 255, 255, 0.06); }
+.rating-card.under-map { margin-top: 16px; }
