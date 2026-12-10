@@ -1,5 +1,5 @@
 // 모든 화면 맨 아래에 붙는 푸터
-export default function Footer() {
+export default function Footer({ author = false }) {
   return (
     <footer className="site-footer">
       <div className="sf-brand">abiter</div>
@@ -10,6 +10,7 @@ export default function Footer() {
         <br />기록은 이 기기 안에만 저장돼요.
       </p>
       <p className="sf-copy">© 2026 ABITER · 교육용 비상업 프로젝트</p>
+      {author && <p className="sf-author">2025352008 김태희</p>}
     </footer>
   );
 }
