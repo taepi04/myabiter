@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useGame } from './state/GameContext.jsx';
 import { Starfield, TopBar, NavBar, Toasts, LevelUpModal } from './components/UI.jsx';
 import { setMusicWanted, unlockAudio, stopSpeaking } from './audio/sound.js';
@@ -79,8 +80,24 @@ export default function App() {
     };
   }, [timerRunning]);
 
+  // 수면 모드에서는 화면이 바뀔 때 이전 화면이 천천히 사라지고 새 화면이 스며들듯 나타나요
+  const adultNow = state.mode === 'adult';
   useEffect(() => {
-    const onHash = () => setScreen(readHash());
+    document.documentElement.classList.toggle('vt-adult', adultNow);
+    document.documentElement.classList.toggle('vt-on', !!document.startViewTransition);
+  }, [adultNow]);
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = readHash();
+      const soft = document.documentElement.classList.contains('vt-adult') && document.startViewTransition
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!soft) { setScreen(next); return; }
+      document.startViewTransition(() => {
+        flushSync(() => setScreen(next));
+        window.scrollTo(0, 0);
+      });
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
@@ -89,7 +106,8 @@ export default function App() {
     stopSpeaking();
     if (id === readHash()) { setScreen(id); return; }
     window.location.hash = id;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // 수면 모드의 부드러운 전환은 위에서 맨 위로 올려 줘요
+    if (!(document.documentElement.classList.contains('vt-adult') && document.startViewTransition)) window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   // 첫 터치에서 오디오를 깨우고 배경음악을 시작해요 (브라우저 자동재생 규칙)
