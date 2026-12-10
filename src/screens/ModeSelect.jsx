@@ -1,4 +1,5 @@
 import Alien from '../components/Alien.jsx';
+import { PillStack } from '../components/PillStack.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import { play, canSpeak } from '../audio/sound.js';
 import { Ico } from '../components/Ico.jsx';
@@ -46,11 +47,11 @@ export default function ModeSelect({ go }) {
           <span className="mode-go">시작하기 →</span>
         </button>
         <button className="mode-card adult" onClick={() => choose('adult')}>
-          <div className="mode-art"><span className="mode-moon" /><Alien alien={state.alien} size={130} idle={false} /></div>
+          <div className="mode-art"><PillStack className="mode-pills" /></div>
           <span className="mode-tag">SLEEP MODE</span>
           <b>수면 모드</b>
           <small>잠들기 전, 고요한 밤의 쉼터에 머물러요</small>
-          <span className="mode-go">들어가기 →</span>
+          <span className="mode-go">시작하기 →</span>
         </button>
       </div>
       <p className="mode-sound-hint"><Ico e="🔊" /> 화면을 한 번 누르면 소리가 켜져요</p>

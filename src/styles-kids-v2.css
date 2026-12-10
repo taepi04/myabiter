@@ -301,3 +301,11 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 .kh-goto { flex: none; font-family: 'Jua', sans-serif; font-size: 14px; color: #2B2350; background: #FFE3A3; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 .kh-did { flex: none; display: flex; align-items: center; gap: 4px; font-family: 'Jua', sans-serif; font-size: 14px; color: #6E6590; white-space: nowrap; }
 .kh-task:hover .kh-goto { background: #FFC94D; }
+
+/* 첫 화면(모드 고르기): 두 버튼을 수면 모드 버튼 모양으로 통일, 수면 카드에는 막대 모션 */
+.mode-card .mode-go, .mode-card.kids .mode-go, .mode-card.adult .mode-go {
+  background: linear-gradient(135deg, #9D7BFF, #6B45F0); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 400;
+  box-shadow: 0 8px 30px rgba(122, 77, 255, 0.45); border: 0; padding: 12px 22px; border-radius: 999px; font-size: 1.05rem;
+}
+.mode-art .mode-pills { display: block; width: 190px; height: 150px; align-self: center; filter: drop-shadow(0 0 30px rgba(70, 50, 160, 0.45)); }
+@media (max-width: 640px) { .mode-art .mode-pills { width: 160px; height: 118px; } }
