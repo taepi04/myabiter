@@ -421,3 +421,8 @@ html.vt-adult.vt-on .mode-adult .screen { animation: none; }
   .mode-adult .screen { animation: none; }
   ::view-transition-old(sleep-page), ::view-transition-new(sleep-page) { animation: none; }
 }
+
+/* 상단 로고를 화면 정중앙에 (양옆 버튼 폭과 상관없이) */
+.mode-adult .topbar { position: fixed; }
+.mode-adult .topbar-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.mode-adult .topbar-mid > * { pointer-events: auto; }
