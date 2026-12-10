@@ -325,3 +325,17 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 }
 .mode-card.kids small { color: #9AA0C3; }
 .mode-card.kids .mode-tag { color: #B8A6FF; }
+
+/* 어린이 모드 버튼: 입체(아래로 두꺼운) 그림자를 없애고 평평하게. 큰 카드 그림자는 유지 */
+.mode-kids .btn, .mode-kids .btn:active, .mode-kids .btn.primary, .mode-kids .btn.secondary, .mode-kids .btn.huge, .mode-kids .btn.danger,
+.mode-kids .icon-btn, .mode-kids .mode-btn, .mode-kids .chip, .mode-kids .chip.selected, .mode-kids .tab.active,
+.mode-kids .option, .mode-kids .option.selected, .mode-kids .nav-btn.active .nav-label, .mode-kids .palette-item,
+.mode-kids .listen-btn, .mode-kids .kh-tag, .mode-kids .kh-go, .mode-kids .pill, .mode-kids .color-dot {
+  box-shadow: none;
+}
+/* 누르는 느낌은 살짝 작아지는 것으로 */
+.mode-kids .btn, .mode-kids .chip, .mode-kids .option, .mode-kids .icon-btn, .mode-kids .mode-btn, .mode-kids .kh-go, .mode-kids .listen-btn { transition: transform 0.12s ease, background 0.2s; }
+.mode-kids .btn:active, .mode-kids .btn.primary:active, .mode-kids .btn.secondary:active, .mode-kids .btn.huge:active,
+.mode-kids .chip:active, .mode-kids .option:active, .mode-kids .icon-btn:active, .mode-kids .mode-btn:active, .mode-kids .kh-go:active, .mode-kids .listen-btn:active {
+  transform: scale(0.96); box-shadow: none;
+}
