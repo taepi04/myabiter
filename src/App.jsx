@@ -144,7 +144,7 @@ export default function App() {
       <TopBar go={go} screen={shown} mode={mode} />
       <main className={`screen screen-${shown}`} key={shown}>
         <Screen go={go} setSleepMode={setSleepMode} />
-        <Footer />
+        <Footer author={shown === 'mode'} />
       </main>
       <NavBar screen={shown} go={go} mode={mode} />
       {!audioReady && !state.settings.muted && shown !== 'mode' && (
