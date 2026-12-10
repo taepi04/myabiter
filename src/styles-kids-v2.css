@@ -339,3 +339,17 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 /* 누를 때는 아래로 꺼지는 대신 살짝 작아지게 */
 .mode-kids .btn:active, .mode-kids .btn.primary:active, .mode-kids .btn.secondary:active, .mode-kids .btn.huge:active,
 .mode-kids .chip:active, .mode-kids .option:active, .mode-kids .listen-btn:active { transform: scale(0.97) !important; }
+
+/* 그림자 제거 2차: 꾸미기 '마음' 카드, 보물함·도감 칸, 소리 도감, 색 고르기, 말풍선 등 */
+.mode-kids .choice-card, .mode-kids .choice-card.selected, .mode-kids .catalog-item, .mode-kids .book-card, .mode-kids .dex-item, .mode-kids .stat,
+.mode-kids .color-dot, .mode-kids .color-dot.selected, .mode-kids .bubble, .mode-kids .swatch, .mode-kids .btn.ghost, .mode-kids .mission {
+  box-shadow: none !important;
+}
+/* 재생 중인 자장가 카드는 그림자 없이 노란 테두리만 */
+.mode-kids .song-card.playing { box-shadow: 0 0 0 4px var(--k2-yellow) !important; }
+
+/* 테두리 통일: 꾸미기 화면 카드와 같은 얇고 은은한 테두리 (진한 흰 4px → 3px·16% 흰색) */
+.mode-kids .hub-card, .mode-kids .story-card, .mode-kids .song-card, .mode-kids .ability-card, .mode-kids .star-bank,
+.mode-kids .planet-map, .mode-kids .swatch.big {
+  border: 3px solid rgba(255, 255, 255, 0.16) !important;
+}
