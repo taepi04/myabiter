@@ -325,3 +325,17 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 }
 .mode-card.kids small { color: #9AA0C3; }
 .mode-card.kids .mode-tag { color: #B8A6FF; }
+
+/* ═════════════ 어린이 모드: 입체 그림자 모두 없애기 (버튼·카드·바) ═════════════ */
+.mode-kids .btn, .mode-kids .btn:active, .mode-kids .btn.primary, .mode-kids .btn.secondary, .mode-kids .btn.huge, .mode-kids .btn.danger,
+.mode-kids .icon-btn, .mode-kids .mode-btn, .mode-kids .pill, .mode-kids .chip, .mode-kids .chip.selected,
+.mode-kids .tab, .mode-kids .tab.active, .mode-kids .option, .mode-kids .option.selected, .mode-kids .listen-btn, .mode-kids .lock,
+.mode-kids .nav-btn.active .nav-label, .mode-kids .palette-item, .mode-kids .bg-btn,
+.mode-kids .card, .mode-kids .hub-card, .mode-kids .story-card, .mode-kids .song-card, .mode-kids .ability-card, .mode-kids .star-bank,
+.mode-kids .modal, .mode-kids .topbar, .mode-kids .navbar, .mode-kids .planet-map,
+.mode-kids .kh-tag, .mode-kids .kh-bubble-in, .mode-kids .kh-go, .mode-kids .kh-sheet, .mode-kids .kh-task, .mode-kids .tooth {
+  box-shadow: none !important;
+}
+/* 누를 때는 아래로 꺼지는 대신 살짝 작아지게 */
+.mode-kids .btn:active, .mode-kids .btn.primary:active, .mode-kids .btn.secondary:active, .mode-kids .btn.huge:active,
+.mode-kids .chip:active, .mode-kids .option:active, .mode-kids .listen-btn:active { transform: scale(0.97) !important; }
