@@ -344,3 +344,64 @@
   .night-scene.no-land { background: rgba(6, 10, 22, 0.18); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 .night-scene.no-land .night-scene-center { top: 56%; height: 40%; }
 }
+
+/* ═════════════ 수면 모드 홈: 오늘 밤의 장면 + 루틴 (Loóna × Hatch 시안) ═════════════ */
+.mode-adult .screen-a-home { max-width: 1240px; }
+.ah { position: relative; color: #fff; font-weight: 300; padding-top: 6px; }
+.ah-tint { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.ah-menu { position: absolute; top: 0; right: -6px; width: 44px; height: 44px; border: 0; background: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 3; }
+.ah-left { display: flex; flex-direction: column; gap: 26px; }
+.ah-eyebrow { font-size: 12px; letter-spacing: 0.3em; color: rgba(255, 255, 255, 0.72); }
+.ah-scene h1 { margin: 10px 0 0; font-size: clamp(2.6rem, 11vw, 4.5rem); font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; color: #fff; text-shadow: none; }
+.ah-scene p { margin: 8px 0 0; font-size: 15px; color: rgba(255, 255, 255, 0.8); }
+.ah-dots { display: flex; align-items: center; gap: 6px; margin: 12px 0 0 -12px; }
+.ah-dots button { width: 44px; height: 44px; border: 0; background: none; color: rgba(255, 255, 255, 0.8); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ah-dots button.flip svg { transform: rotate(180deg); }
+.ah-dots span { display: flex; gap: 6px; align-items: center; }
+.ah-dots i { display: block; width: 6px; height: 6px; border-radius: 3px; background: #fff; opacity: 0.4; transition: width 0.3s, opacity 0.3s; }
+.ah-dots i.on { width: 18px; opacity: 1; }
+.ah-mid { height: 250px; }
+.ah-pills { display: block; width: min(100%, 320px); height: 100%; margin: 0 auto; filter: drop-shadow(0 0 36px rgba(70, 50, 160, 0.35)); }
+.ah-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.ah-steps::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 1px; background: rgba(255, 255, 255, 0.3); }
+.ah-steps li { position: relative; opacity: 0.75; }
+.ah-steps li.done { opacity: 0.55; }
+.ah-steps li.now { opacity: 1; }
+.ah-steps button { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+.ah-dot { width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.45); background: transparent; flex: none; }
+.ah-steps li.done .ah-dot { background: #fff; border-color: transparent; }
+.ah-steps li.now .ah-dot { background: #F3D27A; border-color: transparent; }
+.ah-st { display: flex; flex-direction: column; gap: 2px; }
+.ah-st b, .ah-st small { display: none; }
+.ah-st em { font-style: normal; font-size: 13px; }
+.ah-steps li.now .ah-st em, .ah-steps li.now .ah-st b { font-weight: 500; }
+.ah-time { font-size: 11px; color: rgba(255, 255, 255, 0.75); }
+.ah-go { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 8px; }
+.ah-big { width: 128px; height: 128px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 20px; font-weight: 400; letter-spacing: 0.08em; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+.ah-big:hover { background: rgba(255, 255, 255, 0.14); }
+.ah-big:active { transform: scale(0.97); }
+.ah-go p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+.ah-menu-list { display: flex; flex-direction: column; gap: 6px; }
+.ah-menu-list button { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.06); color: #fff; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+.ah-menu-list button:hover { background: rgba(255, 255, 255, 0.12); }
+
+@media (min-width: 1024px) {
+  .ah-left { display: grid; grid-template-columns: minmax(340px, 480px) 1fr; grid-template-areas: "scene mid" "steps mid" "go mid"; column-gap: 56px; row-gap: 32px; align-content: start; }
+  .ah-scene { grid-area: scene; }
+  .ah-scene h1 { font-size: 72px; }
+  .ah-scene p { font-size: 18px; }
+  .ah-mid { grid-area: mid; height: auto; min-height: 520px; display: flex; align-items: center; justify-content: center; }
+  .ah-pills { width: min(100%, 560px); height: 440px; }
+  .ah-steps { grid-area: steps; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid rgba(255, 255, 255, 0.25); }
+  .ah-steps::before { display: none; }
+  .ah-steps button { flex-direction: row; align-items: flex-start; gap: 16px; padding: 10px 0; margin-left: -9px; text-align: left; }
+  .ah-dot { margin-top: 3px; }
+  .ah-st { flex: 1; }
+  .ah-st b { display: block; font-size: 17px; font-weight: 400; }
+  .ah-st small { display: block; font-size: 14px; color: rgba(255, 255, 255, 0.75); }
+  .ah-st em { display: none; }
+  .ah-time { font-size: 14px; }
+  .ah-go { grid-area: go; flex-direction: row; justify-content: flex-start; gap: 24px; }
+  .ah-big { width: 140px; height: 140px; font-size: 22px; }
+  .ah-go p { font-size: 15px; }
+}

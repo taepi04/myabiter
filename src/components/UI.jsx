@@ -164,6 +164,7 @@ export function NavBar({ screen, go, mode }) {
   const current = SECTION_OF[screen] || screen;
   if (mode === 'select') return null;
   if (mode === 'adult') {
+    if (screen === 'a-home') return null; // 수면 모드 홈은 메뉴 버튼 안으로
     return (
       <nav className="navbar" aria-label="메뉴">
         {ADULT_NAV.map((n) => (

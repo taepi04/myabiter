@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Alien from '../components/Alien.jsx';
 import { PillStack } from '../components/PillStack.jsx';
 import { PreviewRail } from '../components/PreviewRail.jsx';
 import NightScene from '../components/NightScene.jsx';
 import Icon from '../components/Icons.jsx';
-import { Modal } from '../components/UI.jsx';
+import { Modal, ADULT_NAV } from '../components/UI.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import { MOODS, MOOD_TAGS, findMood, CHECKINS, TALK_PROMPTS, alienReply, greeting } from '../data/adult.js';
 import { SOUNDSCAPES } from '../audio/sound.js';
@@ -37,88 +38,124 @@ function PageHead({ eyebrow, title, sub, go, back = 'a-home' }) {
 }
 
 // ───────── 밤 공간 (성인 홈) ─────────
+// 장면(사운드스케이프)마다 화면과 알약 애니메이션 색
+const SCENE_LOOK = {
+  rain: { bg: ['#142A8A', '#2A1A6E'], pills: ['#1E35B8', '#3E5BE0', '#6A2FC8', '#A8741A', '#2846C8'] },
+  ocean: { bg: ['#0C3A6A', '#0F5A6E'], pills: ['#1E48C8', '#0F6A5E', '#2A3A9A', '#4A28C0', '#14683E'] },
+  forest: { bg: ['#0E3A2A', '#1E2A5A'], pills: ['#14683E', '#0F6A5E', '#1E3CA8', '#5A28A0', '#A83A1C'] },
+  night: { bg: ['#1A2A5A', '#14402E'], pills: ['#2244B8', '#14683E', '#5E2EB0', '#0F6A5E', '#B07A16'] },
+  fire: { bg: ['#5A1E10', '#3A1446'], pills: ['#B04A1C', '#A8741A', '#8E2E78', '#A83A1C', '#5E2EB0'] },
+  space: { bg: ['#24104E', '#0C1A4A'], pills: ['#5E2EB0', '#2244B8', '#9A2E62', '#4A28C0', '#B07A16'] },
+};
+const palettesOf = (p) => p.map((_, i) => [p[i], p[(i + 1) % 5], p[(i + 2) % 5], p[(i + 3) % 5]]);
+const dayIndex = () => { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); };
+
 export function AdultHome({ go }) {
   const { state, setAdult } = useGame();
   const night = useNight();
   useTick(!!night.endAt);
-  const [check, setCheck] = useState(null);
-  const { adult, alien } = state;
+  const [menu, setMenu] = useState(false);
+  const { adult } = state;
+  const today = todayKey();
 
   useEffect(() => {
-    const t = todayKey();
-    setAdult((a) => (a.nights.includes(t) ? {} : { nights: [...a.nights, t].slice(-400) }));
+    setAdult((a) => (a.nights.includes(today) ? {} : { nights: [...a.nights, today].slice(-400) }));
   }, []);
 
-  const last = adult.journal[0];
-  const streak = nightStreak(adult.nights);
-  const scene = SOUNDSCAPES.find((s) => s.id === night.sound);
-  const timerOn = night.endAt || night.pausedLeft != null;
+  // 오늘 밤의 장면: 소리가 켜져 있으면 그 소리, 아니면 고른 장면, 아니면 날짜별 추천
+  const rec = SOUNDSCAPES[dayIndex() % SOUNDSCAPES.length];
+  const sceneId = night.playing && night.sound ? night.sound : adult.scene || rec.id;
+  const si = Math.max(0, SOUNDSCAPES.findIndex((x) => x.id === sceneId));
+  const scene = SOUNDSCAPES[si];
+  const look = SCENE_LOOK[scene.id] || SCENE_LOOK.rain;
+  const palettes = useMemo(() => palettesOf(look.pills), [scene.id]);
+  const pick = (d) => {
+    const n = SOUNDSCAPES[(si + d + SOUNDSCAPES.length) % SOUNDSCAPES.length];
+    setAdult({ scene: n.id });
+    if (night.playing) playSound(n.id);
+  };
+
+  // 오늘 밤 루틴 (단계를 하나씩, 큰 버튼 하나로)
+  const step = adult.routine?.date === today ? adult.routine.step : 0;
+  const setStep = (n) => setAdult({ routine: { date: today, step: n } });
+  const timerOn = !!night.endAt || night.pausedLeft != null;
+  const STEPS = [
+    { id: 'journal', label: '마음 기록', short: '기록', time: '1분', desc: '오늘 밤 마음을 한 줄로', run: () => go('a-journal') },
+    { id: 'mind', label: '생각 비우기', short: '비우기', time: '3분', desc: '떠오르는 생각을 별로 띄워 보내요', run: () => go('a-mind') },
+    { id: 'sound', label: '소리 켜기', short: '소리', time: '자유', desc: `${scene.name} 소리를 켜고 머물러요`, run: () => playSound(scene.id) },
+    { id: 'timer', label: '수면 타이머', short: '타이머', time: `${adult.timerMinutes}분`, desc: '소리가 서서히 줄어들며 꺼져요', run: () => { if (!night.playing) playSound(scene.id); startTimer(adult.timerMinutes); } },
+  ];
+  const done = step >= STEPS.length;
+  const press = () => {
+    if (done) { setStep(0); return; }
+    const s = STEPS[step];
+    setStep(step + 1);
+    s.run();
+  };
+  const runStep = (i) => { setStep(Math.max(step, i + 1)); STEPS[i].run(); };
+  const btn = step === 0 ? '시작' : done ? '처음부터' : step === STEPS.length - 1 ? '잠들기' : '다음';
+  const cap = step === 0 ? `오늘 밤 루틴 · 약 ${4 + adult.timerMinutes}분`
+    : done ? (timerOn ? `${fmt(timeLeft(night))} 뒤 소리가 꺼져요` : '오늘 밤 루틴을 마쳤어요')
+      : `다음 · ${STEPS[step].label}`;
 
   return (
-    <div className="a-home">
-      <NightScene className="a-hero" moon={false} landscape={false} center={<PillStack />} />
-      <div className="a-hero-text">
-        <span className="a-eyebrow">ABITER · MIDNIGHT SANCTUARY</span>
-        <h1>{greeting()}</h1>
-        <p>{josa(alien.name, '과/와')} 함께하는 {Math.max(1, adult.nights.length)}번째 밤</p>
-      </div>
-      <span className="a-streak"><Icon name="moon" size={16} /> {Math.max(1, streak)}일 연속</span>
+    <div className="ah">
+      {createPortal(
+        <div className="ah-tint" aria-hidden="true"
+          style={{ background: `radial-gradient(120% 70% at 75% 25%, ${look.bg[0]}AA 0%, transparent 60%), radial-gradient(90% 60% at 5% 90%, ${look.bg[1]}AA 0%, transparent 65%)` }} />,
+        document.body,
+      )}
+      <button className="ah-menu" onClick={() => setMenu(true)} aria-label="메뉴 열기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+      </button>
 
-      <section className="a-glass a-checkin">
-        <h2>오늘 밤, 마음은 어떤가요?</h2>
-        <div className="a-pills">
-          {CHECKINS.map((c) => (
-            <button key={c.id} className={`a-pill ${check?.id === c.id ? 'on' : ''}`} onClick={() => setCheck(c)}>{c.label}</button>
-          ))}
-        </div>
-        {check && (
-          <div className="a-suggest">
-            <p>{fill(check.line, { name: alien.name })}</p>
-            <button className="a-btn primary" onClick={() => go(check.to)}>{check.action} →</button>
+      <section className="ah-left">
+        <div className="ah-scene">
+          <span className="ah-eyebrow">오늘 밤의 장면 · {scene.en}</span>
+          <h1>{scene.name}</h1>
+          <p>{scene.desc}</p>
+          <div className="ah-dots">
+            <button onClick={() => pick(-1)} aria-label="이전 장면"><Icon name="back" size={18} /></button>
+            <span>{SOUNDSCAPES.map((x, i) => <i key={x.id} className={i === si ? 'on' : ''} />)}</span>
+            <button onClick={() => pick(1)} aria-label="다음 장면" className="flip"><Icon name="back" size={18} /></button>
           </div>
-        )}
+        </div>
+
+        <section className="ah-mid" aria-hidden="true">
+          <PillStack className="ah-pills" palettes={palettes} />
+        </section>
+
+        <ol className="ah-steps" aria-label="오늘 밤 루틴">
+          {STEPS.map((s, i) => (
+            <li key={s.id} className={i < step ? 'done' : i === step ? 'now' : ''}>
+              <button onClick={() => runStep(i)}>
+                <span className="ah-dot" aria-hidden="true" />
+                <span className="ah-st"><b>{s.label}</b><small>{s.desc}</small><em>{s.short}</em></span>
+                <span className="ah-time">{s.time}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div className="ah-go">
+          <button className="ah-big" onClick={press}>{btn}</button>
+          <p aria-live="polite">{cap}</p>
+        </div>
       </section>
 
-      <PreviewRail
-        items={[
-          {
-            id: 'a-timer', href: '#a-timer', label: '수면 타이머', icon: <Icon name="timer" />,
-            stat: timerOn ? fmt(timeLeft(night)) : `${adult.timerMinutes}분`,
-            description: night.endAt ? '천천히 잠드는 중이에요. 소리는 조금씩 작아져요.' : night.pausedLeft != null ? '잠시 멈춰 있어요.' : '시간을 맞춰 두고 편하게 잠들어요.',
-          },
-          {
-            id: 'a-sound', href: '#a-sound', label: '사운드스케이프', icon: <Icon name="wave" />,
-            stat: night.playing && scene ? scene.name : '쉬는 중',
-            description: night.playing ? '재생 중이에요. 눌러서 소리를 조절해요.' : '빗소리, 파도, 숲… 잠들기 좋은 소리를 골라요.',
-          },
-          {
-            id: 'a-mind', href: '#a-mind', label: '생각 비우기', icon: <Icon name="sparkle" />,
-            stat: adult.released, description: '머릿속 생각을 적어서 밤하늘로 날려 보내요.', note: '지금까지 보낸 생각',
-          },
-          {
-            id: 'a-journal', href: '#a-journal', label: '감정 기록', icon: <Icon name="book" />,
-            stat: last ? findMood(last.mood).name : '—',
-            description: '오늘의 마음을 짧게 남겨요.', note: last ? `${last.date.slice(5).replace('-', '/')} 마지막 기록` : undefined,
-          },
-          {
-            id: 'a-talk', href: '#a-talk', label: '대화하기', icon: <Icon name="chat" />,
-            description: `${alien.name}에게 오늘 이야기를 해요. 판단하지 않고 조용히 들어 줄게요.`,
-          },
-          {
-            id: 'create', href: '#create', label: '친구 꾸미기', icon: <Icon name="user" />,
-            description: `${alien.name}의 눈과 입, 소품을 골라 꾸며요.`,
-          },
-        ]}
-        defaultActiveId="a-timer"
-        orientation="horizontal"
-        className="a-rail"
-        label="수면 모드 바로가기"
-      />
+      {menu && (
+        <Modal title="메뉴" onClose={() => setMenu(false)} className="ah-menu-modal">
+          <nav className="ah-menu-list" aria-label="수면 모드 메뉴">
+            {[...ADULT_NAV.filter((n) => n.id !== 'a-home'), { id: 'create', icon: 'user', label: '친구 꾸미기' }].map((n) => (
+              <button key={n.id} onClick={() => { setMenu(false); go(n.id); }}><Icon name={n.icon} /> {n.label}</button>
+            ))}
+          </nav>
+        </Modal>
+      )}
     </div>
   );
 }
 
-// ───────── 외계인과 대화 ─────────
 export function AdultTalk({ go }) {
   const { state } = useGame();
   const alien = state.alien;
