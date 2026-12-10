@@ -5,6 +5,7 @@ import { Burst, Modal, ScreenTitle } from '../components/UI.jsx';
 import { StarRating } from '../components/StarRating.jsx';
 import { useGame } from '../state/GameContext.jsx';
 import { PLANET_OBJECTS, BACKGROUNDS, PLANET_ART, bgStyle, findObject } from '../data/planetObjects.js';
+import { savePlanetImage } from '../utils/planetSnapshot.js';
 import { play } from '../audio/sound.js';
 import { pick, uid } from '../utils/text.js';
 import { IconText, Ico } from '../components/Ico.jsx';
@@ -171,7 +172,15 @@ export default function Planet() {
   const save = () => {
     update((s) => ({ planet: { ...s.planet, items, alienPos } }));
     play('success');
-    toast('행성을 저장했어요!', '💾');
+    toast('행성을 저장했어요! 그림 파일도 내려받아요', '💾');
+    // 꾸민 행성을 그림(PNG)으로도 저장해요
+    const theme = BACKGROUNDS.find((b) => b.id === state.planet.background) || BACKGROUNDS[0];
+    if (mapRef.current) {
+      savePlanetImage({
+        map: mapRef.current, bgImage: theme.image, groundImage: PLANET_ART, items,
+        alien: state.alien, stage: stage.lv, facing, fileName: `${state.alien.name || '나'}의 행성`,
+      }).catch(() => toast('그림 파일을 만들지 못했어요', '😟'));
+    }
     if (!state.progress.planetSaved) {
       setProgress(() => ({ planetSaved: true }));
       setTimeout(() => earnStars(2, '첫 행성 완성!'), 700);

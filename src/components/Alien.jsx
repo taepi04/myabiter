@@ -29,6 +29,21 @@ export const starPath = (cx, cy, r, inner = 0.48, n = 5) => {
   return d + 'Z';
 };
 
+// 행성 사진 저장용: 지금 모습의 그림 층(날개·몸·소품)과 위치를 알려 줘요 (그림 좌표 520×640, 보기 상자 -60 -90 680 734)
+export function alienLayers(alien, stage = 1, mood = 'normal') {
+  const sleepy = mood === 'sleep' || mood === 'tired';
+  const eyes = sleepy ? 'sleepy' : findById(EYES, alien.eyes).id;
+  const mouth = findById(MOUTHS, alien.mouth).id;
+  const sprite = !sleepy && eyes === 'big' && (mood === 'happy' || mood === 'love') ? 'big-happy' : `${eyes}-${mouth}`;
+  const scale = [0.84, 0.9, 0.96, 1][stage - 1] || 1;
+  const layers = [];
+  if (alien.wings === 'angel') layers.push({ src: asset(PROPS.angel.file), ...PROPS.angel });
+  layers.push({ src: asset(sprite), x: 0, y: 0, w: 520, h: 640 });
+  const acc = alien.accessory === 'star' || alien.accessory === 'nightcap' ? alien.accessory : null;
+  if (acc) layers.push({ src: asset(PROPS[acc].file), ...PROPS[acc] });
+  return { scale, layers };
+}
+
 function Prop({ id }) {
   const p = PROPS[id];
   return p ? <image href={asset(p.file)} x={p.x} y={p.y} width={p.w} height={p.h} /> : null;
