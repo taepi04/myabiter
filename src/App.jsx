@@ -93,10 +93,13 @@ export default function App() {
       const soft = document.documentElement.classList.contains('vt-adult') && document.startViewTransition
         && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!soft) { setScreen(next); return; }
-      document.startViewTransition(() => {
+      const vt = document.startViewTransition(() => {
         flushSync(() => setScreen(next));
         window.scrollTo(0, 0);
       });
+      // 빠르게 연달아 넘기면 앞의 전환은 건너뛰어요 (오류 아님)
+      vt.ready?.catch(() => {});
+      vt.finished?.catch(() => {});
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
