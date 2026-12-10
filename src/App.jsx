@@ -40,7 +40,7 @@ const SCREENS = {
 };
 
 // 성인 모드에서도 쓰는 공통 화면
-const SHARED = new Set(['mode', 'create']);
+const SHARED = new Set(['mode']); // 친구 꾸미기는 어린이 모드에서만
 const isAdultScreen = (id) => id.startsWith('a-');
 
 // 주소창 #planet 처럼 해시로 화면을 기억해요 (GitHub Pages에서도 새로고침 OK)

@@ -146,7 +146,7 @@ export function AdultHome({ go }) {
       {menu && (
         <Modal title="메뉴" onClose={() => setMenu(false)} className="ah-menu-modal">
           <nav className="ah-menu-list" aria-label="수면 모드 메뉴">
-            {[...ADULT_NAV.filter((n) => n.id !== 'a-home'), { id: 'create', icon: 'user', label: '친구 꾸미기' }].map((n) => (
+            {ADULT_NAV.filter((n) => n.id !== 'a-home').map((n) => (
               <button key={n.id} onClick={() => { setMenu(false); go(n.id); }}><Icon name={n.icon} /> {n.label}</button>
             ))}
           </nav>
