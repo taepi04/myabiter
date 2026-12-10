@@ -139,12 +139,10 @@ const NAV_ICONS = import.meta.glob('../assets/nav/*.png', { eager: true, import:
 const navIcon = (id) => NAV_ICONS[`../assets/nav/${id}.png`];
 
 export const NAV_ITEMS = [
-  { id: 'home', emoji: '🏠', label: '홈' },
-  { id: 'create', emoji: '🎨', label: '만들기' },
-  { id: 'alien', emoji: '👽', label: '내 친구' },
+  { id: 'home', emoji: '🏠', label: '집' },
+  { id: 'create', emoji: '🎨', label: '꾸미기' },
   { id: 'planet', emoji: '🪐', label: '내 행성' },
   { id: 'adventure', emoji: '🔦', label: '밤 모험' },
-  { id: 'bedtime', emoji: '🌙', label: '잠자리' },
   { id: 'collection', emoji: '🎁', label: '보물함' },
 ];
 
@@ -159,7 +157,7 @@ export const ADULT_NAV = [
 
 const SECTION_OF = {
   shadow: 'adventure', shadowStudio: 'adventure', sounds: 'adventure',
-  routine: 'bedtime', lullaby: 'bedtime', story: 'bedtime',
+  routine: 'home', lullaby: 'home', story: 'home', bedtime: 'home', alien: 'home',
 };
 
 export function NavBar({ screen, go, mode }) {

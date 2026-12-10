@@ -64,7 +64,7 @@ export function BedtimeHub({ go }) {
 }
 
 // ───────── 잠자리 루틴 ─────────
-const MISSIONS = [
+export const MISSIONS = [
   { id: 'brush', emoji: '🪥', title: '양치하기' },
   { id: 'pajama', emoji: '👕', title: '잠옷 입기' },
   { id: 'hello', emoji: '👋', title: '외계인 친구에게 인사하기' },
