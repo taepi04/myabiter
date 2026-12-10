@@ -405,3 +405,19 @@
   .ah-big { width: 140px; height: 140px; font-size: 22px; }
   .ah-go p { font-size: 15px; }
 }
+
+/* ═════════════ 수면 모드: 부드러운 화면 전환 ═════════════ */
+/* 지원 브라우저(View Transitions): 페이지 본문만 천천히 교차해 사라지고 나타나요 */
+html.vt-adult .mode-adult .screen { view-transition-name: sleep-page; }
+html.vt-adult.vt-on .mode-adult .screen { animation: none; }
+::view-transition-old(sleep-page) { animation: sleepOut 0.42s cubic-bezier(0.4, 0, 0.2, 1) both; }
+::view-transition-new(sleep-page) { animation: sleepIn 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s both; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+@keyframes sleepOut { to { opacity: 0; filter: blur(6px); transform: scale(0.99); } }
+@keyframes sleepIn { from { opacity: 0; filter: blur(8px); transform: scale(1.01); } to { opacity: 1; filter: none; transform: none; } }
+/* 지원하지 않는 브라우저: 들어올 때만 더 느리고 부드럽게 */
+.mode-adult .screen { animation: sleepIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .mode-adult .screen { animation: none; }
+  ::view-transition-old(sleep-page), ::view-transition-new(sleep-page) { animation: none; }
+}
