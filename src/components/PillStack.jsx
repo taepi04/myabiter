@@ -46,8 +46,11 @@ function makeGrain() {
   return c;
 }
 
-export function PillStack({ className = '' }) {
+export function PillStack({ className = '', palettes = null }) {
   const ref = useRef(null);
+  // 장면마다 색을 바꿀 수 있게 (없으면 기본 팔레트)
+  const palRef = useRef(PALETTES);
+  palRef.current = palettes || PALETTES;
 
   useEffect(() => {
     const canvas = ref.current;
@@ -88,7 +91,7 @@ export function PillStack({ className = '' }) {
         const y = i * (h + gap);
 
         // 색: 팔레트를 천천히 돌면서 섞어요
-        const pal = PALETTES[i].map(hex);
+        const pal = (palRef.current[i] || PALETTES[i]).map(hex);
         const n0 = pal.length;
         const cyc = (((t * 0.12 + i * 0.37) % n0) + n0) % n0;
         const at = (n) => {
