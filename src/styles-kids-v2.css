@@ -295,6 +295,8 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
   .mode-kids .screen { padding-bottom: 40px; }
 }
 
+/* 보물함: 별 숫자와 '지금 가진 별' 글자를 흰색으로 (어두운 카드 위에서 보이게) */
+.mode-kids .star-bank .bank-num, .mode-kids .star-bank small { color: #FFFFFF; }
 /* 할 일 줄: 체크 대신 '하러 가기' (누르면 그 미션으로 이동) */
 .kh-goto { flex: none; font-family: 'Jua', sans-serif; font-size: 14px; color: #2B2350; background: #FFE3A3; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 .kh-did { flex: none; display: flex; align-items: center; gap: 4px; font-family: 'Jua', sans-serif; font-size: 14px; color: #6E6590; white-space: nowrap; }
