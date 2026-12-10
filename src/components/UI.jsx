@@ -42,10 +42,6 @@ export function Starfield({ bg = 'night', dim = false, lit = false, mode = 'kids
       ) : (
         <span key={s.i} className="star-dot" style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.s, height: s.s, animationDelay: `${s.d}s` }} />
       ))}
-      <div className="deco-planet p1"><i /></div>
-      <div className="deco-planet p2" />
-      <div className="moon"><div className="moon-face">◡</div></div>
-      <div className="cloud c1" /><div className="cloud c2" />
       <div className="shooting" />
     </div>
   );
