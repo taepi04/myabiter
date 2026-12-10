@@ -123,14 +123,26 @@ export function Routine({ go, setSleepMode }) {
     }
   }, [allDone]);
 
-  // 홈의 '오늘 밤 할 일'에서 #routine?m=brush 처럼 들어오면 그 미션을 바로 열어요
-  useEffect(() => {
+  // 홈의 '오늘 밤 할 일'에서 #routine?m=brush 처럼 들어오면 그 미션 하나만 보여 줘요
+  const readFocus = () => {
     const id = new URLSearchParams(window.location.hash.split('?')[1] || '').get('m');
-    const m = MISSIONS.find((x) => x.id === id);
-    if (!m) return;
-    openMission(m);
-    setTimeout(() => document.getElementById(`mission-${m.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350);
+    return MISSIONS.find((x) => x.id === id) || null;
+  };
+  const [focus, setFocus] = useState(() => readFocus()?.id || null);
+  useEffect(() => {
+    const m = readFocus();
+    if (m) openMission(m);
+    const onHash = () => {
+      const f = readFocus();
+      setFocus(f?.id || null);
+      if (f) openMission(f); else setOpen(null);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
+  const focusMission = MISSIONS.find((m) => m.id === focus);
+  const nextMission = MISSIONS.find((m) => m.id !== focus && !done.includes(m.id));
+  const shown = focusMission ? [focusMission] : MISSIONS;
 
   const openMission = (m) => {
     play('select');
@@ -171,8 +183,9 @@ export function Routine({ go, setSleepMode }) {
 
   return (
     <div className="routine">
-      <BackBtn go={go} to="bedtime" label="잠자리" />
-      <ScreenTitle emoji="✅" title="잠자리 미션" sub={`${done.length} / ${MISSIONS.length} 완료! 하나씩 해 보자`} />
+      {focusMission ? <BackBtn go={go} to="home" label="오늘 밤 할 일" /> : <BackBtn go={go} to="bedtime" label="잠자리" />}
+      <ScreenTitle emoji="✅" title={focusMission ? focusMission.title : '잠자리 미션'}
+        sub={focusMission ? (done.includes(focusMission.id) ? '다 했어요! 정말 잘했어' : `${josa(alien.name, '이랑/랑')} 같이 해 보자`) : `${done.length} / ${MISSIONS.length} 완료! 하나씩 해 보자`} />
 
       <div className="routine-layout">
         <div className="card routine-alien">
@@ -182,11 +195,11 @@ export function Routine({ go, setSleepMode }) {
         </div>
 
         <div className="mission-list">
-          {MISSIONS.map((m) => {
+          {shown.map((m) => {
             const isDone = done.includes(m.id);
             return (
               <div key={m.id} id={`mission-${m.id}`} className={`mission card ${isDone ? 'done' : ''} ${open === m.id ? 'open' : ''}`}>
-                <button className="mission-head" onClick={() => (open === m.id ? setOpen(null) : openMission(m))}>
+                <button className="mission-head" onClick={() => (open === m.id ? (!focusMission && setOpen(null)) : openMission(m))}>
                   <span className="mission-emoji"><Ico e={m.emoji} /></span>
                   <span className="mission-title">{m.title}</span>
                   <span className={`check ${isDone ? 'on' : ''}`}>{isDone ? <Ico e="✔" /> : ''}</span>
@@ -263,6 +276,14 @@ export function Routine({ go, setSleepMode }) {
               </div>
             );
           })}
+          {focusMission && done.includes(focusMission.id) && (
+            <div className="mission-next">
+              {nextMission
+                ? <button className="btn primary" onClick={() => { play('tap'); go(`routine?m=${nextMission.id}`); }}>다음: <Ico e={nextMission.emoji} /> {nextMission.title} 하러 가기</button>
+                : null}
+              <button className="btn secondary" onClick={() => { play('tap'); go('home'); }}><Ico e="🏠" /> 오늘 밤 할 일로</button>
+            </div>
+          )}
         </div>
       </div>
 

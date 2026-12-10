@@ -695,3 +695,4 @@ p { line-height: 1.6; }
 .studio-wall.on .studio-emoji .ico { color: color-mix(in srgb, var(--tint, #8C7BE0) 40%, #2B2350); }
 .studio-halo { opacity: 0.75; }
 .rating-card.under-map { margin-top: 16px; }
+.mission-next { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
