@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Alien from '../components/Alien.jsx';
 import { Bubble, Burst, ScreenTitle } from '../components/UI.jsx';
 import { useGame } from '../state/GameContext.jsx';
-import { SHADOWS, SHADOW_COLORS, SHADOW_DECOS, NIGHT_SOUNDS } from '../data/adventure.js';
+import { SHADOWS, SHADOW_COLORS, NIGHT_SOUNDS } from '../data/adventure.js';
 import { play, playNightSound } from '../audio/sound.js';
 import { pick, shuffle, josa } from '../utils/text.js';
 import { Ico, IconText } from '../components/Ico.jsx';
@@ -137,7 +137,6 @@ export function ShadowStudio({ go }) {
   const { state, earnStars, setProgress } = useGame();
   const [shape, setShape] = useState(SHADOWS[0]);
   const [color, setColor] = useState(SHADOW_COLORS[0]);
-  const [deco, setDeco] = useState(SHADOW_DECOS[1]);
   const [size, setSize] = useState(1);
   const [lightOn, setLightOn] = useState(false);
   const [burst, setBurst] = useState(0);
@@ -163,7 +162,6 @@ export function ShadowStudio({ go }) {
           <div className="studio-figure" style={{ transform: `scale(${size})`, '--tint': color }}>
             {lightOn && <div className="studio-halo" style={{ background: color }} />}
             <span className="studio-emoji"><Ico e={lightOn ? shape.cute : shape.shadow} /></span>
-            {deco.emoji && <span className="studio-deco"><Ico e={deco.emoji} /></span>}
           </div>
           <button className="btn primary studio-light" onClick={toggle}><IconText text={lightOn ? '🌑 다시 그림자로' : '💡 불 켜서 정체 보기'} /></button>
         </div>
@@ -175,10 +173,6 @@ export function ShadowStudio({ go }) {
           <h3>색깔</h3>
           <div className="chips">
             {SHADOW_COLORS.map((c) => <button key={c} className={`color-dot ${color === c ? 'selected' : ''}`} style={{ background: c }} onClick={() => { play('pop'); setColor(c); }} aria-label="색 고르기" />)}
-          </div>
-          <h3>꾸미기</h3>
-          <div className="chips">
-            {SHADOW_DECOS.map((d) => <button key={d.id} className={`chip big ${deco.id === d.id ? 'selected' : ''}`} onClick={() => { play('pop'); setDeco(d); }}><Ico e={d.emoji || '🚫'} /> {d.name}</button>)}
           </div>
           <h3>크기</h3>
           <div className="chips">
