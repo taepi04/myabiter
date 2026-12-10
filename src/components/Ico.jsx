@@ -25,7 +25,7 @@ const EMOJI_TO_ICON = {
   '👕': 'pajama', '🦓': 'stripes',
   '🪥': 'toothbrush', '👋': 'wave-hand', '😄': 'grin', '😁': 'grin', '🤩': 'star-eyes', '😢': 'cry', '😟': 'worried',
   '🥺': 'pleading', '🧸': 'teddy', '👫': 'kids', '👨‍👩‍👧': 'family', '🍚': 'rice', '🌳': 'tree', '🌑': 'new-moon',
-  '🌕': 'full-moon', '☁': 'cloud', '⛅': 'cloud',
+  '🌕': 'full-moon', '☁': 'cloud', '☁️': 'cloud', '⛅': 'cloud',
   // 그림 내용 · 효과
   '🐇': 'rabbit-side', '🐈': 'cat', '😺': 'cat-face', '🐱': 'cat-face', '🦕': 'sauropod', '🦖': 'trex',
   '🦋': 'butterfly', '👑': 'crown', '💞': 'revolving-hearts', '💕': 'two-hearts', '💓': 'beating-heart',
