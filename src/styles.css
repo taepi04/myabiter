@@ -689,4 +689,9 @@ p { line-height: 1.6; }
 .mode-adult .sf-brand { font-family: 'Noto Sans KR', sans-serif; font-weight: 300; font-size: 1.4rem; letter-spacing: 0.3em; text-shadow: none; text-transform: uppercase; }
 .mode-adult .sf-tag, .mode-adult .sf-notice { font-family: 'Noto Sans KR', sans-serif; font-weight: 300; }
 .mode-adult .sf-notice { background: rgba(255, 255, 255, 0.06); }
+
+/* 그림자 꾸미기: 불을 켜면 동물 모양이 보이도록 — 후광과 같은 색이 아니라 고른 색의 진한 톤으로 */
+.studio-wall.on .studio-emoji { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 6px 0 rgba(30, 20, 70, 0.25)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.8)); }
+.studio-wall.on .studio-emoji .ico { color: color-mix(in srgb, var(--tint, #8C7BE0) 40%, #2B2350); }
+.studio-halo { opacity: 0.75; }
 .rating-card.under-map { margin-top: 16px; }
