@@ -294,3 +294,8 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
   .mode-kids .topbar-mid { margin-left: auto; margin-right: 10px; }
   .mode-kids .screen { padding-bottom: 40px; }
 }
+
+/* 할 일 줄: 체크 대신 '하러 가기' (누르면 그 미션으로 이동) */
+.kh-goto { flex: none; font-family: 'Jua', sans-serif; font-size: 14px; color: #2B2350; background: #FFE3A3; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.kh-did { flex: none; display: flex; align-items: center; gap: 4px; font-family: 'Jua', sans-serif; font-size: 14px; color: #6E6590; white-space: nowrap; }
+.kh-task:hover .kh-goto { background: #FFC94D; }
