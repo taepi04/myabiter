@@ -17,7 +17,7 @@ export const CHECKINS = [
   { id: 'calm', label: '평온해요', line: '좋아요. 이 고요함을 조금 더 오래 머물게 해 볼까요?', to: 'a-sound', action: '잔잔한 소리 듣기' },
   { id: 'anxious', label: '불안해요', line: '마음이 바쁜 밤이네요. 떠오르는 생각을 별에 실어 하나씩 보내 봐요.', to: 'a-mind', action: '생각 비우기' },
   { id: 'tired', label: '피곤해요', line: '오늘 정말 애썼어요. 타이머를 맞추고 바로 쉬어도 괜찮아요.', to: 'a-timer', action: '수면 타이머 켜기' },
-  { id: 'busy', label: '생각이 많아요', line: '{name:이/가} 들어 줄게요. 천천히 이야기해 봐요.', to: 'a-talk', action: '대화하기' },
+  { id: 'busy', label: '생각이 많아요', line: '{name:이/가} 들어 줄게요. 천천히 이야기해 봐요.', to: 'a-mind', action: '생각 비우기' },
 ];
 
 export const TALK_PROMPTS = [

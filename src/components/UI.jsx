@@ -148,7 +148,6 @@ export const NAV_ITEMS = [
 
 export const ADULT_NAV = [
   { id: 'a-home', icon: 'home', label: '밤 공간' },
-  { id: 'a-talk', icon: 'chat', label: '대화' },
   { id: 'a-sound', icon: 'wave', label: '사운드' },
   { id: 'a-mind', icon: 'sparkle', label: '생각 비우기' },
   { id: 'a-journal', icon: 'book', label: '감정 기록' },

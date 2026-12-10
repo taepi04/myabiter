@@ -32,7 +32,6 @@ const SCREENS = {
   collection: Collection,
   mode: ModeSelect,
   'a-home': AdultHome,
-  'a-talk': AdultTalk,
   'a-sound': AdultSound,
   'a-mind': AdultMind,
   'a-journal': AdultJournal,
