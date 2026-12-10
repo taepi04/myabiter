@@ -246,6 +246,12 @@ export default function Planet() {
         {items.length === 0 && <div className="planet-empty">장식 상자에서 골라 행성에 놓아 봐요!</div>}
       </div>
 
+      <div className="card rating-card under-map">
+        <h3>행성이 맘에 드시나요?</h3>
+        <StarRating value={rating} onValueChange={rate} size={28} label="내 행성 별점" />
+        <p className="rating-line" aria-live="polite">{rating ? <IconText text={RATING_LINES[rating]} /> : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
+      </div>
+
       </div>
 
       <div className="planet-side">
@@ -279,11 +285,6 @@ export default function Planet() {
         </div>
       </div>
 
-      <div className="card rating-card">
-        <h3>행성이 맘에 드시나요?</h3>
-        <StarRating value={rating} onValueChange={rate} size={28} label="내 행성 별점" />
-        <p className="rating-line" aria-live="polite">{rating ? <IconText text={RATING_LINES[rating]} /> : '별을 눌러 내 행성에 별점을 줘 봐요!'}</p>
-      </div>
       </div>
       </div>
 
