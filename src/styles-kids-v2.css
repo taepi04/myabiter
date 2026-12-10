@@ -347,3 +347,9 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 }
 /* 재생 중인 자장가 카드는 그림자 없이 노란 테두리만 */
 .mode-kids .song-card.playing { box-shadow: 0 0 0 4px var(--k2-yellow) !important; }
+
+/* 테두리 통일: 꾸미기 화면 카드와 같은 얇고 은은한 테두리 (진한 흰 4px → 3px·16% 흰색) */
+.mode-kids .hub-card, .mode-kids .story-card, .mode-kids .song-card, .mode-kids .ability-card, .mode-kids .star-bank,
+.mode-kids .planet-map, .mode-kids .swatch.big {
+  border: 3px solid rgba(255, 255, 255, 0.16) !important;
+}
