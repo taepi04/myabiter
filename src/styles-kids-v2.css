@@ -313,6 +313,6 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 /* 밤 모험 · 잠자리 허브 카드: 알록달록한 그라데이션 대신 다른 카드와 같은 남색 패널로 통일 */
 .mode-kids .hub-card.shadow-card, .mode-kids .hub-card.studio-card, .mode-kids .hub-card.sound-card,
 .mode-kids .hub-card.routine-card, .mode-kids .hub-card.lullaby-card, .mode-kids .hub-card.story-card {
-  background: var(--k2-panel); color: #fff;
+  background: var(--card); color: #fff;
 }
 .mode-kids .hub-card small { color: var(--k2-text-soft); }
