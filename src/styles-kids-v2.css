@@ -353,3 +353,4 @@ html:has(.mode-kids), body:has(.mode-kids) { background: var(--k2-bg); }
 .mode-kids .planet-map, .mode-kids .swatch.big {
   border: 3px solid rgba(255, 255, 255, 0.16) !important;
 }
+.mode-art .mode-pills { filter: none; }

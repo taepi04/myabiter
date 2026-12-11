@@ -46,7 +46,10 @@ function makeGrain() {
   return c;
 }
 
-export function PillStack({ className = '', palettes = null }) {
+export function PillStack({ className = '', palettes = null, flat = false }) {
+  // flat: 시안처럼 평평한 알약 (입체 음영·빛·입자 없이 두 색 그라데이션만)
+  const flatRef = useRef(flat);
+  flatRef.current = flat;
   const ref = useRef(null);
   // 장면마다 색을 바꿀 수 있게 (없으면 기본 팔레트)
   const palRef = useRef(PALETTES);
@@ -76,7 +79,7 @@ export function PillStack({ className = '', palettes = null }) {
       const t = reduce ? 3 : Math.max(0, now - start) / 1000;
       ctx.clearRect(0, 0, W, H);
       const rows = 5;
-      const gap = H * 0.022;
+      const gap = H * (flatRef.current ? 0.06 : 0.022);
       const h = (H - gap * (rows - 1)) / rows;
       const maxW = W * 0.98;
 
@@ -98,6 +101,16 @@ export function PillStack({ className = '', palettes = null }) {
           const a = Math.floor(cyc + n) % n0;
           return mix(pal[a], pal[(a + 1) % n0], cyc % 1);
         };
+
+        if (flatRef.current) {
+          const lg = ctx.createLinearGradient(x, 0, x + w, 0);
+          lg.addColorStop(0, rgba(at(0), 0.95));
+          lg.addColorStop(1, rgba(at(2), 0.95));
+          ctx.fillStyle = lg;
+          roundRect(ctx, x, y, w, h);
+          ctx.fill();
+          continue;
+        }
 
         ctx.save();
         roundRect(ctx, x, y, w, h);
