@@ -438,3 +438,7 @@ html.vt-adult.vt-on .mode-adult .screen { animation: none; }
   color: #fff; font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.18s, transform 0.18s; }
 .ah-rail-btn:hover::after, .ah-rail-btn:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
 @media (max-width: 640px) { .ah-rail { right: 8px; padding: 6px; } .ah-rail-btn { width: 40px; height: 40px; } }
+
+/* 세로 메뉴를 장면 제목(예: 모닥불)과 같은 높이에 */
+.ah-rail { position: absolute; top: 34px; right: 0; transform: none; }
+@media (max-width: 640px) { .ah-rail { top: 30px; right: -4px; } }

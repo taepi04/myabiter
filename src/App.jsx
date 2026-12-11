@@ -11,7 +11,7 @@ import { AdventureHub, ShadowGame, ShadowStudio, SoundExplore } from './screens/
 import { BedtimeHub, Routine, Lullaby, Story } from './screens/Bedtime.jsx';
 import Collection from './screens/Collection.jsx';
 import ModeSelect from './screens/ModeSelect.jsx';
-import { AdultHome, AdultTalk, AdultSound, AdultMind, AdultJournal, AdultTimer } from './screens/Adult.jsx';
+import { SceneTint, AdultHome, AdultTalk, AdultSound, AdultMind, AdultJournal, AdultTimer } from './screens/Adult.jsx';
 import { useNight, onTimerDone } from './state/nightStore.js';
 import { Ico } from './components/Ico.jsx';
 import Footer from './components/Footer.jsx';
@@ -152,6 +152,7 @@ export default function App() {
   return (
     <div className={`app mode-${mode} ${sleepMode ? 'is-sleeping' : ''}`}>
       <Starfield bg={bg} mode={mode} dim={shown === 'shadow' || sleepMode} />
+      {mode === 'adult' && <SceneTint />}
       <TopBar go={go} screen={shown} mode={mode} />
       <main className={`screen screen-${shown}`} key={shown}>
         <Screen go={go} setSleepMode={setSleepMode} />
