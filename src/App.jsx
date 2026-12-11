@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useGame } from './state/GameContext.jsx';
 import { Starfield, TopBar, NavBar, Toasts, LevelUpModal } from './components/UI.jsx';
@@ -120,19 +120,23 @@ export default function App() {
     if (!(document.documentElement.classList.contains('vt-adult') && document.startViewTransition)) window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  // 수면 모드에서는 배경음악을 틀지 않아요 (장면 소리는 < > 로 직접 골라 들어요)
+  const quietRef = useRef(false);
+  quietRef.current = state.mode === 'adult' && screen !== 'mode';
+
   // 첫 터치에서 오디오를 깨우고 배경음악을 시작해요 (브라우저 자동재생 규칙)
   useEffect(() => {
-    const first = () => { unlockAudio(); setMusicWanted(true); setAudioReady(true); };
+    const first = () => { unlockAudio(); setMusicWanted(!quietRef.current); setAudioReady(true); };
     window.addEventListener('pointerdown', first, { once: true });
     return () => window.removeEventListener('pointerdown', first);
   }, []);
 
   // 자장가 화면에서는 배경음악을 잠시 멈춰요
   useEffect(() => {
-    const quiet = screen === 'lullaby' || screen === 'sounds' || sleepMode || night.playing;
+    const quiet = screen === 'lullaby' || screen === 'sounds' || sleepMode || night.playing || quietRef.current;
     if (quiet) setMusicWanted(false);
     return () => { if (quiet) setMusicWanted(true); };
-  }, [screen, sleepMode, night.playing]);
+  }, [screen, sleepMode, night.playing, state.mode]);
 
   // 모드에 맞는 화면으로 맞춰 줘요 (모드를 아직 안 골랐으면 모드 고르기)
   let shown = screen;
@@ -154,7 +158,7 @@ export default function App() {
         <Footer author={shown === 'mode'} />
       </main>
       <NavBar screen={shown} go={go} mode={mode} />
-      {!audioReady && !state.settings.muted && shown !== 'mode' && (
+      {!audioReady && !state.settings.muted && shown !== 'mode' && state.mode !== 'adult' && (
         <div className="sound-hint" role="status"><Ico e="🔊" /> 화면을 한 번 누르면 소리가 켜져요</div>
       )}
       <Toasts />

@@ -72,7 +72,7 @@ export function AdultHome({ go }) {
   const pick = (d) => {
     const n = SOUNDSCAPES[(si + d + SOUNDSCAPES.length) % SOUNDSCAPES.length];
     setAdult({ scene: n.id });
-    if (night.playing) playSound(n.id);
+    playSound(n.id); // 넘기는 순간 그 장면의 소리가 나와요
   };
 
   // 오늘 밤 루틴 (단계를 하나씩, 큰 버튼 하나로)
