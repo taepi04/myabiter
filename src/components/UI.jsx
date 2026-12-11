@@ -95,6 +95,7 @@ function Toggle({ label, emoji, on, onChange }) {
 function SoundPanel({ onClose }) {
   const { state, setSettings, resetAll } = useGame();
   const s = state.settings;
+  const adult = state.mode === 'adult'; // 수면 모드에서는 '글 자동으로 읽어주기'와 '보호자 안내'를 빼요
   const [confirmReset, setConfirmReset] = useState(0);
   return (
     <Modal onClose={onClose} title="🔊 소리 설정">
@@ -111,7 +112,8 @@ function SoundPanel({ onClose }) {
         </label>
         <Toggle emoji="🎵" label="배경 음악" on={s.music} onChange={(v) => setSettings({ music: v })} />
         <Toggle emoji="✨" label="효과음" on={s.sfx} onChange={(v) => { setSettings({ sfx: v }); }} />
-        {canSpeak() && <Toggle emoji="🗣️" label="글 자동으로 읽어주기" on={s.voice} onChange={(v) => setSettings({ voice: v, voiceTouched: true })} />}
+        {!adult && canSpeak() && <Toggle emoji="🗣️" label="글 자동으로 읽어주기" on={s.voice} onChange={(v) => setSettings({ voice: v, voiceTouched: true })} />}
+        {!adult && (
         <details className="parents">
           <summary><Ico e="👪" /> 보호자 안내</summary>
           <p>이 게임은 회원가입이나 개인정보를 받지 않아요. 진행 기록은 이 기기의 브라우저에만 저장돼요.</p>
@@ -124,6 +126,7 @@ function SoundPanel({ onClose }) {
             </div>
           )}
         </details>
+        )}
       </div>
     </Modal>
   );
