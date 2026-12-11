@@ -427,14 +427,14 @@ html.vt-adult.vt-on .mode-adult .screen { animation: none; }
 .mode-adult .topbar-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .mode-adult .topbar-mid > * { pointer-events: auto; }
 
-/* 수면 모드 홈: 세 줄 메뉴 + 마우스를 올리면 펼쳐지는 목록 */
-.ah-menu-wrap { position: absolute; top: 0; right: -6px; z-index: 5; }
-.ah-menu-wrap .ah-menu { position: static; }
-.ah-dropdown { position: absolute; top: 44px; right: 0; min-width: 190px; padding: 8px; border-radius: 16px;
-  background: rgba(14, 14, 34, 0.92); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px);
-  display: flex; flex-direction: column; gap: 2px;
-  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s; }
-.ah-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* 버튼과 목록 사이 틈에서 닫히지 않게 */
-.ah-menu-wrap.open .ah-dropdown, .ah-menu-wrap:focus-within .ah-dropdown { opacity: 1; visibility: visible; transform: none; }
-.ah-dropdown button { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 12px; background: none; color: #fff; font: inherit; font-size: 15px; text-align: left; cursor: pointer; white-space: nowrap; }
-.ah-dropdown button:hover, .ah-dropdown button:focus-visible { background: rgba(255, 255, 255, 0.1); }
+/* 수면 모드 홈: 오른쪽 세로 메뉴 (아이콘만, 마우스를 올리면 이름 창) */
+.ah-rail { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  border-radius: 999px; background: rgba(14, 14, 34, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); }
+.ah-rail-btn { position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: rgba(255, 255, 255, 0.72);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ah-rail-btn:hover, .ah-rail-btn:focus-visible { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.ah-rail-btn::after { content: attr(data-label); position: absolute; right: calc(100% + 14px); top: 50%; transform: translate(6px, -50%);
+  padding: 8px 12px; border-radius: 10px; background: rgba(14, 14, 34, 0.92); border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff; font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.18s, transform 0.18s; }
+.ah-rail-btn:hover::after, .ah-rail-btn:focus-visible::after { opacity: 1; transform: translate(0, -50%); }
+@media (max-width: 640px) { .ah-rail { right: 8px; padding: 6px; } .ah-rail-btn { width: 40px; height: 40px; } }

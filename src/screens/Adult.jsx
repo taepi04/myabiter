@@ -54,16 +54,6 @@ export function AdultHome({ go }) {
   const { state, setAdult } = useGame();
   const night = useNight();
   useTick(!!night.endAt);
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef(null);
-  const pointerRef = useRef('mouse');
-  // 휴대폰에서 목록 밖을 누르면 닫혀요
-  useEffect(() => {
-    if (!menu) return undefined;
-    const close = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenu(false); };
-    document.addEventListener('pointerdown', close);
-    return () => document.removeEventListener('pointerdown', close);
-  }, [menu]);
   const { adult } = state;
   const today = todayKey();
 
@@ -114,21 +104,14 @@ export function AdultHome({ go }) {
           style={{ background: `radial-gradient(120% 70% at 75% 25%, ${look.bg[0]}AA 0%, transparent 60%), radial-gradient(90% 60% at 5% 90%, ${look.bg[1]}AA 0%, transparent 65%)` }} />,
         document.body,
       )}
-      {/* 세 줄 메뉴: 마우스를 올리면(휴대폰은 누르면) 목록이 펼쳐져요 */}
-      <div ref={menuRef} className={`ah-menu-wrap ${menu ? 'open' : ''}`}
-        onPointerEnter={(e) => { if (e.pointerType === 'mouse') setMenu(true); }}
-        onPointerLeave={(e) => { if (e.pointerType === 'mouse') setMenu(false); }}>
-        <button className="ah-menu" onPointerDown={(e) => { pointerRef.current = e.pointerType; }}
-          onClick={() => (pointerRef.current === 'mouse' ? setMenu(true) : setMenu((m) => !m))}
-          aria-label="메뉴" aria-expanded={menu} aria-haspopup="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-        </button>
-        <nav className="ah-dropdown" aria-label="수면 모드 메뉴">
-          {['a-journal', 'a-mind', 'a-sound', 'a-timer'].map((id) => ADULT_NAV.find((n) => n.id === id)).filter(Boolean).map((n) => (
-            <button key={n.id} onClick={() => { setMenu(false); go(n.id); }} tabIndex={menu ? 0 : -1}><Icon name={n.icon} /> {n.label}</button>
-          ))}
-        </nav>
-      </div>
+      {/* 오른쪽 세로 메뉴: 예전 하단 바처럼 버튼 하나에 메뉴 하나, 마우스를 올리면 이름 창이 떠요 */}
+      <nav className="ah-rail" aria-label="수면 모드 메뉴">
+        {['a-journal', 'a-mind', 'a-sound', 'a-timer'].map((id) => ADULT_NAV.find((n) => n.id === id)).filter(Boolean).map((n) => (
+          <button key={n.id} className="ah-rail-btn" data-label={n.label} aria-label={n.label} onClick={() => go(n.id)}>
+            <Icon name={n.icon} size={22} />
+          </button>
+        ))}
+      </nav>
 
       <section className="ah-left">
         <div className="ah-scene">
