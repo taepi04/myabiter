@@ -50,6 +50,24 @@ const SCENE_LOOK = {
 const palettesOf = (p) => p.map((_, i) => [p[i], p[(i + 1) % 5], p[(i + 2) % 5], p[(i + 3) % 5]]);
 const dayIndex = () => { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000); };
 
+// 지금 장면: 소리가 켜져 있으면 그 소리, 아니면 고른 장면, 아니면 날짜별 추천
+export function currentSceneId(adult, night) {
+  const rec = SOUNDSCAPES[dayIndex() % SOUNDSCAPES.length];
+  return night.playing && night.sound ? night.sound : adult.scene || rec.id;
+}
+
+// 수면 모드 모든 화면의 배경 빛깔 (장면에 맞춰 바뀌어요)
+export function SceneTint() {
+  const { state } = useGame();
+  const night = useNight();
+  const look = SCENE_LOOK[currentSceneId(state.adult, night)] || SCENE_LOOK.rain;
+  return createPortal(
+    <div className="ah-tint" aria-hidden="true"
+      style={{ background: `radial-gradient(120% 70% at 75% 25%, ${look.bg[0]}AA 0%, transparent 60%), radial-gradient(90% 60% at 5% 90%, ${look.bg[1]}AA 0%, transparent 65%)` }} />,
+    document.body,
+  );
+}
+
 export function AdultHome({ go }) {
   const { state, setAdult } = useGame();
   const night = useNight();
@@ -62,8 +80,7 @@ export function AdultHome({ go }) {
   }, []);
 
   // 오늘 밤의 장면: 소리가 켜져 있으면 그 소리, 아니면 고른 장면, 아니면 날짜별 추천
-  const rec = SOUNDSCAPES[dayIndex() % SOUNDSCAPES.length];
-  const sceneId = night.playing && night.sound ? night.sound : adult.scene || rec.id;
+  const sceneId = currentSceneId(adult, night);
   const si = Math.max(0, SOUNDSCAPES.findIndex((x) => x.id === sceneId));
   const scene = SOUNDSCAPES[si];
   const look = SCENE_LOOK[scene.id] || SCENE_LOOK.rain;
@@ -99,11 +116,6 @@ export function AdultHome({ go }) {
 
   return (
     <div className="ah">
-      {createPortal(
-        <div className="ah-tint" aria-hidden="true"
-          style={{ background: `radial-gradient(120% 70% at 75% 25%, ${look.bg[0]}AA 0%, transparent 60%), radial-gradient(90% 60% at 5% 90%, ${look.bg[1]}AA 0%, transparent 65%)` }} />,
-        document.body,
-      )}
       {/* 오른쪽 세로 메뉴: 예전 하단 바처럼 버튼 하나에 메뉴 하나, 마우스를 올리면 이름 창이 떠요 */}
       <nav className="ah-rail" aria-label="수면 모드 메뉴">
         {['a-journal', 'a-mind', 'a-sound', 'a-timer'].map((id) => ADULT_NAV.find((n) => n.id === id)).filter(Boolean).map((n) => (
