@@ -20,6 +20,8 @@ const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const rgba = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const ease = (x) => x * x * (3 - 2 * x);
 
+const FLAT_LEN = [4.2, 3.1, 1.8, 3.75, 2.3]; // 시안의 알약 길이 ÷ 높이
+
 function roundRect(ctx, x, y, w, h) {
   const r = h / 2;
   ctx.beginPath();
@@ -88,8 +90,13 @@ export function PillStack({ className = '', palettes = null, flat = false }) {
         const ph = PHASES[i];
         // 길이: 동그라미(h) ~ 거의 최대 폭 사이를 천천히 오가요
         const k = ease(0.5 + 0.5 * Math.sin(t * sp + ph));
-        const w = h + (maxW - h) * (0.08 + 0.92 * k);
-        const cx = W / 2 + Math.sin(t * sp * 0.7 + ph * 1.7) * (maxW - w) * 0.06;
+        let w = h + (maxW - h) * (0.08 + 0.92 * k);
+        let cx = W / 2 + Math.sin(t * sp * 0.7 + ph * 1.7) * (maxW - w) * 0.06;
+        if (flatRef.current) {
+          // 시안 비율: 알약마다 길이가 정해져 있고(높이의 1.8~4.2배), 숨 쉬듯 살짝만 늘었다 줄어요
+          w = Math.min(maxW, h * FLAT_LEN[i] * (0.9 + 0.2 * k));
+          cx = W / 2;
+        }
         const x = cx - w / 2;
         const y = i * (h + gap);
 
