@@ -138,7 +138,7 @@ export function AdultHome({ go }) {
         </div>
 
         <section className="ah-mid" aria-hidden="true">
-          <PillStack className="ah-pills" palettes={palettes} />
+          <PillStack className="ah-pills" palettes={palettes} flat />
         </section>
 
         <ol className="ah-steps" aria-label="오늘 밤 루틴">

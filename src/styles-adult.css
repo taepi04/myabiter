@@ -442,3 +442,6 @@ html.vt-adult.vt-on .mode-adult .screen { animation: none; }
 /* 세로 메뉴를 장면 제목(예: 모닥불)과 같은 높이에 */
 .ah-rail { position: absolute; top: 34px; right: 0; transform: none; }
 @media (max-width: 640px) { .ah-rail { top: 30px; right: -4px; } }
+
+/* 중앙 알약: 시안처럼 평평하게 (빛 번짐 없이) */
+.ah-pills { filter: none; }
