@@ -74,7 +74,7 @@ export function TopBar({ go, screen, mode }) {
           <span aria-hidden="true">⇄</span> 모드<span className="mb-long"> 바꾸기</span>
         </button>
         <button className="icon-btn" onClick={() => { unlockAudio(); play('tap'); setOpen(true); }} aria-label="소리 설정">
-          {adult ? <Icon name={state.settings.muted ? 'pause' : 'wave'} /> : <Ico e={state.settings.muted ? '🔇' : '🔊'} />}
+          {adult ? <Icon name={state.settings.muted ? 'mute' : 'volume'} /> : <Ico e={state.settings.muted ? '🔇' : '🔊'} />}
         </button>
       </div>
       {open && <SoundPanel onClose={() => setOpen(false)} />}
