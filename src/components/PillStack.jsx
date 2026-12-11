@@ -93,8 +93,8 @@ export function PillStack({ className = '', palettes = null, flat = false }) {
         let w = h + (maxW - h) * (0.08 + 0.92 * k);
         let cx = W / 2 + Math.sin(t * sp * 0.7 + ph * 1.7) * (maxW - w) * 0.06;
         if (flatRef.current) {
-          // 시안 비율: 알약마다 길이가 정해져 있고(높이의 1.8~4.2배), 숨 쉬듯 살짝만 늘었다 줄어요
-          w = Math.min(maxW, h * FLAT_LEN[i] * (0.9 + 0.2 * k));
+          // 시안 비율: 알약마다 길이가 정해져 있고(높이의 1.8~4.2배), 그 길이를 가운데로 늘었다 줄어요
+          w = Math.min(maxW, h * FLAT_LEN[i] * (0.8 + 0.4 * k)); // 지금 길이를 가운데로 ±20%
           cx = W / 2;
         }
         const x = cx - w / 2;
