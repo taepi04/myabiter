@@ -48,9 +48,17 @@ function readHash() {
   return SCREENS[id] ? id : 'home';
 }
 
+// 사이트를 새로 열거나 새로고침하면 항상 모드 고르기 화면부터 (기록은 그대로 저장돼 있어요)
+function startScreen() {
+  if (window.location.hash.replace(/^#\/?/, '').split('?')[0] !== 'mode') {
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#mode`);
+  }
+  return 'mode';
+}
+
 export default function App() {
   const { state, toast } = useGame();
-  const [screen, setScreen] = useState(readHash);
+  const [screen, setScreen] = useState(startScreen);
   const night = useNight();
   useEffect(() => { onTimerDone(() => toast('타이머가 끝났어요. 좋은 꿈 꾸세요', '🌙')); }, [toast]);
   const [sleepMode, setSleepMode] = useState(false);
